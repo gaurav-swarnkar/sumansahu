@@ -225,6 +225,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
   const [flippedCard, setFlippedCard] = useState<string | null>(null);
   const [competitorType, setCompetitorType] = useState<"direct" | "indirect">("direct");
   const [selectedCompetitor, setSelectedCompetitor] = useState(0);
+  const [observedBehaviourTab, setObservedBehaviourTab] = useState<"drop-off" | "engagement" | "ignored">("drop-off");
   
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   
@@ -517,6 +518,8 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
           {project && (
             project.cover ? (
               <img src={project.cover} alt={project.title} className="hidden h-[200px] shrink-0 rounded-2xl object-contain sm:block sm:w-[44%] lg:h-[230px]" />
+            ) : project.id === "study-planner" ? (
+              <img src={project1Banner} alt={project.title} className="hidden h-[200px] shrink-0 rounded-2xl object-cover sm:block sm:w-[44%] lg:h-[230px]" />
             ) : (
               <FitGraphic maxScale={1.3} className="hidden h-[200px] shrink-0 sm:block sm:w-[44%] lg:h-[230px]">
                 <ProjectMockup visual={project.visual} />
@@ -1946,8 +1949,215 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
               </div>
             </div>
 
+            {/* OBSERVED BEHAVIOUR SUBSECTION */}
+            <div className="space-y-6 mt-12 mb-12">
+              <div className="space-y-3">
+                <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Observed Behaviour</h2>
+                <p className="text-base text-ink/60">Where users exhibit these patterns across the app experience</p>
+              </div>
+
+              {/* Tab Navigation */}
+              <div className="flex gap-3 mb-6 p-1.5 bg-ink/5 rounded-lg w-fit">
+                <button
+                  onClick={() => setObservedBehaviourTab("drop-off")}
+                  className={`py-2.5 px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
+                    observedBehaviourTab === "drop-off"
+                      ? "bg-purple-600 text-white shadow-md"
+                      : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
+                  }`}
+                >
+                  Drop-off Areas
+                </button>
+                <button
+                  onClick={() => setObservedBehaviourTab("engagement")}
+                  className={`py-2.5 px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
+                    observedBehaviourTab === "engagement"
+                      ? "bg-purple-600 text-white shadow-md"
+                      : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
+                  }`}
+                >
+                  Engagement Points
+                </button>
+                <button
+                  onClick={() => setObservedBehaviourTab("ignored")}
+                  className={`py-2.5 px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
+                    observedBehaviourTab === "ignored"
+                      ? "bg-purple-600 text-white shadow-md"
+                      : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
+                  }`}
+                >
+                  Ignored Touch points
+                </button>
+              </div>
+
+              {/* Tab Content */}
+              <div className="relative bg-white rounded-xl shadow-sm overflow-hidden">
+                {/* Drop-off Areas */}
+                {observedBehaviourTab === "drop-off" && (
+                  <div className="space-y-6">
+                    {/* Image Container with Overlay */}
+                    <div className="relative h-96 bg-gradient-to-br from-red-50 to-red-100 overflow-hidden flex items-center justify-center">
+                      <img
+                        src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop"
+                        alt="Drop-off Areas"
+                        className="w-full h-full object-cover"
+                      />
+                      {/* Overlay Text Block */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-red-900/90 via-red-900/40 to-transparent flex items-end">
+                        <div className="p-8 w-full text-white">
+                          <h3 className="text-3xl font-bold mb-2">Drop-off Areas</h3>
+                          <p className="text-base text-red-100">Critical points where students leave the app and stop engaging with their study plans</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Content Below Image */}
+                    <div className="px-8 pb-8">
+                      <div className="space-y-4">
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-red-100 flex-shrink-0">
+                            <span className="text-red-600 font-bold text-sm">1</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">Initial Setup</h4>
+                            <p className="text-sm text-ink/70">Students struggle during plan creation and abandon before completion</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-red-100 flex-shrink-0">
+                            <span className="text-red-600 font-bold text-sm">2</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">First Miss</h4>
+                            <p className="text-sm text-ink/70">After missing one session, users don't return or adapt their plan</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-red-100 flex-shrink-0">
+                            <span className="text-red-600 font-bold text-sm">3</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">Overwhelm Peak</h4>
+                            <p className="text-sm text-ink/70">When backlog builds, users close the app rather than reschedule</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Engagement Points */}
+                {observedBehaviourTab === "engagement" && (
+                  <div className="space-y-6">
+                    {/* Image Container with Overlay */}
+                    <div className="relative h-96 bg-gradient-to-br from-green-50 to-green-100 overflow-hidden flex items-center justify-center">
+                      <img
+                        src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop"
+                        alt="Engagement Points"
+                        className="w-full h-full object-cover"
+                      />
+                      {/* Overlay Text Block */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-green-900/90 via-green-900/40 to-transparent flex items-end">
+                        <div className="p-8 w-full text-white">
+                          <h3 className="text-3xl font-bold mb-2">Engagement Points</h3>
+                          <p className="text-base text-green-100">Moments when students actively use the app and stay committed to their plans</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Content Below Image */}
+                    <div className="px-8 pb-8">
+                      <div className="space-y-4">
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-100 flex-shrink-0">
+                            <span className="text-green-600 font-bold text-sm">1</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">Quick Setup</h4>
+                            <p className="text-sm text-ink/70">When plans are simple and achievable, students complete them immediately</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-100 flex-shrink-0">
+                            <span className="text-green-600 font-bold text-sm">2</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">Early Wins</h4>
+                            <p className="text-sm text-ink/70">Completing tasks in the first week builds momentum and trust</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-100 flex-shrink-0">
+                            <span className="text-green-600 font-bold text-sm">3</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">Smart Recovery</h4>
+                            <p className="text-sm text-ink/70">When the app suggests adjustments, students return and reschedule</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Ignored Touch points */}
+                {observedBehaviourTab === "ignored" && (
+                  <div className="space-y-6">
+                    {/* Image Container with Overlay */}
+                    <div className="relative h-96 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex items-center justify-center">
+                      <img
+                        src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop"
+                        alt="Ignored Touch points"
+                        className="w-full h-full object-cover"
+                      />
+                      {/* Overlay Text Block */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent flex items-end">
+                        <div className="p-8 w-full text-white">
+                          <h3 className="text-3xl font-bold mb-2">Ignored Touch points</h3>
+                          <p className="text-base text-gray-100">Features and notifications that students see but don't use or interact with</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Content Below Image */}
+                    <div className="px-8 pb-8">
+                      <div className="space-y-4">
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 flex-shrink-0">
+                            <span className="text-gray-600 font-bold text-sm">1</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">Progress Metrics</h4>
+                            <p className="text-sm text-ink/70">Charts and statistics are rarely reviewed or used for planning</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 flex-shrink-0">
+                            <span className="text-gray-600 font-bold text-sm">2</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">Recommendations</h4>
+                            <p className="text-sm text-ink/70">Suggested tasks are ignored if the reasoning isn't clear</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 flex-shrink-0">
+                            <span className="text-gray-600 font-bold text-sm">3</span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-ink">Help Content</h4>
+                            <p className="text-sm text-ink/70">Tutorials and guides go unnoticed without prominent positioning</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
             {/* KEY GAPS FOR LEARNERS SUBSECTION */}
-            <div className="space-y-6 mt-12">
+            <div className="space-y-6 mt-12 mb-12">
               <div className="space-y-2">
                 <h2 className="text-3xl font-bold text-ink mt-12 mb-6">5 key gaps for learners</h2>
                 <p className="text-base text-ink/60">Students want to learn, but these behaviour patterns create friction in their journey.</p>
