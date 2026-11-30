@@ -1,7 +1,7 @@
 /* Projects: the list shown on the Projects page and in each project page.
  * Order here = order on the site. Media lives in src/assets/{images,videos}/projects/<project-id>/. */
 import studyPlannerVideo from "../assets/videos/projects/study-planner/background.mp4";
-import studyPlannerBanner from "../assets/images/projects/study-planner/banner.webp";
+import studyPlannerBanner from "../assets/images/projects/study-planner/notsi_banner.png";
 
 export type ProjectContent = {
   id: string;
