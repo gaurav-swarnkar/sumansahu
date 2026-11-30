@@ -58,11 +58,15 @@ export default function ProjectsPage({
 }) {
   const navigate = useNavigate();
   const split = useSplitVariants();
+  
+  // Filter out hidden projects
+  const visibleProjects = projects.filter(p => !p.hidden);
+  
   // `active` is an unbounded position so the mobile carousel can loop forever;
   // the project shown is that position wrapped into the projects list.
-  const total = projects.length;
+  const total = visibleProjects.length;
   const activeIndex = ((active % total) + total) % total;
-  const project = projects[activeIndex];
+  const project = visibleProjects[activeIndex];
   const [isContactOpen, setIsContactOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
@@ -133,7 +137,7 @@ export default function ProjectsPage({
           >
             {[-3, -2, -1, 0, 1, 2, 3].map((offset) => {
               const position = active + offset;
-              const p = projects[((position % total) + total) % total];
+              const p = visibleProjects[((position % total) + total) % total];
               const isActive = offset === 0;
               return (
                 <motion.button
@@ -172,7 +176,7 @@ export default function ProjectsPage({
 
           {/* desktop: vertical list in the My Journey style */}
           <nav className="hidden flex-col gap-7 pt-2 lg:flex">
-            {projects.map((p, index) => {
+            {visibleProjects.map((p, index) => {
               const isActive = index === activeIndex;
               return (
                 <div key={p.id} className="flex min-w-0 items-end gap-3">

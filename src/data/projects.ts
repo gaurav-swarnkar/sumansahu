@@ -44,6 +44,11 @@ export type Project = {
    * banner becomes minimal: just the title on the left and this image on the right.
    */
   bannerImage?: string;
+  /**
+   * When true, hides this project from the Projects page but keeps the code intact.
+   * Useful for unlocking projects gradually.
+   */
+  hidden?: boolean;
   contents: ProjectContent[];
   experienceJourneys?: {
     before: ExperienceJourney[];
@@ -158,6 +163,7 @@ export const projects: Project[] = [
     pills: ["12% average load capacity improved for carriers"],
     panel: "bg-gradient-to-br from-brand-700 via-[#3d0079] to-[#1c0140]",
     visual: "truck",
+    hidden: true,
     contents: [
       { id: "project-summary", label: "Project Summary" },
       { id: "business-problem", label: "Business Usecase" },
@@ -215,6 +221,7 @@ export const projects: Project[] = [
     pills: ["93% accurate stock estimates", "Daily stock count cut from 2 hrs to 15 min"],
     panel: "bg-gradient-to-br from-brand-800 to-[#2a0166]",
     visual: "receipt",
+    hidden: true,
     contents: [
       { id: "project-summary", label: "Project Summary" },
       { id: "business-problem", label: "Business Usecase" },
@@ -272,6 +279,7 @@ export const projects: Project[] = [
     pills: ["Websites that tell the brand story", "Designed and shipped end to end"],
     panel: "bg-gradient-to-br from-brand-700 to-[#1c0140]",
     visual: "brand",
+    hidden: true,
     contents: [
       { id: "project-summary", label: "Project Summary" },
       { id: "challenge", label: "The Challenge" },
@@ -288,6 +296,7 @@ export const projects: Project[] = [
     pills: ["One system, many products", "Tokens to production components"],
     panel: "bg-gradient-to-br from-brand-800 to-[#140033]",
     visual: "system",
+    hidden: true,
     contents: [
       { id: "project-summary", label: "Project Summary" },
       { id: "challenge", label: "The Challenge" },
