@@ -4,9 +4,9 @@
  */
 export const projectBackgrounds: Record<string, string> = {
   "study-planner": [
-    "radial-gradient(70% 55% at 100% 100%, rgba(240,255,100,0.22) 0%, transparent 60%)",
-    "radial-gradient(80% 60% at 0% 100%, rgba(255,110,210,0.38) 0%, transparent 65%)",
-    "linear-gradient(160deg, #2e0a78 0%, #5517d4 45%, #8a4dff 100%)",
+    "radial-gradient(70% 55% at 100% 100%, rgba(30,58,138,0.4) 0%, transparent 60%)",
+    "radial-gradient(80% 60% at 0% 100%, rgba(15,30,100,0.5) 0%, transparent 65%)",
+    "linear-gradient(160deg, #0f1b3c 0%, #1a3a7a 45%, #2a5fbf 100%)",
   ].join(", "),
   "truck-fill": [
     "radial-gradient(75% 55% at 100% 100%, rgba(56,214,255,0.32) 0%, transparent 60%)",
