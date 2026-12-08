@@ -19,7 +19,7 @@ function canPlayTransparentWebm() {
 
 /**
  * Home page portrait: a short looping clip with a transparent background
- * (leaves and hair sway, she blinks and smiles, the puppy lifts its tail).
+ * (she breathes, blinks and smiles, her hair moves, the puppy wags its tail).
  * Falls back to the still image on Safari/iOS, when motion is reduced, or if the video fails.
  */
 export default function HeroPortrait({ className }: { className?: string }) {
