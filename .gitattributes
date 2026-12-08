@@ -151,3 +151,5 @@ src/assets/images/projects/recipe-stock/*.jpg !filter !diff !merge binary
 src/assets/images/projects/study-planner/banner.webp !filter !diff !merge binary
 src/assets/videos/projects/study-planner/background.mp4 !filter !diff !merge binary
 src/assets/images/projects/study-planner/sections/** !filter !diff !merge binary
+src/assets/images/home/hero-portrait.png !filter !diff !merge binary
+src/assets/videos/home/hero-portrait.webm !filter !diff !merge binary

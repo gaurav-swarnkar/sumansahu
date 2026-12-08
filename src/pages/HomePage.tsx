@@ -3,8 +3,8 @@ import { useState, useEffect, type ReactElement } from "react";
 import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBriefcase, faBolt, faBrain } from "@fortawesome/free-solid-svg-icons";
-import heroImage from "../assets/images/home/hero-portrait.png";
 import ConnectButton from "../components/ConnectButton";
+import HeroPortrait from "../components/HeroPortrait";
 import { LightSideAmbient, PurplePanelAmbient } from "../components/HeroAmbient";
 import { useSplitVariants } from "../lib/transitions";
 
@@ -186,11 +186,7 @@ export default function HomePage() {
           <div className="absolute right-0 top-0 h-full w-full bg-brand" />
           <PurplePanelAmbient />
           <div className="absolute right-[21%] top-[7%] h-[86%] w-[80%] border-4 border-white" />
-          <img
-            src={heroImage}
-            alt="Suman S., product designer, seated in a lilac armchair beside a potted plant"
-            className="absolute bottom-0 right-[24%] h-[100%] w-auto object-contain drop-shadow-2xl"
-          />
+          <HeroPortrait className="absolute bottom-0 right-[24%] h-[100%] w-auto object-contain drop-shadow-2xl" />
         </motion.div>
       </div>
 
@@ -315,11 +311,7 @@ export default function HomePage() {
           style={{ backgroundImage: 'linear-gradient(to bottom, transparent 0%, transparent 30%, rgb(115, 34, 255) 100%)' }}
         >
           <PurplePanelAmbient compact />
-          <img
-            src={heroImage}
-            alt="Suman S., product designer, seated in a lilac armchair beside a potted plant"
-            className="w-full h-auto object-contain drop-shadow-2xl"
-          />
+          <HeroPortrait className="w-full h-auto object-contain drop-shadow-2xl" />
         </motion.div>
       </div>
 
