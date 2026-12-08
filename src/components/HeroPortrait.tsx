@@ -6,7 +6,7 @@ const ALT = "Suman S., product designer, seated in a lilac armchair beside a pot
 
 /**
  * Home page portrait: a short looping clip with a transparent background
- * (she breathes, blinks and smiles, her hair moves, the puppy wags its tail).
+ * (leaves and hair sway, she blinks and smiles, the puppy lifts its tail).
  * The still image is shown only if the video cannot be loaded.
  */
 export default function HeroPortrait({ className }: { className?: string }) {
