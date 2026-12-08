@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>Onboarding · After (Notsi)</title>
+<!--
+  Figma: FTUE 1 Welcome → FTUE 2 Goal & test date → FTUE 3 Your week → FTUE 4 Plan reveal → Plan · Week view (drag & drop)
+  Design system: Notesight Attempt 2 · Playful minimal
+    Type  Outfit · Display 56 · Title 32 · Heading 20 · Body 16 · Small 13 (nothing smaller)
+    Radius 18 · 24 · 32 · pill      Primary action = black pill      Chips = white pill, 15/600
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400,0..1&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #faf8f5; --surface: #fff; --ink: #1a1a2e; --ink2: #5b5b6e; --muted: #9a9aab; --line: #eeebe6;
+    --blue: #3b6ef6; --blue-soft: #e4ecff; --math: #6e56cf; --math-soft: #ede9ff; --eng: #1f9d6b; --eng-soft: #dff6ec;
+    --chem: #e5662e; --chem-soft: #ffeadd; --sun: #f5b014; --sun-soft: #fff4d6; --coach: #a855f7; --coach-soft: #f5edff;
+    --notsi: linear-gradient(135deg, #a855f7, #3b6ef6);
+    --display: 56px; --title: 32px; --heading: 20px; --body: 16px; --small: 13px;
+    --r-sm: 18px; --r-md: 24px; --r-lg: 32px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 1024px; overflow: clip; background: var(--bg); }
+  body { font-family: Outfit, system-ui, sans-serif; font-size: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; position: relative; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  input { font: inherit; color: inherit; }
+  .ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; display: inline-block; vertical-align: middle; font-variation-settings: "FILL" 0; user-select: none; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+
+  /* Brand, Notsi, user */
+  .n-logo { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: var(--body); flex: none; }
+  .orb { border-radius: 50%; background: var(--notsi); display: grid; place-items: center; flex: none; color: #fff; }
+  .orb svg { width: 62%; height: 62%; }
+  .user { width: 38px; height: 38px; border-radius: 50%; background: var(--line); color: var(--ink2); display: grid; place-items: center; flex: none; }
+  .user .ms { font-size: 22px; font-variation-settings: "FILL" 1; }
+
+  /* Nav dock */
+  .nav { position: absolute; top: 32px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; background: #fff; border-radius: 999px; padding: 6px; box-shadow: 0 4px 18px rgba(26,26,46,.06); z-index: 5; }
+  .nav .n-logo { margin-right: 12px; }
+  .nav a { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; color: var(--ink2); font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .nav a .ms { font-size: 20px; }
+  .nav a.active { background: var(--blue); color: #fff; }
+  .nav a.notsi { background: var(--notsi); color: #fff; }
+  .nav a.notsi .orb { width: 24px; height: 24px; background: rgba(255,255,255,.2); }
+  .nav .user { margin-left: 8px; }
+
+  /* Buttons & chips (style tile) */
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 999px; font-size: 15px; font-weight: 600; white-space: nowrap; transition: transform .15s, box-shadow .15s, opacity .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--ink); color: #fff; box-shadow: 0 8px 20px rgba(26,26,46,.18); }
+  .btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn.sm { height: 42px; padding: 0 18px; }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; font-weight: 600; white-space: nowrap; transition: box-shadow .15s, background .15s, color .15s; }
+  .chip:hover { box-shadow: inset 0 0 0 1px #cfcbe0; }
+  .chip.on { background: var(--blue-soft); color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
+  .chip[disabled] { opacity: .45; cursor: default; }
+  .chip.on[disabled] { opacity: 1; }
+  .chip .ms { font-size: 19px; }
+
+  .screen { position: absolute; inset: 0; display: none; }
+  .screen.show { display: block; animation: fade .5s both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* 1 · Welcome */
+  .welcome { text-align: center; padding-top: 220px; }
+  .welcome .orb { width: 128px; height: 128px; margin: 0 auto; box-shadow: 0 0 90px 34px rgba(120,100,250,.22); animation: float 3.5s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  .welcome h1 { font-size: var(--display); font-weight: 600; letter-spacing: -0.01em; margin-top: 52px; animation: up .6s .15s both; }
+  .welcome p { font-size: var(--heading); color: var(--ink2); line-height: 1.5; margin-top: 20px; animation: up .6s .3s both; }
+  .welcome .ctas { display: flex; gap: 12px; justify-content: center; margin-top: 36px; animation: up .6s .45s both; }
+  .assure { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 12px 20px; font-size: var(--small); color: var(--ink2); display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .assure .ms { color: var(--eng); font-size: 18px; }
+  .peek { margin: 24px auto 0; width: max-content; background: #fff; border-radius: var(--r-sm); padding: 14px 20px; font-size: var(--body); color: var(--ink2); box-shadow: 0 6px 20px rgba(26,26,46,.06); display: none; }
+  .peek.show { display: block; animation: up .35s both; }
+
+  /* 2 · Conversation */
+  .chat { position: absolute; left: 96px; top: 120px; width: 860px; bottom: 120px; overflow-y: auto; padding: 16px 40px 30px 0; scroll-behavior: smooth; }
+  .chat::-webkit-scrollbar { width: 0; }
+  .msg { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; animation: up .4s both; }
+  .msg .orb { width: 38px; height: 38px; margin-top: 6px; }
+  .bubble { background: #fff; border-radius: var(--r-sm); padding: 14px 20px; font-size: var(--body); line-height: 1.45; max-width: 560px; }
+  .me { justify-content: flex-end; }
+  .me .bubble { background: var(--blue); color: #fff; max-width: 460px; }
+  .indent { margin: 0 0 18px 50px; animation: up .4s both; }
+  .typing { display: inline-flex; gap: 5px; padding: 18px 20px; }
+  .typing i { width: 8px; height: 8px; border-radius: 50%; background: #c7c4d6; animation: dot 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 30% { transform: translateY(-4px); background: var(--coach); } }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; max-width: 640px; }
+
+  .cal { background: #fff; border-radius: var(--r-md); padding: 20px 22px 18px; width: 420px; }
+  .cal .hd { display: flex; justify-content: space-between; align-items: center; font-size: var(--body); font-weight: 600; }
+  .cal .hd button { width: 32px; height: 32px; border-radius: 50%; color: var(--ink2); display: grid; place-items: center; }
+  .cal .hd button:hover { background: var(--bg); }
+  .grid7 { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; row-gap: 4px; text-align: center; font-size: var(--body); }
+  .grid7 .dow { color: var(--muted); font-size: var(--small); padding-bottom: 6px; }
+  .grid7 button { height: 40px; width: 48px; margin: auto; border-radius: 999px; }
+  .grid7 button:hover { background: var(--blue-soft); }
+  .grid7 button:disabled { color: #d9d6d0; cursor: default; background: none; }
+  .grid7 button.on, .grid7 button.on:disabled { background: var(--blue); color: #fff; }
+  .cal .sel { font-size: var(--small); color: var(--blue); font-weight: 600; margin-top: 12px; min-height: 18px; display: flex; gap: 6px; align-items: center; }
+  .cal .sel .ms { font-size: 18px; }
+
+  .tags { background: #fff; border-radius: var(--r-md); padding: 18px; width: 560px; }
+  .tagrow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tg { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 10px 14px; font-size: var(--body); font-weight: 600; white-space: nowrap; animation: up .35s both; }
+  .tg small { display: block; font-size: var(--small); color: var(--ink2); font-weight: 400; }
+  .tg .ms { font-size: 20px; }
+  .tg.school { background: var(--bg); } .tg.sport { background: var(--eng-soft); } .tg.music { background: var(--math-soft); } .tg.free { background: var(--sun-soft); } .tg.work { background: var(--blue-soft); }
+  .tagactions { display: flex; gap: 10px; margin-top: 16px; align-items: center; }
+  .link { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--blue); padding: 0 8px; }
+
+  .example { margin-top: 2px; display: flex; gap: 10px; align-items: center; font-size: var(--small); color: var(--ink2); }
+  .example button { background: #fff; border: 1.5px dashed #cfc6ef; border-radius: var(--r-sm); padding: 10px 14px; text-align: left; font-size: var(--body); color: var(--ink); max-width: 560px; line-height: 1.4; }
+  .example button:hover { border-color: var(--coach); background: var(--coach-soft); }
+
+  .plan { background: #fff; border-radius: var(--r-md); padding: 22px 24px; width: 640px; box-shadow: 0 10px 30px rgba(26,26,46,.06); }
+  .plan .top { display: flex; justify-content: space-between; align-items: center; }
+  .plan h3 { font-size: var(--heading); font-weight: 600; }
+  .badge { display: inline-flex; gap: 4px; align-items: center; background: var(--eng-soft); color: var(--eng); font-size: var(--small); font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+  .badge .ms { font-size: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .stats div { border-radius: var(--r-sm); padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+  .stats .ms { font-size: 22px; }
+  .stats b { font-size: var(--heading); font-weight: 600; display: block; line-height: 1.15; } .stats small { font-size: var(--small); color: var(--ink2); }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; }
+  .day { background: var(--bg); border-radius: 14px; padding: 8px 4px; text-align: center; font-size: var(--small); color: var(--ink2); height: 104px; }
+  .ses { margin: 6px 3px 0; border-radius: 10px; padding: 7px 2px; font-size: var(--small); font-weight: 600; color: var(--ink); line-height: 1.25; animation: up .35s both; white-space: nowrap; }
+  .ses .ms { display: block; margin: 0 auto 2px; font-size: 18px; }
+  .ses small { font-weight: 400; color: var(--ink2); font-size: var(--small); }
+  .ses.m { background: var(--math-soft); } .ses.m .ms { color: var(--math); }
+  .ses.r { background: var(--eng-soft); } .ses.r .ms { color: var(--eng); }
+  .ses.c { background: var(--chem-soft); } .ses.c .ms { color: var(--chem); }
+  .ses.q { background: var(--coach-soft); } .ses.q .ms { color: var(--coach); }
+  .busy { font-size: var(--small); margin-top: 14px; color: var(--muted); white-space: nowrap; }
+  .busy .ms { display: block; margin: 0 auto 4px; font-size: 18px; }
+  .why { margin-top: 16px; font-size: var(--small); font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+  .why + ul { list-style: none; margin-top: 10px; display: grid; gap: 10px; font-size: var(--body); }
+  .why + ul li { display: flex; gap: 10px; align-items: flex-start; } .why + ul .ms { color: var(--coach); font-size: 19px; margin-top: 1px; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; }
+
+  .composer { position: absolute; left: 96px; width: 820px; bottom: 48px; height: 60px; background: #fff; border-radius: 999px; display: flex; align-items: center; padding: 0 8px 0 24px; gap: 12px; box-shadow: 0 2px 10px rgba(26,26,46,.04); transition: box-shadow .2s, opacity .3s; }
+  .composer.glow { box-shadow: 0 0 0 3px var(--coach-soft), 0 2px 10px rgba(26,26,46,.04); }
+  .composer input { flex: 1; border: 0; outline: 0; font-size: var(--body); background: transparent; }
+  .composer input::placeholder { color: var(--muted); }
+  .composer .mic { color: var(--muted); }
+  .send { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+  .composer.off { opacity: .4; pointer-events: none; }
+
+  /* Plan panel */
+  .panel { position: absolute; right: 64px; top: 120px; width: 380px; bottom: 48px; background: #fff; border-radius: var(--r-lg); padding: 28px 24px; display: flex; flex-direction: column; }
+  .panel .top { display: flex; justify-content: space-between; align-items: center; }
+  .panel h4 { font-size: var(--heading); font-weight: 600; }
+  .status { font-size: var(--small); font-weight: 600; color: var(--coach); }
+  .status.ready { color: var(--eng); }
+  .pbar { height: 6px; border-radius: 6px; background: var(--coach-soft); margin-top: 14px; overflow: hidden; }
+  .pbar i { display: block; height: 100%; width: 6%; background: var(--notsi); border-radius: 6px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .pbar.ready i { background: var(--eng); }
+  .panel .hint { font-size: var(--small); color: var(--ink2); margin-top: 12px; }
+  .slot { display: flex; gap: 12px; align-items: center; border: 1.5px dashed var(--line); border-radius: var(--r-sm); padding: 14px; margin-top: 12px; transition: background .3s, border-color .3s; }
+  .slot .ic { width: 38px; height: 38px; border-radius: 12px; background: #fff; display: grid; place-items: center; flex: none; color: var(--muted); }
+  .slot small { display: block; font-size: var(--small); color: var(--muted); }
+  .slot > div:nth-child(2) { min-width: 0; flex: 1; }
+  .slot b { font-size: var(--body); font-weight: 500; color: var(--muted); line-height: 1.3; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot .ok { margin-left: auto; color: var(--eng); display: none; }
+  .slot.done { border: 1.5px solid transparent; background: var(--bg); }
+  .slot.done .ic { color: var(--ink); } .slot.done b { color: var(--ink); font-weight: 600; } .slot.done .ok { display: block; }
+  .slot.live { background: var(--coach-soft); animation: pulse .6s; }
+  @keyframes pulse { 0% { transform: scale(.98); } 60% { transform: scale(1.015); } 100% { transform: none; } }
+  .mini { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; animation: up .4s both; }
+  .mini div { text-align: center; font-size: var(--small); color: var(--muted); }
+  .mini span { display: block; height: 18px; border-radius: 5px; margin-top: 4px; }
+  .mini .b { background: #ece9e4; } .mini .s { background: var(--eng); } .mini .mu { background: var(--math); } .mini .w { background: var(--blue); } .mini .f { border: 1.5px dashed #9fd8bf; }
+  .legend { display: flex; gap: 16px; font-size: var(--small); color: var(--muted); margin-top: 8px; }
+  .tip { margin-top: auto; border-radius: var(--r-sm); padding: 14px 16px; font-size: var(--small); line-height: 1.45; display: flex; gap: 10px; align-items: flex-start; background: var(--sun-soft); opacity: 0; transition: opacity .4s; }
+  .tip .ms { font-size: 18px; color: var(--sun); }
+  .tip.show { opacity: 1; }
+  .tip.purple { background: var(--coach-soft); } .tip.purple .ms { color: var(--coach); }
+
+  /* 3 · Plan · Week view */
+  .pw-head { position: absolute; left: 96px; right: 64px; top: 124px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .pw-head h1 { font-size: var(--title); font-weight: 600; }
+  .pw-head p { font-size: var(--body); color: var(--ink2); margin-top: 4px; }
+  .seg { display: flex; background: #fff; border-radius: 999px; padding: 4px; gap: 2px; }
+  .seg button { height: 40px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--ink2); display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+  .seg button.on { background: var(--blue); color: #fff; }
+  .side { position: absolute; left: 96px; top: 222px; width: 292px; bottom: 48px; display: flex; flex-direction: column; gap: 16px; }
+  .card { background: #fff; border-radius: var(--r-md); padding: 20px; }
+  .card h5 { font-size: var(--body); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .card h5 .ms { color: var(--blue); }
+  .goal { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+  .ring { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; flex: none; transition: background .4s; }
+  .ring > div { width: 72px; height: 72px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; line-height: 1.1; }
+  .ring b { font-size: var(--heading); font-weight: 600; } .ring small { font-size: var(--small); color: var(--muted); display: block; }
+  .goal p { font-size: var(--small); color: var(--ink2); line-height: 1.4; } .goal p b { font-size: var(--body); color: var(--ink); display: block; margin-bottom: 2px; }
+  .goalchips { display: flex; gap: 6px; margin-top: 14px; }
+  .goalchips button { flex: 1; height: 36px; border-radius: 999px; background: var(--bg); font-size: var(--small); font-weight: 600; }
+  .goalchips button.on { background: var(--blue); color: #fff; }
+  .drag { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .drag .lbl { font-size: var(--small); font-weight: 600; color: var(--muted); letter-spacing: .04em; margin: 14px 0 8px; }
+  .item { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 14px; padding: 8px 10px; margin-bottom: 8px; cursor: grab; touch-action: none; transition: box-shadow .15s; }
+  .item:hover { box-shadow: inset 0 0 0 1.5px #d9d3ee; }
+  .item.static { cursor: default; } .item.static:hover { box-shadow: none; }
+  .item .grip { color: #c9c6d3; font-size: 18px; }
+  .item .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: #fff; }
+  .item .ic .ms { font-size: 18px; }
+  .item b { font-size: var(--body); font-weight: 600; display: block; line-height: 1.2; white-space: nowrap; } .item small { font-size: var(--small); color: var(--ink2); }
+
+  .board { position: absolute; left: 404px; right: 64px; top: 222px; bottom: 48px; background: #fff; border-radius: var(--r-lg); overflow: hidden; }
+  .cols { position: absolute; left: 72px; right: 16px; top: 0; bottom: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
+  .col { position: relative; }
+  .col.today { background: linear-gradient(var(--blue-soft), rgba(228,236,255,.35)); }
+  .col.drop { background: rgba(168,85,247,.07); }
+  .dh { height: 86px; padding: 22px 10px 0; }
+  .dh small { font-size: var(--small); color: var(--muted); } .dh b { display: block; font-size: var(--heading); font-weight: 600; }
+  .col.today .dh small, .col.today .dh b { color: var(--blue); }
+  .dh i { display: block; height: 4px; border-radius: 4px; background: var(--line); margin-top: 6px; overflow: hidden; }
+  .dh i em { display: block; height: 100%; background: var(--eng); width: 0; transition: width .5s; }
+  .times { position: absolute; left: 0; width: 72px; top: 0; font-size: var(--small); color: var(--muted); }
+  .times div { position: absolute; right: 10px; transform: translateY(-50%); white-space: nowrap; }
+  .times .school { top: 40px; transform: none; line-height: 1.25; text-align: right; }
+  .hl { position: absolute; left: 72px; right: 16px; height: 1px; background: var(--line); }
+  .ev { position: absolute; left: 5px; right: 5px; border-radius: 14px; padding: 8px 10px; font-size: var(--small); overflow: hidden; z-index: 1; }
+  .ev b { display: flex; align-items: center; gap: 6px; font-size: var(--small); font-weight: 600; white-space: nowrap; }
+  .ev b .ms { font-size: 16px; }
+  .ev small { display: block; color: var(--ink2); font-size: var(--small); white-space: nowrap; margin-top: 2px; }
+  .ev.blocked { background: #f6f4f0; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink2); }
+  .ev.rest { background: repeating-linear-gradient(135deg, #f6f4f0 0 8px, #fff 8px 16px); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink2); }
+  .ev.study { cursor: grab; touch-action: none; transition: box-shadow .15s; }
+  .ev.study:hover { box-shadow: 0 6px 16px rgba(26,26,46,.1); }
+  .ev.m { background: var(--math-soft); } .ev.m b .ms { color: var(--math); }
+  .ev.r { background: var(--eng-soft); } .ev.r b .ms { color: var(--eng); }
+  .ev.c { background: var(--chem-soft); } .ev.c b .ms { color: var(--chem); }
+  .ev.q { background: var(--coach-soft); } .ev.q b .ms { color: var(--coach); }
+  .ev.new { animation: pop .4s both; }
+  @keyframes pop { 0% { transform: scale(.85); opacity: 0; } 70% { transform: scale(1.04); } 100% { transform: none; opacity: 1; } }
+  .ev.dragging { opacity: .35; }
+  .dragghost { position: absolute; z-index: 20; pointer-events: none; transform: rotate(-3deg); box-shadow: 0 14px 30px rgba(26,26,46,.18); background: #fff; border-radius: 14px; padding: 10px 14px; font-size: var(--small); font-weight: 600; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .preview { position: absolute; left: 5px; right: 5px; border-radius: 14px; border: 2px dashed var(--blue); background: rgba(59,110,246,.06); z-index: 2; pointer-events: none; font-size: var(--small); color: var(--blue); font-weight: 600; padding: 6px 10px; white-space: nowrap; overflow: hidden; }
+  .preview.bad { border-color: var(--chem); background: rgba(229,102,46,.06); color: var(--chem); }
+  .nudge { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--coach-soft); color: var(--coach); border-radius: 999px; padding: 10px 18px 10px 10px; font-size: var(--small); font-weight: 600; display: flex; gap: 8px; align-items: center; white-space: nowrap; z-index: 3; box-shadow: 0 4px 14px rgba(168,85,247,.12); }
+  .nudge .orb { width: 24px; height: 24px; }
+  .nudge.warn { background: var(--chem-soft); color: var(--chem); }
+  .nudge.flash { animation: up .35s both; }
+  .toast { position: absolute; left: 50%; top: 104px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 999px; padding: 10px 18px; font-size: var(--small); display: none; z-index: 30; white-space: nowrap; }
+  .toast.show { display: block; animation: up .3s both; }
+</style>
+</head>
+<body>
+<!-- Notsi logo (Figma: "notsi logo", node 109:857), drawn in white on the gradient orb -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="notsi" viewBox="0 0 80 80">
+    <g fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round">
+      <path d="M26.9 31C23.7 32.5 20.7 34.6 18.1 37.2C15.6 39.7 13.5 42.7 12 45.9C8.7 52.8 15.2 59.3 22.8 59.3H57.6C65.2 59.3 71.7 52.8 68.4 45.9C66.9 42.7 64.8 39.7 62.3 37.2C59.7 34.6 56.7 32.5 53.5 31" />
+      <path d="M36.4 32.2L49 10.5M44.3 32.2L50.6 21.3" />
+    </g>
+    <g fill="currentColor">
+      <path d="M30.6 42.2c.3-.8 1.4-.8 1.6 0l.5 1.2c.1.2.3.4.5.5l1.2.5c.8.3.8 1.4 0 1.6l-1.2.5c-.2.1-.4.3-.5.5l-.5 1.2c-.3.8-1.4.8-1.6 0l-.5-1.2c-.1-.2-.3-.4-.5-.5l-1.2-.5c-.8-.3-.8-1.4 0-1.6l1.2-.5c.2-.1.4-.3.5-.5z" />
+      <path d="M48.3 42.2c.3-.8 1.4-.8 1.6 0l.5 1.2c.1.2.3.4.5.5l1.2.5c.8.3.8 1.4 0 1.6l-1.2.5c-.2.1-.4.3-.5.5l-.5 1.2c-.3.8-1.4.8-1.6 0l-.5-1.2c-.1-.2-.3-.4-.5-.5l-1.2-.5c-.8-.3-.8-1.4 0-1.6l1.2-.5c.2-.1.4-.3.5-.5z" />
+      <path d="M21 9.8c.3-.9 1.7-.9 2 0l1.5 4.1c.1.3.3.5.6.6l4.1 1.5c.9.3.9 1.7 0 2l-4.1 1.5c-.3.1-.5.3-.6.6L23 24.3c-.3.9-1.7.9-2 0l-1.5-4.1c-.1-.3-.3-.5-.6-.6l-4.1-1.5c-.9-.3-.9-1.7 0-2l4.1-1.5c.3-.1.5-.3.6-.6z" />
+      <path d="M28 59.6c0 4.7 5.5 8.4 12.4 8.4s12.3-3.7 12.3-8.4z" />
+    </g>
+  </symbol>
+</svg>
+
+<div class="blob" style="width:520px;height:520px;background:#efe8ff;left:-160px;top:520px"></div>
+<div class="blob" style="width:460px;height:460px;background:#fff1cc;right:-80px;bottom:-120px"></div>
+<div class="blob" style="width:420px;height:420px;background:#f3e9ff;right:180px;top:-160px"></div>
+
+<nav class="nav">
+  <div class="n-logo">N</div>
+  <a id="nav-home"><span class="ms">home</span>Home</a>
+  <a id="nav-plan"><span class="ms">calendar_month</span>Plan</a>
+  <a><span class="ms">menu_book</span>Learn</a>
+  <a><span class="ms">insights</span>Progress</a>
+  <a class="notsi"><span class="orb"><svg><use href="#notsi" /></svg></span>Ask Notsi</a>
+  <div class="user"><span class="ms">person</span></div>
+</nav>
+<div class="toast" id="toast"></div>
+
+<!-- 1 · Welcome -->
+<section class="screen show" id="s-welcome">
+  <div class="welcome">
+    <div class="orb"><svg><use href="#notsi" /></svg></div>
+    <h1>Hi, I'm Notsi</h1>
+    <p>Your study buddy. I just need <b style="color:var(--ink)">two things</b> from you,<br />then I'll build a plan that fits your life.</p>
+    <div class="ctas"><button class="btn primary" id="go">Let's get started <span class="ms">arrow_forward</span></button><button class="btn ghost" id="later">I'll look around first</button></div>
+    <div class="peek" id="peek">No rush. It's just your goal and your week, about a minute.</div>
+  </div>
+  <div class="assure"><span class="ms">verified_user</span>You can change anything later. Notsi never changes your plan without asking.</div>
+</section>
+
+<!-- 2 · Conversation -->
+<section class="screen" id="s-chat">
+  <div class="chat" id="chat"></div>
+  <form class="composer off" id="composer"><input id="text" placeholder="Type an answer or pick one above…" autocomplete="off" /><span class="ms mic">mic</span><button class="send" type="submit" aria-label="Send"><span class="ms">arrow_upward</span></button></form>
+  <aside class="panel">
+    <div class="top"><h4>Your learning plan</h4><span class="status" id="status">Building…</span></div>
+    <div class="pbar" id="pbar"><i id="pfill"></i></div>
+    <div class="hint">I'll fill this in as we talk. Nothing is locked.</div>
+    <div class="slot" id="p-goal"><div class="ic"><span class="ms">flag</span></div><div><small>Goal</small><b>Waiting for you</b></div><span class="ms ok">check_circle</span></div>
+    <div class="slot" id="p-week"><div class="ic"><span class="ms">date_range</span></div><div><small>Your week</small><b>School, activities, free time</b></div><span class="ms ok">check_circle</span></div>
+    <div id="p-mini"></div>
+    <div class="slot" id="p-subj"><div class="ic"><span class="ms">menu_book</span></div><div><small>Subjects</small><b>From your exam</b></div><span class="ms ok">check_circle</span></div>
+    <div class="slot" id="p-daily"><div class="ic"><span class="ms">timer</span></div><div><small>Daily goal</small><b>I'll suggest one</b></div><span class="ms ok">check_circle</span></div>
+    <div class="tip" id="tip"><span class="ms">lightbulb</span><span id="tiptext"></span></div>
+  </aside>
+</section>
+
+<!-- 3 · Plan · Week view -->
+<section class="screen" id="s-plan">
+  <div class="pw-head">
+    <div><h1>Plan</h1><p>Drag anything onto your week. Notsi keeps it realistic.</p></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="seg"><button><span class="ms">chevron_left</span></button><button style="color:var(--ink)">Sep 21 – 27</button><button><span class="ms">chevron_right</span></button></div>
+      <div class="seg"><button><span class="ms">view_agenda</span>Day</button><button class="on"><span class="ms">view_week</span>Week</button><button><span class="ms">calendar_view_month</span>Month</button></div>
+      <button class="btn ghost sm" id="replay"><span class="ms">replay</span>Replay</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <h5><span class="ms">flag</span>Daily goal</h5>
+      <div class="goal"><div class="ring" id="ring"><div><span><b id="ring-n">0</b><small id="ring-of">of 30 min</small></span></div></div><p id="goal-text"></p></div>
+      <div class="goalchips" id="goalchips"><button data-g="20">20m</button><button data-g="30">30m</button><button data-g="45">45m</button><button data-g="60">60m</button></div>
+    </div>
+    <div class="card drag">
+      <h5><span class="ms">drag_pan</span>Drag to plan</h5>
+      <div class="lbl">SUBJECTS</div><div id="drag-subjects"></div>
+      <div class="lbl">ACTIVITIES &amp; LIFE</div><div id="drag-life"></div>
+    </div>
+  </div>
+  <div class="board" id="board">
+    <div class="times" id="times"></div>
+    <div id="lines"></div>
+    <div class="cols" id="cols"></div>
+    <div class="nudge" id="nudge"><span class="orb"><svg><use href="#notsi" /></svg></span><span id="nudge-text"></span></div>
+  </div>
+</section>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const chat = $("#chat");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const TODAY = new Date(2026, 8, 21); // Mon, Sep 21 2026 · week 1 = Sep 21–27
+const S = { exam: null, date: null, week: null, base: 30, lighter: false, schoolEnd: 15 };
+const ORB = `<div class="orb"><svg><use href="#notsi" /></svg></div>`;
+const ms = (n) => `<span class="ms">${n}</span>`;
+const cap = (t) => t.replace(/^./, (c) => c.toUpperCase());
+const show = (id) => document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("show", s.id === id));
+let toastT; const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2200); };
+const scroll = () => (chat.scrollTop = chat.scrollHeight);
+
+function add(html, cls = "") { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; chat.appendChild(d); scroll(); return d; }
+async function notsi(text, delay = 700) {
+  const t = add(`${ORB}<div class="bubble typing"><i></i><i></i><i></i></div>`, "msg");
+  await wait(delay); t.remove();
+  return add(`${ORB}<div class="bubble">${text}</div>`, "msg");
+}
+const me = (text) => add(`<div class="bubble">${text}</div>`, "msg me");
+const block = (html) => add(html, "indent");
+function fill(id, title, live = true) {
+  const el = $(id); el.querySelector("b").textContent = title;
+  el.classList.add("done"); if (live) { el.classList.add("live"); setTimeout(() => el.classList.remove("live"), 900); }
+}
+const progress = (p) => ($("#pfill").style.width = p + "%");
+const tip = (t, purple) => { $("#tiptext").textContent = t; $("#tip").classList.toggle("purple", !!purple); $("#tip .ms").textContent = purple ? "keyboard_command_key" : "lightbulb"; $("#tip").classList.add("show"); };
+const fmt = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const daysTo = (d) => Math.round((d - TODAY) / 864e5);
+
+/* ── 1 · Welcome ── */
+$("#go").onclick = start;
+$("#later").onclick = () => { $("#peek").classList.add("show"); $("#later").textContent = "Okay, let's do it"; $("#later").onclick = start; };
+
+let mode = null;
+async function start() {
+  show("s-chat");
+  await wait(300);
+  await notsi("First things first. What are you working towards?", 900);
+  const exams = [["PSAT", "edit_note"], ["SAT", "school"], ["ACT", "draw"], ["AP Exams", "workspace_premium"], ["School classes", "menu_book"], ["Something else", "more_horiz"]];
+  const opts = block(`<div class="opts">${exams.map(([e, i]) => `<button class="chip" data-e="${e}">${ms(i)}${e}</button>`).join("")}</div>`);
+  opts.querySelectorAll(".chip").forEach((b) => (b.onclick = () => pickExam(b, opts)));
+  $("#composer").classList.remove("off");
+  mode = "exam";
+}
+
+/* ── Thing 1: goal (exam + date) ── */
+async function pickExam(btn, opts) {
+  if (S.exam) return;
+  opts.querySelectorAll(".chip").forEach((b) => { b.disabled = true; b.classList.toggle("on", b === btn); });
+  await sendExam(btn.dataset.e);
+}
+const SUBJECTS = {
+  ACT: [["English", "r", "menu_book"], ["Math", "m", "calculate"], ["Science", "c", "science"], ["Reading", "r", "auto_stories"]],
+  default: [["Math", "m", "calculate"], ["R&W", "r", "menu_book"]],
+};
+const subjectsFor = () => SUBJECTS[S.exam] || SUBJECTS.default;
+async function sendExam(exam) {
+  S.exam = exam; mode = null;
+  document.querySelectorAll(".chip[data-e]").forEach((b) => (b.disabled = true));
+  me(exam);
+  fill("#p-goal", exam); progress(22);
+  $("#p-subj b").textContent = S.exam === "ACT" ? "4 sections · English to Science" : ["PSAT", "SAT"].includes(S.exam) ? "Math · Reading & Writing" : "Your enrolled subjects";
+  await notsi("Great choice! When's your test? If you're not sure, I can suggest a date.");
+  calendar(new Date(2026, 10, 1));
+}
+
+function calendar(month) {
+  const host = document.getElementById("calwrap") || block(`<div id="calwrap"></div>`).firstElementChild;
+  const y = month.getFullYear(), m = month.getMonth();
+  const first = (new Date(y, m, 1).getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
+  const lock = S.dateLocked ? "disabled" : "";
+  let cells = "MTWTFSS".split("").map((d) => `<span class="dow">${d}</span>`).join("");
+  for (let i = 0; i < first; i++) cells += `<span></span>`;
+  for (let d = 1; d <= dim; d++) { const dt = new Date(y, m, d); cells += `<button data-d="${d}" class="${S.date && +S.date === +dt ? "on" : ""}" ${dt <= TODAY || S.dateLocked ? "disabled" : ""}>${d}</button>`; }
+  host.innerHTML = `<div class="cal"><div class="hd"><button data-nav="-1" ${lock}>${ms("chevron_left")}</button>${month.toLocaleDateString("en-US", { month: "long", year: "numeric" })}<button data-nav="1" ${lock}>${ms("chevron_right")}</button></div><div class="grid7">${cells}</div>
+      <div class="sel">${S.date ? `${ms("event")}${S.date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} · ${daysTo(S.date)} days away` : ""}</div></div>
+    <div style="margin-top:12px"><button class="chip" id="suggest" ${lock}>${ms("help")}Not sure yet, suggest one</button></div>`;
+  host.querySelectorAll("[data-nav]").forEach((b) => (b.onclick = () => calendar(new Date(y, m + +b.dataset.nav, 1))));
+  host.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => pickDate(new Date(y, m, +b.dataset.d))));
+  host.querySelector("#suggest").onclick = () => pickDate(new Date(2026, 10, 14), true);
+  scroll();
+}
+
+async function pickDate(d, suggested) {
+  if (S.dateLocked) return;
+  S.date = d; S.dateLocked = true; calendar(new Date(d.getFullYear(), d.getMonth(), 1));
+  const n = daysTo(d);
+  me(suggested ? "Suggest one, please" : fmt(d));
+  if (suggested) await notsi(`The next sitting is <b>Sat, Nov 14</b>. I'll pencil that in.`, 600);
+  fill("#p-goal", `${S.exam} · ${fmt(d)} · ${n} days`); progress(45);
+  tip(n > 40 ? `${n} days is plenty of time. Short daily sessions work best.` : `${n} days is tight but doable. I'll focus on high-impact topics.`);
+  await wait(400);
+  await notsi("That's thing one done.<br />Now, what does a normal week look like? School, activities, anything. Say it how you'd tell a friend.", 900);
+  const ex = block(`<div class="example">Try<button id="ex">School till 3, soccer Mon &amp; Wed 4–6, orchestra Thursday evening. Weekends are mostly free.</button></div>`);
+  ex.querySelector("#ex").onclick = (e) => { $("#text").value = e.currentTarget.textContent; $("#text").focus({ preventScroll: true }); };
+  $("#text").placeholder = "Describe your week…"; $("#composer").classList.add("glow"); $("#text").focus({ preventScroll: true });
+  mode = "week";
+}
+
+/* ── Thing 2: your week (free text → understood tags) ── */
+$("#composer").onsubmit = (e) => {
+  e.preventDefault(); const v = $("#text").value.trim(); if (!v) return;
+  $("#text").value = "";
+  if (mode === "exam") sendExam(v.length < 20 ? v : v.slice(0, 18) + "…");
+  else if (mode === "week") sendWeek(v);
+  else if (mode === "change") changeSomething(v);
+  else { me(v); notsi("Noted! You can ask me anything about your plan."); }
+};
+
+const DAY = { mon: 0, tue: 1, wed: 2, thu: 3, fri: 4, sat: 5, sun: 6 };
+const DN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const hhmm = (h) => { const H = Math.floor(h), M = Math.round((h - H) * 60); return `${H > 12 ? H - 12 : H}${M ? ":" + String(M).padStart(2, "0") : ""}`; };
+const clock = (h) => `${hhmm(h)}${h % 1 ? "" : ":00"}`;
+function parseTime(str, weekend) {
+  const m = str.match(/(\d{1,2})(?::(\d\d))?\s*(?:am|pm)?\s*[–-]\s*(\d{1,2})(?::(\d\d))?/);
+  if (m) { let a = +m[1] + (m[2] ? +m[2] / 60 : 0), b = +m[3] + (m[4] ? +m[4] / 60 : 0); if (a < 9) a += 12; if (b < 10) b += 12; return [a, b]; }
+  if (/evening|night/.test(str)) return [18, 19.5];
+  if (/morning/.test(str)) return [9, 11];
+  return weekend ? [15, 19] : [16, 17.5];
+}
+function parseWeek(t) {
+  const s = t.toLowerCase(), tags = [];
+  const school = s.match(/school (?:till|until|to|ends at) (\d{1,2})/);
+  S.schoolEnd = school ? +school[1] + (+school[1] < 9 ? 12 : 0) : 15;
+  tags.push({ k: "school", i: "school", t: "School", d: `Mon–Fri · 8–${hhmm(S.schoolEnd)}`, days: [] });
+  const acts = [["soccer|football", "Soccer", "sport", "sports_soccer"], ["basketball", "Basketball", "sport", "sports_basketball"], ["swim", "Swimming", "sport", "pool"], ["tennis", "Tennis", "sport", "sports_tennis"], ["cricket", "Cricket", "sport", "sports_cricket"], ["orchestra|band|piano|guitar|music|violin", "Music", "music", "music_note"], ["dance", "Dance", "music", "music_note"], ["job|work|shift", "Part-time job", "work", "work"], ["tuition|tutor|coaching", "Tutoring", "work", "co_present"]];
+  for (const [re, name, k, i] of acts) {
+    const m = s.match(new RegExp(`(${re})([^,.;]*)`));
+    if (!m) continue;
+    const days = [...m[2].matchAll(/\b(mon|tue|wed|thu|fri|sat|sun)/g)].map((x) => DAY[x[1]]);
+    const dd = days.length ? days : [1];
+    const [a, b] = parseTime(m[2], dd.every((x) => x > 4));
+    const label = m[1] === "orchestra" ? "Orchestra" : m[1] === "band" ? "Band" : name;
+    tags.push({ k, i, t: label, d: `${dd.map((x) => DN[x]).join(", ")} · ${hhmm(a)}–${hhmm(b)} PM`, days: dd, from: a, to: b });
+  }
+  const busyWk = /weekends?\b[^,.;]*\b(busy|packed|full)/.test(s);
+  tags.push({ k: "free", i: "weekend", t: "Weekends", d: busyWk ? "Busy" : /weekend/.test(s) ? "Mostly free" : "Assumed free", days: busyWk ? [5, 6] : [], busy: busyWk });
+  return tags;
+}
+const activities = () => S.week.filter((g) => g.from);
+const weekendBusy = () => S.week.some((g) => g.k === "free" && g.busy);
+
+async function sendWeek(text) {
+  mode = null; $("#composer").classList.remove("glow");
+  document.querySelector("#ex")?.closest(".indent")?.remove();
+  me(text);
+  S.week = parseWeek(text);
+  await notsi("Got it! Here's what I understood:", 900);
+  const card = block(`<div class="tags"><div class="tagrow">${S.week.map((g, n) => `<div class="tg ${g.k}" style="animation-delay:${n * 90}ms">${ms(g.i)}<div>${g.t}<small>${g.d}</small></div></div>`).join("")}</div>
+     <div class="tagactions"><button class="btn primary sm" id="ok">${ms("check")}Looks right</button><button class="link" id="gcal">${ms("event")}Connect Google Calendar instead</button></div></div>`);
+  progress(65);
+  const actDays = new Set(activities().flatMap((g) => g.days.filter((d) => d < 5)));
+  fill("#p-week", `≈ ${Math.max(4, 12 - actDays.size * 1.5)} h free on weekdays`);
+  mini();
+  card.querySelector("#ok").onclick = () => confirmWeek(card);
+  card.querySelector("#gcal").onclick = () => toast("Calendar sync is optional. Using what you told me for now.");
+}
+function mini() {
+  const acts = activities(), wkBusy = weekendBusy();
+  $("#p-mini").innerHTML = `<div class="mini">${"MTWTFSS".split("").map((d, i) => {
+    const a = acts.find((g) => g.days.includes(i));
+    const cls = a ? { sport: "s", music: "mu", work: "w" }[a.k] : null;
+    const top = i < 5 || wkBusy ? `<span class="b"></span>` : `<span class="f" style="height:40px"></span>`;
+    const bottom = i < 5 ? `<span class="${cls || "f"}"></span>` : cls ? `<span class="${cls}"></span>` : "";
+    return `<div>${d}${top}${bottom}</div>`;
+  }).join("")}</div><div class="legend"><span>▬ Busy</span><span>┅ Free</span></div>`;
+}
+
+async function confirmWeek(card) {
+  card.querySelectorAll("button").forEach((b) => (b.disabled = true));
+  me("Looks right");
+  $("#composer").classList.add("off");
+  const acts = activities().map((g) => g.t.toLowerCase()); fill("#p-week", acts.length ? `School + ${acts.length > 2 ? acts.length + " activities" : acts.join(" & ")}` : "School · weekends free");
+  progress(82);
+  await notsi("That's all I need. I'll start balanced and use a short starter quiz to learn your level. Building your first week…", 1000);
+  fill("#p-subj", $("#p-subj b").textContent);
+  await wait(900);
+  reveal();
+}
+
+/* ── Plan reveal ── */
+function buildWeek() {
+  const actDays = new Set(activities().flatMap((g) => g.days));
+  const subj = subjectsFor(), base = S.base, wkBusy = weekendBusy();
+  const quizDay = [3, 4, 2, 1, 0, 5].find((i) => !actDays.has(i) && !(i === 5 && wkBusy)) ?? 3;
+  let si = 0, minutes = 0;
+  const sessions = DN.map((d, i) => {
+    let s;
+    if (i === 6 || (i >= 5 && wkBusy)) s = { rest: true };
+    else if (actDays.has(i) && i !== quizDay) s = { busy: activities().find((g) => g.days.includes(i)) };
+    else if (i === quizDay) s = { n: "Quiz", c: "q", ic: "quiz", min: 15 };
+    else { const [n, c, ic] = subj[si++ % subj.length]; s = { n, c, ic, min: i === 5 ? base + 15 : c === "m" ? base : Math.max(15, base - 10) }; }
+    if (s.min) minutes += s.min;
+    return { d, i, ...s };
+  });
+  return { sessions, count: sessions.filter((s) => s.min).length, hours: Math.round(minutes / 6) / 10, base, quizDay: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][quizDay] };
+}
+function planHTML(w) {
+  const freeAct = w.sessions.find((s) => s.busy)?.busy.t;
+  const wk = weekendBusy() ? "weekends" : "Sunday";
+  return `<div class="top"><h3>Week 1 · Sep 21 – 27</h3><span class="badge">${ms("spa")}${S.lighter ? "Extra light" : "Light start"}</span></div>
+    <div class="stats"><div style="background:var(--blue-soft)"><span class="ms" style="color:var(--blue)">event</span><span><b>${w.count}</b><small>sessions</small></span></div><div style="background:var(--math-soft)"><span class="ms" style="color:var(--math)">schedule</span><span><b>${w.hours} h</b><small>this week</small></span></div><div style="background:var(--sun-soft)"><span class="ms" style="color:var(--sun)">flag</span><span><b>${w.base} min</b><small>daily goal</small></span></div></div>
+    <div class="week">${w.sessions.map((s, i) => `<div class="day">${s.d}${s.min ? `<div class="ses ${s.c}" style="animation-delay:${i * 70}ms">${ms(s.ic)}${s.n}<br /><small>${s.min}m</small></div>` : s.busy ? `<div class="busy">${ms(s.busy.i)}${s.busy.t.split(" ")[0]}</div>` : `<div class="busy">${ms("bedtime")}Rest</div>`}</div>`).join("")}</div>
+    <div class="why">WHY THIS PLAN</div>
+    <ul><li>${ms("spa")}<span>Starting at ${w.base} min a day so it sticks. I'll grow it as you go.</span></li>
+    <li>${ms("event_available")}<span>${freeAct ? `${cap(freeAct.toLowerCase())} days and ${wk} stay free.` : `${cap(wk)} ${wk === "Sunday" ? "stays" : "stay"} free for rest.`}</span></li>
+    <li>${ms("quiz")}<span>${w.quizDay}'s 15-min starter quiz helps me learn your level.</span></li></ul>`;
+}
+async function reveal() {
+  const w = buildWeek();
+  $("#status").textContent = "Ready"; $("#status").classList.add("ready"); $("#pbar").classList.add("ready"); progress(100);
+  fill("#p-daily", `${w.base} min · grows with you`);
+  tip("Ask me anytime with ⌘K or the Notsi button at the top.", true);
+  await notsi("Your first week is ready. I started light on purpose: plans that fit your life are the ones that stick.", 700);
+  const card = block(`<div class="plan" id="plancard">${planHTML(w)}</div>
+    <div class="actions"><button class="btn primary" id="start">Looks great, plan my week ${ms("arrow_forward")}</button><button class="btn ghost" id="lighter">${ms("spa")}Make it lighter</button><button class="btn ghost" id="change">${ms("tune")}Change something</button></div>`);
+  card.querySelector("#start").onclick = openPlan;
+  card.querySelector("#lighter").onclick = async (e) => {
+    if (S.lighter) return; S.lighter = true; S.base = 20; e.currentTarget.disabled = true;
+    me("Make it lighter");
+    await notsi("Done. Sessions are now 20 minutes. You can always ramp up later.", 600);
+    $("#plancard").innerHTML = planHTML(buildWeek()); fill("#p-daily", "20 min · grows with you");
+    chat.appendChild(card); scroll();
+  };
+  card.querySelector("#change").onclick = () => { $("#composer").classList.remove("off"); $("#composer").classList.add("glow"); $("#text").placeholder = "e.g. No study on Fridays"; $("#text").focus({ preventScroll: true }); mode = "change"; };
+}
+async function changeSomething(v) {
+  mode = null; $("#composer").classList.remove("glow"); $("#composer").classList.add("off");
+  me(v);
+  await notsi("Got it. I'll rebalance around that, and you can fine-tune by dragging sessions on the next screen.", 800);
+  chat.appendChild($("#plancard").parentElement); scroll();
+}
+
+/* ── 3 · Plan · Week view (drag & drop) ── */
+const H0 = 15, H1 = 22, TOP = 112; // grid shows 3 PM – 10 PM; TOP = first hour line inside the board
+let PX = 0; // pixels per hour, measured on open
+const events = []; // { id, day, from, to, kind: busy|rest|study, n, ic, c, min }
+let uid = 0;
+const tone = { m: "math", r: "eng", c: "chem", q: "coach" };
+
+function openPlan() {
+  const w = buildWeek();
+  show("s-plan");
+  document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.id === "nav-plan"));
+  const board = $("#board");
+  PX = (board.clientHeight - TOP - 72) / (H1 - H0);
+  let t = `<div class="school">School<br />until ${hhmm(S.schoolEnd)}</div>`, l = "";
+  for (let h = H0; h <= H1; h++) { t += `<div style="top:${TOP + (h - H0) * PX}px">${hhmm(h)} PM</div>`; l += `<div class="hl" style="top:${TOP + (h - H0) * PX}px"></div>`; }
+  $("#times").innerHTML = t; $("#lines").innerHTML = l;
+  $("#cols").innerHTML = DN.map((d, i) => `<div class="col ${i === 0 ? "today" : ""}" data-day="${i}"><div class="dh"><small>${d}</small><b>${21 + i}</b><i><em></em></i></div></div>`).join("");
+  events.length = 0;
+  activities().forEach((g) => g.days.forEach((day) => events.push({ id: uid++, day, from: Math.max(H0, g.from), to: Math.min(H1, g.to), kind: "busy", n: g.t, ic: g.i })));
+  if (weekendBusy()) [5, 6].forEach((day) => { if (!events.some((e) => e.day === day)) events.push({ id: uid++, day, from: 15, to: 18, kind: "busy", n: "Busy", ic: "event_busy" }); });
+  events.push({ id: uid++, day: 6, from: 18.5, to: 21.5, kind: "rest", n: "Rest evening", ic: "bedtime", sub: "Protected" });
+  w.sessions.filter((s) => s.min).forEach((s) => { const from = freeSlot(s.i, s.min / 60, s.i >= 5 ? 16 : Math.max(16, S.schoolEnd + 1)); if (from != null) events.push({ id: uid++, day: s.i, from, to: from + s.min / 60, kind: "study", n: s.n, c: s.c, ic: s.ic, min: s.min }); });
+  $("#drag-subjects").innerHTML = subjectsFor().slice(0, 3).map(([n, c, ic]) => item(n, c, ic, c === "m" ? 30 : 20)).join("") + item("Mock test", "q", "assignment", 90);
+  $("#drag-life").innerHTML = activities().slice(0, 2).map((g) => staticItem(g.t, g.i, g.d.split(" · ")[0])).join("") + staticItem("Rest / free time", "bedtime", "Protected");
+  document.querySelectorAll(".item[data-n]").forEach((el) => el.addEventListener("pointerdown", (e) => startDrag(e, { n: el.dataset.n, c: el.dataset.c, ic: el.dataset.ic, min: +el.dataset.min })));
+  setGoal(S.base);
+  const a0 = activities()[0];
+  nudge(`I placed ${w.count} sessions around ${a0 ? a0.t.toLowerCase() : "school"}. Drag a subject in, or move any session.`);
+}
+const item = (n, c, ic, min) => `<div class="item" data-n="${n}" data-c="${c}" data-ic="${ic}" data-min="${min}"><span class="ms grip">drag_indicator</span><div class="ic" style="background:var(--${tone[c]}-soft);color:var(--${tone[c]})">${ms(ic)}</div><div><b>${n}</b><small>${min} min</small></div></div>`;
+const staticItem = (n, ic, sub) => `<div class="item static"><span class="ms grip" style="visibility:hidden">drag_indicator</span><div class="ic">${ms(ic)}</div><div><b>${n}</b><small>${sub}</small></div></div>`;
+
+const clash = (day, from, to, skip) => events.find((e) => e.day === day && e.id !== skip && from < e.to && to > e.from);
+function freeSlot(day, dur, start) { for (let h = start; h + dur <= H1; h += 0.5) if (!clash(day, h, h + dur)) return h; return null; }
+
+function renderEvents() {
+  document.querySelectorAll(".col .ev").forEach((e) => e.remove());
+  events.forEach((e) => {
+    const col = document.querySelector(`.col[data-day="${e.day}"]`);
+    const el = document.createElement("div");
+    const h = Math.max(e.to - e.from, 0.5) * PX - 6;
+    el.className = `ev ${e.kind === "busy" ? "blocked" : e.kind} ${e.c || ""} ${e.fresh ? "new" : ""}`;
+    el.dataset.id = e.id;
+    el.style.top = TOP + (e.from - H0) * PX + 3 + "px"; el.style.height = h + "px";
+    el.innerHTML = `<b>${ms(e.ic)}${e.n}</b>${h > 44 ? `<small>${e.kind === "study" ? `${clock(e.from)} · ${e.min}m` : e.sub || `${hhmm(e.from)}–${hhmm(e.to)} PM`}</small>` : ""}`;
+    if (e.kind === "study") el.addEventListener("pointerdown", (ev) => startDrag(ev, e));
+    col.appendChild(el); e.fresh = false;
+  });
+  document.querySelectorAll(".col").forEach((c) => { const d = +c.dataset.day; const m = events.filter((e) => e.day === d && e.kind === "study").reduce((a, e) => a + e.min, 0); c.querySelector("em").style.width = Math.min(100, (m / S.base) * 100) + "%"; });
+  updateRing();
+}
+
+/* pointer drag: from the side list (new) or an existing session (move) */
+let drag = null;
+function startDrag(e, src) {
+  e.preventDefault();
+  const ghost = document.createElement("div"); ghost.className = "dragghost";
+  ghost.innerHTML = `${ms(src.ic)}${src.n} · ${src.min}m`; document.body.appendChild(ghost);
+  const prev = document.createElement("div"); prev.className = "preview";
+  drag = { src, ghost, prev, target: null };
+  if (src.id != null) document.querySelector(`.ev[data-id="${src.id}"]`)?.classList.add("dragging");
+  moveDrag(e);
+  window.addEventListener("pointermove", moveDrag); window.addEventListener("pointerup", endDrag, { once: true });
+}
+function moveDrag(e) {
+  if (!drag) return;
+  drag.ghost.style.left = e.clientX + 12 + "px"; drag.ghost.style.top = e.clientY - 18 + "px";
+  drag.ghost.style.display = "none"; const under = document.elementFromPoint(e.clientX, e.clientY); drag.ghost.style.display = "";
+  const col = under && under.closest(".col");
+  document.querySelectorAll(".col.drop").forEach((c) => c !== col && c.classList.remove("drop"));
+  if (!col) { drag.prev.remove(); drag.target = null; return; }
+  col.classList.add("drop");
+  const r = col.getBoundingClientRect(), dur = drag.src.min / 60;
+  let from = H0 + Math.round(((e.clientY - r.top - TOP) / PX) * 2) / 2;
+  from = Math.max(H0, Math.min(H1 - dur, from));
+  const day = +col.dataset.day, hit = clash(day, from, from + dur, drag.src.id);
+  drag.target = { day, from, hit };
+  drag.prev.className = "preview" + (hit ? " bad" : "");
+  drag.prev.style.top = TOP + (from - H0) * PX + 3 + "px"; drag.prev.style.height = dur * PX - 6 + "px";
+  drag.prev.textContent = hit ? `Clashes with ${hit.n}` : `${clock(from)} · fits ✓`;
+  col.appendChild(drag.prev);
+}
+function endDrag() {
+  window.removeEventListener("pointermove", moveDrag);
+  const { src, target } = drag; drag.ghost.remove(); drag.prev.remove(); drag = null;
+  document.querySelectorAll(".col.drop").forEach((c) => c.classList.remove("drop"));
+  document.querySelectorAll(".ev.dragging").forEach((el) => el.classList.remove("dragging"));
+  if (!target) return;
+  const dur = src.min / 60;
+  if (target.hit) {
+    const alt = freeSlot(target.day, dur, Math.max(H0, target.hit.to));
+    nudge(alt != null ? `That clashes with ${target.hit.n.toLowerCase()}. ${DN[target.day]} ${clock(alt)} PM is free right after.` : `${DN[target.day]} is full. Try another day.`, true);
+    return;
+  }
+  if (src.id != null) Object.assign(src, { day: target.day, from: target.from, to: target.from + dur, fresh: true });
+  else events.push({ id: uid++, day: target.day, from: target.from, to: target.from + dur, kind: "study", n: src.n, c: src.c, ic: src.ic, min: src.min, fresh: true });
+  renderEvents();
+  const before = events.find((e) => e.day === target.day && e.kind === "busy" && e.to <= target.from && target.from - e.to <= 1);
+  nudge(`${DN[target.day]} ${clock(target.from)} PM works${before ? `, right after ${before.n.toLowerCase()}` : ""}. ${src.n} · ${src.min} min ${src.id != null ? "moved" : "added"}.`);
+}
+function nudge(text, warn) {
+  const n = $("#nudge"); $("#nudge-text").textContent = text;
+  n.classList.toggle("warn", !!warn); n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
+}
+function setGoal(g) {
+  S.base = g;
+  document.querySelectorAll("#goalchips button").forEach((b) => b.classList.toggle("on", +b.dataset.g === g));
+  renderEvents();
+}
+document.querySelectorAll("#goalchips button").forEach((b) => (b.onclick = () => { setGoal(+b.dataset.g); nudge(`Daily goal set to ${b.dataset.g} min. I'll grow sessions toward it week by week.`); }));
+function updateRing() {
+  const today = events.filter((e) => e.day === 0 && e.kind === "study").reduce((a, e) => a + e.min, 0);
+  const pct = Math.min(100, (today / S.base) * 100);
+  $("#ring").style.background = `conic-gradient(var(--blue) ${pct}%, var(--blue-soft) 0)`;
+  $("#ring-n").textContent = today; $("#ring-of").textContent = `of ${S.base} min`;
+  $("#goal-text").innerHTML = today >= S.base ? `<b>Today is covered</b>Nice and realistic.` : `<b>${S.base - today} min open today</b>Drag a subject onto Monday.`;
+}
+$("#replay").onclick = () => location.reload();
+</script>
+</body>
+</html>

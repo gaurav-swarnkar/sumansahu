@@ -1,0 +1,129 @@
+/*
+ * Notesight · Attempt 2 "Playful minimal" design system, shared by every prototype page.
+ * Source: Figma "Sumansahu_Portfolio_Projects" → Components → Attempt 2 · Style tile.
+ * Each page is designed on a 1440 × 1024 canvas.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Colour */
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --ink: #1a1a2e;
+  --ink-2: #5b5b6e;
+  --muted: #9a9aab;
+  --line: #eeebe6;
+  --blue: #3b6ef6;
+  --blue-soft: #e4ecff;
+  --math: #6e56cf;
+  --math-soft: #ede9ff;
+  --eng: #1f9d6b;
+  --eng-soft: #dff6ec;
+  --chem: #e5662e;
+  --chem-soft: #ffeadd;
+  --sun: #f5b014;
+  --sun-soft: #fff4d6;
+  --coach: #a855f7;
+  --coach-soft: #f5edff;
+
+  /* Radius */
+  --r-sm: 18px;
+  --r-md: 24px;
+  --r-lg: 32px;
+  --r-pill: 999px;
+
+  /* Type scale: Display 56 · Title 32 · Heading 20 · Body 16 · Small 13 */
+  --fs-display: 56px;
+  --fs-title: 32px;
+  --fs-heading: 20px;
+  --fs-body: 16px;
+  --fs-small: 13px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: var(--bg); }
+
+body {
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The fixed design canvas. Pages are scaled to fit wherever they are embedded. */
+.canvas {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  overflow: hidden;
+  padding: 40px 96px;
+  background: var(--bg);
+}
+
+/* Soft colour blobs in the background */
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.7; pointer-events: none; z-index: 0; }
+.blob.lavender { background: var(--math-soft); }
+.blob.mint { background: var(--eng-soft); }
+.blob.peach { background: var(--chem-soft); }
+.blob.sun { background: var(--sun-soft); }
+.canvas > *:not(.blob) { position: relative; z-index: 1; }
+
+/* ----- Top navigation ----- */
+.nav {
+  display: flex; align-items: center; gap: 6px;
+  width: max-content; margin: 0 auto;
+  padding: 6px; background: var(--surface);
+  border-radius: var(--r-pill);
+  box-shadow: 0 6px 24px rgba(26, 26, 46, 0.06);
+}
+.nav .brand { display: flex; align-items: center; gap: 8px; padding: 0 14px 0 4px; font-weight: 600; font-size: 17px; }
+.nav .logo { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 700; }
+.nav a { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--r-pill); color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; }
+.nav a.active { background: var(--blue); color: #fff; }
+.nav a.notsi { background: var(--math); color: #fff; }
+.nav .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--line); margin-left: 6px; }
+
+/* ----- Text ----- */
+.eyebrow { font-size: 15px; color: var(--ink-2); }
+.title { font-size: 40px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+.heading { font-size: var(--fs-heading); font-weight: 600; }
+.small { font-size: var(--fs-small); color: var(--ink-2); }
+.muted { color: var(--muted); }
+
+/* ----- Surfaces ----- */
+.card { background: var(--surface); border-radius: var(--r-md); padding: 24px; }
+.card.sun { background: var(--sun-soft); border: 1.5px solid var(--sun); }
+.card.coach { background: var(--coach-soft); }
+.card.math { background: var(--math-soft); }
+.card.eng { background: var(--eng-soft); }
+.card.chem { background: var(--chem-soft); }
+
+/* ----- Buttons ----- */
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 15px; padding: 14px 24px; border-radius: var(--r-pill); }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.sun { background: var(--sun); color: var(--ink); }
+.btn.ghost { background: var(--surface); color: var(--ink); }
+.btn.link { background: none; padding: 0; color: var(--ink-2); font-weight: 500; font-size: var(--fs-small); }
+
+/* ----- Chips & tags ----- */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--r-pill); background: var(--surface); font-size: 14px; font-weight: 600; }
+.tag { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; background: var(--sun-soft); color: var(--ink); }
+
+/* Subject icon square */
+.subject { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex-shrink: 0; }
+.subject.math { background: var(--math-soft); color: var(--math); }
+.subject.eng { background: var(--eng-soft); color: var(--eng); }
+.subject.chem { background: var(--chem-soft); color: var(--chem); }
+.subject.music { background: var(--line); color: var(--ink-2); }
+
+/* Notsi avatar */
+.notsi-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--chem); color: #fff; display: grid; place-items: center; font-size: 22px; }
+
+/* Layout helpers */
+.row { display: flex; gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.grow { flex: 1; }
+.between { justify-content: space-between; }
+.center { align-items: center; }

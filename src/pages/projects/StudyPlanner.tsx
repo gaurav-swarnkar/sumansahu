@@ -3,6 +3,8 @@ import { faLightbulb, faCalendarDays, faFire, faClipboardList, faLock, faHeartBr
 import { motion } from "framer-motion";
 import { useState, useRef } from "react";
 import ProjectImage from "../../components/ProjectImage";
+import PrototypeShowcase from "../../components/PrototypeShowcase";
+import RetentionFlow from "../../components/RetentionFlow";
 import ScreenCarousel from "../../components/ScreenCarousel";
 import journeyImage from "../../assets/images/projects/study-planner/sections/concept/user-journey.png";
 import conceptAgent from "../../assets/images/projects/study-planner/sections/concept/ai-agent.png";
@@ -23,10 +25,8 @@ import recovery3 from "../../assets/images/projects/study-planner/sections/solut
 import momentum1 from "../../assets/images/projects/study-planner/sections/solution/momentum-1.png";
 import momentum2 from "../../assets/images/projects/study-planner/sections/solution/momentum-2.png";
 import momentum3 from "../../assets/images/projects/study-planner/sections/solution/momentum-3.png";
-import summaryImage from "../../assets/images/projects/study-planner/sections/summary.jpg";
 import behavioralSegmentsImage from "../../assets/images/projects/study-planner/sections/behavioral-segments.jpg";
 import researchHighlightsImage from "../../assets/images/projects/study-planner/sections/research-highlights.jpg";
-import businessObjectivesImage from "../../assets/images/projects/study-planner/sections/business-objectives.jpg";
 import sumansahuImage from "../../assets/images/common/suman-sahu.png";
 import student1 from "../../assets/images/projects/study-planner/student-1.png";
 import student2 from "../../assets/images/projects/study-planner/student-2.png";
@@ -249,7 +249,7 @@ const solutions = [
   { problem: "Overplanning", title: "Plans sized to real time", text: "The planner starts from the time a student actually has and caps each day's load, so plans stay achievable instead of ambitious.", slides: [{ src: overplanning1, title: "Set available time per day", text: "Students tell the planner how much time they really have each day, before any sessions are added." }, { src: overplanning2, title: "Daily load kept within limits", text: "The plan never schedules more study than the time available, so every day stays achievable." }, { src: overplanning3, title: "A warning when a plan is overloaded", text: "If a student adds too much, Notsi flags it and suggests what to move or drop." }] },
   { problem: "Poor plan-action fit", title: "Sessions that fit the day", text: "Study sessions are placed around fixed commitments like school, tuition and activities, in short blocks that fit the gaps.", slides: [{ src: fit1, title: "Add fixed commitments", text: "School, tuition, activities and family time go in first, so the plan works around real life." }, { src: fit2, title: "Sessions placed in free gaps", text: "Study sessions are slotted into the gaps between commitments automatically." }, { src: fit3, title: "Short, focused session blocks", text: "Sessions are short and focused, which makes them easier to start and finish." }] },
   { problem: "Lack of flexibility", title: "Change plans in one step", text: "Students can move a session or ask Notsi to rebalance the week, and the rest of the plan adjusts automatically.", slides: [{ src: flexibility1, title: "Drag a session to a new time", text: "Any session can be moved with a drag; the rest of the day adjusts around it." }, { src: flexibility2, title: "Ask Notsi to rebalance the week", text: "One request to Notsi rebalances the whole week when priorities change." }, { src: flexibility3, title: "The updated week at a glance", text: "Students see exactly what changed, so they stay in control of their plan." }] },
-  { problem: "Weak recovery", title: "Missed sessions are rescheduled, not lost", text: "When a session is missed, Notsi proposes a catch-up plan the student can apply or tweak, so one bad day doesn't end the plan.", slides: [{ src: recovery1, title: "A missed session is detected", text: "When a session is missed, the planner notices instead of silently falling behind." }, { src: recovery2, title: "Proposed changes to catch up", text: "Notsi proposes a catch-up plan: short reviews placed in the days ahead." }, { src: recovery3, title: "Apply or tweak the new plan", text: "Students apply the proposal in one tap or tweak it, and keep going." }] },
+  { problem: "Weak recovery", title: "Missed sessions are rescheduled, not lost", text: "When a session is missed, Notsi proposes a catch-up plan the student can apply or tweak, so one bad day doesn't end the plan.", slides: [{ src: recovery1, html: "study-planner/recovery-1-home-nudge.html", title: "A missed session is detected", text: "When a session is missed, the planner notices instead of silently falling behind." }, { src: recovery2, title: "Proposed changes to catch up", text: "Notsi proposes a catch-up plan: short reviews placed in the days ahead." }, { src: recovery3, title: "Apply or tweak the new plan", text: "Students apply the proposal in one tap or tweak it, and keep going." }] },
   { problem: "Reduced momentum", title: "Progress you can see", text: "Streaks, a weekly goal and visible progress turn studying into a habit worth keeping.", slides: [{ src: momentum1, title: "Weekly goal progress", text: "A weekly goal ring shows how close the student is to their target." }, { src: momentum2, title: "Study streaks", text: "Streaks reward showing up every day, building a habit over time." }, { src: momentum3, title: "Progress by subject", text: "Progress per subject shows learning, not just time spent." }] },
 ];
 
@@ -588,8 +588,14 @@ export default function StudyPlanner() {
             </p>
           </div>
 
-          {/* IMAGE (16:12) — replace sections/summary.jpg */}
-          <ProjectImage src={summaryImage} alt="Students planning their study week together" />
+          {/* PROTOTYPE SHOWCASE — pages live in public/prototypes/study-planner/onboarding-*.html */}
+          <PrototypeShowcase
+            title="Onboarding journey"
+            tabs={[
+              { label: "After", page: "study-planner/onboarding-after.html", caption: "Redesigned onboarding: Notsi, the AI study buddy, asks just two things (your goal and your week), builds a first plan live, then hands you a week you can drag and rearrange. Try typing your own week." },
+              { label: "Before", page: "study-planner/onboarding-before.html", caption: "Original onboarding: an eight-question wizard ahead of any plan, ending on a generic dashboard and a calendar that ignores most of the answers." },
+            ]}
+          />
 
           {/* Impact Highlights */}
           <div className="space-y-8 pt-6 scroll-mt-8">
@@ -1284,8 +1290,8 @@ export default function StudyPlanner() {
           {/* Business Objectives */}
           <div className="space-y-6 pt-8">
             <h2 className="text-3xl font-bold text-ink">Business Objectives</h2>
-            {/* IMAGE (16:8) — replace sections/business-objectives.jpg */}
-            <ProjectImage src={businessObjectivesImage} alt="Business objectives" size="small" />
+            {/* DATA — 100-student proportional flow (src/components/RetentionFlow.tsx) */}
+            <RetentionFlow />
             <div className="grid gap-4 md:grid-cols-3">
               {[
                 { n: "01", title: "Improve retention", text: <>Lift Day-7 retention from <strong>10% to 25%</strong> and build stronger long-term usage.</>, target: "25% Day-7 retention", achieved: "37% achieved" },
