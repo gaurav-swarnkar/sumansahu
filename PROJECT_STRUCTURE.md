@@ -36,6 +36,9 @@ sumansahu/
 │   │   │                          and the list that picks the right case study
 │   │   ├── ProjectImage.tsx       Project image box: 16:12 (large), 16:8 (small) or 16:10 (screen), shimmer while loading
 │   │   ├── ScreenCarousel.tsx     Swipeable image carousel with an explanation block on each slide
+│   │   ├── PrototypeFrame.tsx     Shows one HTML prototype page, scaled to fit (optionally clickable)
+│   │   ├── PrototypeShowcase.tsx  Tabbed clickable prototypes (After / Before)
+│   │   ├── RetentionFlow.tsx      Interactive 100-student flow chart (Study Planner → Business Objectives)
 │   │   ├── ProjectMockups.tsx     Illustrated mockups drawn in code (Projects page, banners)
 │   │   ├── ConnectButton.tsx      "Let's connect" button and contact drawer
 │   │   ├── IntroductionModal.tsx  Intro pop-up on /portfolio
@@ -79,6 +82,13 @@ sumansahu/
 │
 ├── public/                    Files copied as-is (reached by URL, not imported)
 │   └── prototypes/                Clickable HTML prototypes opened by the Experience button
+│       └── study-planner/         Small HTML screens built from Figma (1440 × 1024 each)
+│           ├── index.html         Gallery of every page (open /prototypes/study-planner/)
+│           ├── _template.html     Copy this to start a new page
+│           ├── _shared/notesight.css  Notesight design system: colours, type, buttons, cards
+│           ├── onboarding-after.html   Clickable Notsi onboarding (Project summary → After tab)
+│           ├── onboarding-before.html  Clickable old onboarding (Project summary → Before tab)
+│           └── recovery-1-home-nudge.html …
 │
 ├── docs/                      Notes: case-study pattern, admin panel guides
 ├── scripts/                   deploy-ftp.ps1 (upload dist/ to sumansahu.in by FTP)
@@ -117,6 +127,12 @@ The **Concept Selection** (Pugh) matrix is built from the `pughConcepts` and `pu
 
 Replace a file with the same name and it shows up. Other sizes still work: the picture is cropped to fit the shape.
 To add another one, in the page file write `<ProjectImage src={myImage} alt="…" />` (16:12) or add `size="small"` (16:8), and import the file at the top.
+
+### HTML prototype screens (instead of images)
+Prototype pages live in `public/prototypes/study-planner/`. Each is a 1440 × 1024 HTML screen styled by `_shared/notesight.css` (the onboarding pages carry their own styles, matching the old and new product). Show one as a still with `<PrototypeFrame page="…" />`, or as clickable tabs with `<PrototypeShowcase tabs={[…]} />` (used in the Study Planner project summary).
+1. Copy `_template.html`, rename it (e.g. `ftue-2-goal.html`) and build the screen.
+2. Add it to the `pages` list in `index.html` so it shows in the gallery.
+3. Show it on the portfolio: in `src/pages/projects/StudyPlanner.tsx`, add `html: "study-planner/ftue-2-goal.html"` to a carousel slide (it replaces that slide's image), or place `<PrototypeFrame page="study-planner/ftue-2-goal.html" title="…" />` anywhere. It scales to fit its box.
 
 ### Change text on a project page
 Open that project's file in `src/pages/projects/` and search for the sentence.
