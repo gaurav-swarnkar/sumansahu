@@ -41,7 +41,7 @@ sumansahu/
 │   │   ├── IntroductionModal.tsx  Intro pop-up on /portfolio
 │   │   ├── JourneyCarousel.tsx    Video carousel on the About page
 │   │   ├── HeroAmbient.tsx        Soft moving circles on the Home page
-│   │   ├── HeroPortrait.tsx       Home page portrait: transparent looping video, still image on Safari/iOS
+│   │   ├── HeroPortrait.tsx       Home page portrait: transparent looping video (still image only if it fails)
 │   │   └── ProtectedRoute.tsx     Keeps the admin dashboard behind the login
 │   │
 │   ├── data/                  CONTENT YOU EDIT WITHOUT TOUCHING LAYOUT
