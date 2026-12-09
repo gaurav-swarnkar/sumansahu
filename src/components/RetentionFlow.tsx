@@ -4,7 +4,9 @@ import { useState } from "react";
  * Proportional flow (band width = number of students) for a 100-student sample.
  * 100 sign up → split at Day 7 (still learning / dropped) → still-learning splits again at Habit.
  *   Before: 10 still learning, 90 dropped · 3 self-sustaining, 7 need nudges (business case)
- *   After:  37 still learning, 63 dropped · 3× daily learning time (results). No self-sustaining figure, so no split.
+ *   After:  37 still learning, 63 dropped · 3× daily learning time (results).
+ *           The case study has no After habit split: 22 self-sustaining / 15 need nudges is an ESTIMATE
+ *           (set by the author, about 60% of retained) and is labelled as such in the chart.
  *   Target 25 (objective 01) is shown as a dashed marker.
  * Each scenario is one colour; checkboxes show Before, After or both overlaid.
  */
@@ -13,8 +15,8 @@ type Key = "before" | "after";
 type Band = { id: string; label: string; value: number; d: string };
 
 const SC = {
-  before: { label: "Before", color: "#8b5cf6", retained: 10, self: 3 as number | null, habit: "need nudges" },
-  after: { label: "After", color: "#1f9d6b", retained: 37, self: null as number | null, habit: "3× daily learning time" },
+  before: { label: "Before", color: "#e5662e", retained: 10, self: 3 as number | null, estimate: false, habit: "need nudges" },
+  after: { label: "After", color: "#1f9d6b", retained: 37, self: 22 as number | null, estimate: true, habit: "3× daily learning time" },
 };
 const TARGET = 25;
 
@@ -64,7 +66,7 @@ export default function RetentionFlow() {
       ? `Of 100 students, Day-7 retention went from ${SC.before.retained} to ${SC.after.retained}, past the target of ${TARGET}. Dropouts fell from ${100 - SC.before.retained} to ${100 - SC.after.retained}.`
       : keys[0] === "before"
         ? `Before: of 100 students, ${SC.before.retained} were still learning on Day 7 and only ${SC.before.self} kept going without a nudge.`
-        : `After: of 100 students, ${SC.after.retained} were still learning on Day 7 (target ${TARGET}), with 3× the daily learning time.`;
+        : `After: of 100 students, ${SC.after.retained} were still learning on Day 7 (target ${TARGET}), with 3× the daily learning time. Est. ${SC.after.self} kept going without a nudge.`;
 
   const halo = { paintOrder: "stroke" as const, stroke: "#fff", strokeWidth: 5, strokeLinejoin: "round" as const };
   const swatch = (k: Key, x: number, y: number) => <rect x={x} y={y - 9} width={10} height={10} rx={2} fill={SC[k].color} />;
@@ -105,21 +107,27 @@ export default function RetentionFlow() {
             <text key={t as string} x={x as number} y={16} textAnchor={a as "start" | "middle"} className="fill-ink/40 text-[13px] font-semibold uppercase tracking-wider">{t}</text>
           ))}
 
-          {keys.map((k) => (
+          {/* Both: After fill underneath, Before solid over it (white underlay keeps the overlap clean orange), After outline on top */}
+          {[...keys].reverse().map((k) => (
             <g key={k}>
               {bands(k).map((b) => {
                 const hot = hover?.k === k && hover.b.id === b.id;
                 return (
-                  <path key={b.id} d={b.d} fill={SC[k].color}
-                    fillOpacity={hot ? 0.85 : !both ? 0.65 : k === "before" ? 0.5 : 0.2}
-                    stroke={both && k === "after" ? SC.after.color : "none"} strokeWidth={2.5} strokeLinejoin="round"
-                    style={{ cursor: "pointer", transition: "fill-opacity .25s" }}
-                    onPointerEnter={() => setHover({ k, b })} onPointerLeave={() => setHover(null)}>
-                    <title>{`${SC[k].label}: ${b.value} of 100 ${b.label}`}</title>
-                  </path>
+                  <g key={b.id}>
+                    {both && k === "before" && <path d={b.d} fill="#fff" />}
+                    <path d={b.d} fill={SC[k].color}
+                      fillOpacity={hot ? 0.85 : !both ? 0.65 : k === "before" ? 0.6 : 0.3}
+                      style={{ cursor: "pointer", transition: "fill-opacity .25s" }}
+                      onPointerEnter={() => setHover({ k, b })} onPointerLeave={() => setHover(null)}>
+                      <title>{`${SC[k].label}: ${b.value} of 100 ${b.label}`}</title>
+                    </path>
+                  </g>
                 );
               })}
             </g>
+          ))}
+          {both && bands("after").map((b) => (
+            <path key={`o-${b.id}`} d={b.d} fill="none" stroke={SC.after.color} strokeWidth={2.5} strokeLinejoin="round" pointerEvents="none" />
           ))}
 
           {/* Target marker on the Day-7 still-learning node */}
@@ -134,7 +142,7 @@ export default function RetentionFlow() {
             const y = TOP + 12 + i * 44;
             const [main, sub] = k === "before"
               ? [`${SC.before.self} self-sustaining`, `${SC.before.retained - (SC.before.self as number)} need nudges (97% overall)`]
-              : [`${SC.after.retained} kept learning`, "3× daily learning time"];
+              : [`${SC.after.self} self-sustaining (est.)`, `${SC.after.retained - (SC.after.self as number)} need nudges (est.)`];
             return (
               <g key={k}>
                 {swatch(k, X2 + 14, y)}
@@ -153,11 +161,11 @@ export default function RetentionFlow() {
           <tbody>
             <tr className="border-t border-ink/5"><td className="py-1">Still learning on Day 7</td><td>{SC.before.retained}</td><td>{SC.after.retained} (target {TARGET})</td></tr>
             <tr className="border-t border-ink/5"><td className="py-1">Dropped by Day 7</td><td>{100 - SC.before.retained}</td><td>{100 - SC.after.retained}</td></tr>
-            <tr className="border-t border-ink/5"><td className="py-1">Habit</td><td>{SC.before.self} self-sustaining, {SC.before.retained - (SC.before.self as number)} need nudges</td><td>3× daily learning time</td></tr>
+            <tr className="border-t border-ink/5"><td className="py-1">Habit</td><td>{SC.before.self} self-sustaining, {SC.before.retained - (SC.before.self as number)} need nudges</td><td>{SC.after.self} self-sustaining, {SC.after.retained - (SC.after.self as number)} need nudges (estimate)</td></tr>
           </tbody>
         </table>
       </details>
-      <p className="mt-2 text-xs text-ink/40">Band width = number of students in a 100-student sample, scaled from the measured rates. Tick Before, After or both; hover a band for its numbers.</p>
+      <p className="mt-2 text-xs text-ink/40">Band width = number of students in a 100-student sample, scaled from the measured rates. After habit split (self-sustaining vs nudges) is an estimate. Tick Before, After or both; hover a band for its numbers.</p>
     </div>
   );
 }

@@ -39,6 +39,7 @@ sumansahu/
 │   │   ├── PrototypeFrame.tsx     Shows one HTML prototype page, scaled to fit (optionally clickable)
 │   │   ├── PrototypeShowcase.tsx  Tabbed clickable prototypes (After / Before)
 │   │   ├── RetentionFlow.tsx      Interactive 100-student flow chart (Study Planner → Business Objectives)
+│   │   ├── SegmentMindMap.tsx     Study Planner behavioral-segmentation mind map (outcomes → behaviours)
 │   │   ├── ProjectMockups.tsx     Illustrated mockups drawn in code (Projects page, banners)
 │   │   ├── ConnectButton.tsx      "Let's connect" button and contact drawer
 │   │   ├── IntroductionModal.tsx  Intro pop-up on /portfolio
@@ -58,7 +59,8 @@ sumansahu/
 │   ├── lib/                   HELPER CODE (no visible UI)
 │   │   ├── transitions.ts         Page and panel animations
 │   │   ├── analytics.ts           Visitor tracking for the admin dashboard
-│   │   └── adminTypes.ts          Data types used by analytics
+│   │   ├── adminTypes.ts          Data types used by analytics
+│   │   └── mediaSkeleton.ts       Shimmer on every image/video until it loads (add data-no-skeleton to skip one)
 │   │
 │   └── assets/                ALL IMAGES AND VIDEOS
 │       ├── images/

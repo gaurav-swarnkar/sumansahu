@@ -1458,7 +1458,7 @@ function Roadmap() {
 
 export default function RecipeStockCaseStudy() {
   return (
-    <div className="flex h-full flex-col px-4 py-12 lg:px-7 lg:py-20">
+    <div className="flex flex-col px-4 py-12 lg:px-7 lg:py-20">
       <div className="space-y-24 max-w-4xl mx-auto w-full">
         {/* ===== 01 SUMMARY ===== */}
         <section id="project-summary" className="space-y-8 scroll-mt-8 [&>header>h1]:mt-0">
