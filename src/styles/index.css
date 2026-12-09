@@ -220,3 +220,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .skeleton-shimmer-light { animation: none; }
 }
+
+/* Site-wide image/video skeleton (added and removed by src/lib/mediaSkeleton.ts) */
+.media-skeleton {
+  background-color: rgba(120, 110, 150, 0.1);
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  color: transparent; /* hide alt text while loading */
+}
+.media-ready {
+  animation: media-fade-in 0.4s ease-out;
+}
+@keyframes media-fade-in {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-skeleton, .media-ready { animation: none; }
+}

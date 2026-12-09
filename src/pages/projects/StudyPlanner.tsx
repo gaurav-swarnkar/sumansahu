@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useState, useRef } from "react";
 import ProjectImage from "../../components/ProjectImage";
 import PrototypeShowcase from "../../components/PrototypeShowcase";
+import SegmentMindMap from "../../components/SegmentMindMap";
 import RetentionFlow from "../../components/RetentionFlow";
 import ScreenCarousel from "../../components/ScreenCarousel";
 import journeyImage from "../../assets/images/projects/study-planner/sections/concept/user-journey.png";
@@ -25,7 +26,6 @@ import recovery3 from "../../assets/images/projects/study-planner/sections/solut
 import momentum1 from "../../assets/images/projects/study-planner/sections/solution/momentum-1.png";
 import momentum2 from "../../assets/images/projects/study-planner/sections/solution/momentum-2.png";
 import momentum3 from "../../assets/images/projects/study-planner/sections/solution/momentum-3.png";
-import behavioralSegmentsImage from "../../assets/images/projects/study-planner/sections/behavioral-segments.jpg";
 import researchHighlightsImage from "../../assets/images/projects/study-planner/sections/research-highlights.jpg";
 import sumansahuImage from "../../assets/images/common/suman-sahu.png";
 import student1 from "../../assets/images/projects/study-planner/student-1.png";
@@ -569,7 +569,7 @@ export default function StudyPlanner() {
   };
 
   return (
-      <div className="flex h-full flex-col px-4 py-12 lg:px-7 lg:py-20">
+      <div className="flex flex-col px-4 py-12 lg:px-7 lg:py-20">
         <div className="space-y-24 max-w-4xl mx-auto w-full">
         
         {/* ===== SECTION 1: PROJECT SUMMARY ===== */}
@@ -608,11 +608,11 @@ export default function StudyPlanner() {
             </div>
 
             {/* KPI Cards Grid - 4 columns (Clickable Tabs) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
               {/* Card 1: Acquisition */}
               <button
                 onClick={() => setSelectedMetric("acquisition")}
-                className={`rounded-lg p-5 transition-all text-left shadow-md ${
+                className={`rounded-lg p-4 sm:p-5 transition-all text-left shadow-md ${
                   selectedMetric === "acquisition"
                     ? "border-2 border-brand bg-brand/5 shadow-xl"
                     : "bg-white/90 backdrop-blur-sm hover:shadow-lg"
@@ -623,7 +623,7 @@ export default function StudyPlanner() {
                     <p className="text-sm font-semibold text-ink/70">Acquisition</p>
                     <FontAwesomeIcon icon={faUsers} className={`size-5 ${selectedMetric === "acquisition" ? "text-brand" : "text-ink/40"}`} />
                   </div>
-                  <div className={`text-3xl font-bold ${selectedMetric === "acquisition" ? "text-brand" : "text-ink"}`}>12.4K</div>
+                  <div className={`text-2xl sm:text-3xl font-bold ${selectedMetric === "acquisition" ? "text-brand" : "text-ink"}`}>12.4K</div>
                   <div className="text-sm text-green-600">↗ +62% growth</div>
                 </div>
               </button>
@@ -631,7 +631,7 @@ export default function StudyPlanner() {
               {/* Card 2: Retention */}
               <button
                 onClick={() => setSelectedMetric("retention")}
-                className={`rounded-lg p-5 transition-all text-left shadow-md ${
+                className={`rounded-lg p-4 sm:p-5 transition-all text-left shadow-md ${
                   selectedMetric === "retention"
                     ? "border-2 border-brand bg-brand/5 shadow-xl"
                     : "bg-white/90 backdrop-blur-sm hover:shadow-lg"
@@ -642,7 +642,7 @@ export default function StudyPlanner() {
                     <p className="text-sm font-semibold text-ink/70">Retention</p>
                     <FontAwesomeIcon icon={faChartLine} className={`size-5 ${selectedMetric === "retention" ? "text-brand" : "text-ink/40"}`} />
                   </div>
-                  <div className={`text-3xl font-bold ${selectedMetric === "retention" ? "text-brand" : "text-ink"}`}>37%</div>
+                  <div className={`text-2xl sm:text-3xl font-bold ${selectedMetric === "retention" ? "text-brand" : "text-ink"}`}>37%</div>
                   <div className="text-sm text-green-600">↗ +27pp growth</div>
                 </div>
               </button>
@@ -650,7 +650,7 @@ export default function StudyPlanner() {
               {/* Card 3: On-Time Completion */}
               <button
                 onClick={() => setSelectedMetric("on-time")}
-                className={`rounded-lg p-5 transition-all text-left shadow-md ${
+                className={`rounded-lg p-4 sm:p-5 transition-all text-left shadow-md ${
                   selectedMetric === "on-time"
                     ? "border-2 border-brand bg-brand/5 shadow-xl"
                     : "bg-white/90 backdrop-blur-sm hover:shadow-lg"
@@ -661,7 +661,7 @@ export default function StudyPlanner() {
                     <p className="text-sm font-semibold text-ink/70">Completion</p>
                     <FontAwesomeIcon icon={faCheckCircle} className={`size-5 ${selectedMetric === "on-time" ? "text-brand" : "text-ink/40"}`} />
                   </div>
-                  <div className={`text-3xl font-bold ${selectedMetric === "on-time" ? "text-brand" : "text-ink"}`}>68%</div>
+                  <div className={`text-2xl sm:text-3xl font-bold ${selectedMetric === "on-time" ? "text-brand" : "text-ink"}`}>68%</div>
                   <div className="text-sm text-green-600">↗ +32pp growth</div>
                 </div>
               </button>
@@ -669,7 +669,7 @@ export default function StudyPlanner() {
               {/* Card 4: Engagement */}
               <button
                 onClick={() => setSelectedMetric("engagement")}
-                className={`rounded-lg p-5 transition-all text-left shadow-md ${
+                className={`rounded-lg p-4 sm:p-5 transition-all text-left shadow-md ${
                   selectedMetric === "engagement"
                     ? "border-2 border-brand bg-brand/5 shadow-xl"
                     : "bg-white/90 backdrop-blur-sm hover:shadow-lg"
@@ -680,14 +680,14 @@ export default function StudyPlanner() {
                     <p className="text-sm font-semibold text-ink/70">Engagement</p>
                     <FontAwesomeIcon icon={faClock} className={`size-5 ${selectedMetric === "engagement" ? "text-brand" : "text-ink/40"}`} />
                   </div>
-                  <div className={`text-3xl font-bold ${selectedMetric === "engagement" ? "text-brand" : "text-ink"}`}>8-12 min</div>
+                  <div className={`text-2xl sm:text-3xl font-bold ${selectedMetric === "engagement" ? "text-brand" : "text-ink"}`}>8-12 min</div>
                   <div className="text-sm text-green-600">↗ +3x growth</div>
                 </div>
               </button>
             </div>
 
             {/* Dynamic Chart Section */}
-            <div className="mt-8 rounded-lg p-8 bg-white/90 backdrop-blur-sm shadow-sm">
+            <div className="mt-8 rounded-lg p-5 sm:p-8 bg-white/90 backdrop-blur-sm shadow-sm">
               <div className="space-y-6">
                 {selectedMetric === "acquisition" && (
                   <>
@@ -697,7 +697,8 @@ export default function StudyPlanner() {
                     </div>
                     
                     {/* Acquisition Bar Chart - SVG */}
-                    <svg viewBox="0 0 1000 300" className="w-full h-64 rounded">
+                    <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+                    <svg viewBox="0 0 1000 300" className="h-auto w-full min-w-[600px] rounded sm:min-w-0 sm:h-64">
                       {/* Grid lines */}
                       {[0, 20, 40, 60, 80, 100].map((val) => (
                         <line
@@ -766,6 +767,7 @@ export default function StudyPlanner() {
                         );
                       })}
                     </svg>
+                    </div>
                     <div className="text-center text-sm text-ink/60">Total: 12,400 sign-ups</div>
                   </>
                 )}
@@ -778,7 +780,8 @@ export default function StudyPlanner() {
                     </div>
                     
                     {/* Retention Line Chart with Single Annotation */}
-                    <svg viewBox="0 0 1000 420" className="w-full h-80 rounded">
+                    <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+                    <svg viewBox="0 0 1000 420" className="h-auto w-full min-w-[600px] rounded sm:min-w-0 sm:h-80">
                       {/* Grid lines - 0%, 10%, 20%, 30%, 40% */}
                       {[0, 10, 20, 30, 40].map((val) => (
                         <line
@@ -888,6 +891,7 @@ export default function StudyPlanner() {
                       <text x="570" y="130" fontSize="12" fontWeight="600" fill="#7322FF" textAnchor="middle">AI Study Planner</text>
                       <text x="570" y="143" fontSize="11" fontWeight="500" fill="#7322FF" textAnchor="middle">launched</text>
                     </svg>
+                    </div>
                     
                     <div className="text-center space-y-1">
                       <div className="text-sm font-semibold text-ink">Day-7 retention: 9% → 37% (+28pp)</div>
@@ -1048,18 +1052,18 @@ export default function StudyPlanner() {
         <section id="business-problem" className="space-y-12 scroll-mt-8 mt-[120px]">
           <div>
             <h1 className="text-4xl font-bold text-ink mt-20 mb-8">Business Usecase</h1>
-            <div className="relative pl-8 border-l-4 border-brand py-6">
-              <h2 className="text-3xl font-bold text-ink leading-tight mt-12 mb-6">
+            <div className="relative pl-5 sm:pl-8 border-l-4 border-brand py-2 sm:py-6">
+              <h2 className="text-2xl sm:text-3xl font-bold text-ink leading-tight mt-6 mb-3 sm:mt-12 sm:mb-6">
                 We brought students to Notesight, but <span className="text-brand">struggled to keep them learning.</span>
               </h2>
             </div>
           </div>
 
           {/* Three Problem & Target Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
             {/* Card 1: Retention */}
             <div 
-              className="h-64 cursor-pointer"
+              className="h-48 cursor-pointer md:h-64"
               style={{
                 perspective: '1000px',
               }}
@@ -1126,7 +1130,7 @@ export default function StudyPlanner() {
 
             {/* Card 2: Engagement */}
             <div 
-              className="h-64 cursor-pointer"
+              className="h-48 cursor-pointer md:h-64"
               style={{
                 perspective: '1000px',
               }}
@@ -1193,7 +1197,7 @@ export default function StudyPlanner() {
 
             {/* Card 3: Re-engagement */}
             <div 
-              className="h-64 cursor-pointer"
+              className="h-48 cursor-pointer md:h-64"
               style={{
                 perspective: '1000px',
               }}
@@ -1430,7 +1434,7 @@ export default function StudyPlanner() {
             {/* Personas Carousel - Stacked Cards */}
             <div className="space-y-4">
               {/* Stacked Cards Container */}
-              <div className="relative h-[350px]">
+              <div className="relative grid lg:h-[350px]">
                 {/* Persona 0: The Overwhelmed Planner */}
                 {[
                   {
@@ -1489,7 +1493,7 @@ export default function StudyPlanner() {
                   return (
                     <motion.div
                       key={persona.id}
-                      className="absolute w-full h-full rounded-lg bg-white/90 backdrop-blur-sm p-6 overflow-y-auto flex flex-col justify-center"
+                      className="col-start-1 row-start-1 w-full rounded-lg bg-white/90 backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-center lg:h-full lg:overflow-y-auto"
                       animate={{
                         zIndex: 10 - distance,
                         y: offset,
@@ -1502,9 +1506,9 @@ export default function StudyPlanner() {
                     >
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mx-auto w-full">
                         <div className="space-y-2 flex flex-col items-center text-center">
-                          <img src={persona.image} alt={persona.name} className="w-full max-w-56 h-auto rounded-full" />
+                          <img src={persona.image} alt={persona.name} className="aspect-square w-full max-w-40 rounded-full object-cover sm:max-w-56" />
                           <div className="space-y-1">
-                            <h3 className="text-lg font-bold text-ink mt-6 mb-3">{persona.name}</h3>
+                            <h3 className="text-lg font-bold text-ink mt-3 mb-1 sm:mt-6 sm:mb-3">{persona.name}</h3>
                           </div>
                         </div>
                         
@@ -1586,8 +1590,36 @@ export default function StudyPlanner() {
                 <p className="text-base text-ink/60">620 retained students show three distinct planning patterns.</p>
               </div>
               
+              {/* Segmentation — phone layout: one card per segment (the table below shows from sm up) */}
+              <div className="grid gap-3 sm:hidden">
+                {[
+                  { name: "Long-horizon planners", n: "137 • 22%", yes: ["Plans 7+ days ahead", "Plans multiple subjects"], no: ["Works in parallel", "Plan matches capacity", "Stays on track", "Recovers after a miss"], behaviour: "Plans far ahead, then struggles to execute", outcome: "Higher drop-off", tone: "text-red-600", dot: "bg-red-500" },
+                  { name: "Parallel planners", n: "205 • 33%", yes: ["Plans multiple subjects", "Works in parallel", "Plan matches capacity", "Stays on track", "Recovers after a miss"], no: ["Plans 7+ days ahead"], behaviour: "Balances multiple subjects at once", outcome: "Balanced engagement", tone: "text-amber-600", dot: "bg-amber-500" },
+                  { name: "Realistic planners", n: "278 • 45%", yes: ["Plans multiple subjects", "Plan matches capacity", "Stays on track", "Recovers after a miss"], no: ["Plans 7+ days ahead", "Works in parallel"], behaviour: "Plans realistically and adapts", outcome: "Longer engagement", tone: "text-green-600", dot: "bg-green-500" },
+                ].map((seg) => (
+                  <div key={seg.name} className="rounded-lg bg-white/90 p-4 shadow-sm">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="text-base font-semibold text-ink">{seg.name}</h3>
+                      <span className="shrink-0 text-xs text-ink/60">{seg.n}</span>
+                    </div>
+                    <ul className="mt-3 grid grid-cols-1 gap-1.5 text-sm">
+                      {seg.yes.map((t) => (
+                        <li key={t} className="flex items-center gap-2 text-ink"><FontAwesomeIcon icon={faCheck} className="w-3.5 text-green-500" />{t}</li>
+                      ))}
+                      {seg.no.map((t) => (
+                        <li key={t} className="flex items-center gap-2 text-ink/45"><FontAwesomeIcon icon={faXmark} className="w-3.5 text-red-400" />{t}</li>
+                      ))}
+                    </ul>
+                    <div className="mt-3 border-t border-ink/10 pt-3 text-sm">
+                      <p className="italic text-ink/70">{seg.behaviour}</p>
+                      <p className={`mt-1 flex items-center gap-2 font-semibold ${seg.tone}`}><span className={`h-2 w-2 rounded-full ${seg.dot}`} />{seg.outcome}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               {/* Segmentation Table */}
-              <div className="overflow-x-auto bg-white/90 backdrop-blur-sm rounded-lg shadow-sm">
+              <div className="hidden overflow-x-auto bg-white/90 backdrop-blur-sm rounded-lg shadow-sm sm:block">
                 <table className="w-full text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-ink/20">
@@ -1659,8 +1691,8 @@ export default function StudyPlanner() {
                 </table>
               </div>
 
-              {/* IMAGE (16:12) — replace sections/behavioral-segments.jpg */}
-              <ProjectImage src={behavioralSegmentsImage} alt="Behavioral segments of students" />
+              {/* MIND MAP — outcomes and the behaviours behind them (src/components/SegmentMindMap.tsx) */}
+              <SegmentMindMap />
             </div>
 
             {/* KEY GAPS FOR LEARNERS SUBSECTION */}
@@ -1788,10 +1820,10 @@ export default function StudyPlanner() {
             
             {/* Top Card: Tabs */}
               {/* Tab Navigation */}
-            <div className="flex gap-3 mb-6 p-1.5 bg-ink/5 rounded-lg w-fit">
+            <div className="flex gap-1 sm:gap-3 mb-6 p-1.5 bg-ink/5 rounded-lg w-full sm:w-fit">
               <button
                 onClick={() => setActiveResearchTab("findings")}
-                className={`py-2.5 px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
+                className={`flex-1 sm:flex-none justify-center py-2.5 px-2 sm:px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
                   activeResearchTab === "findings"
                     ? "bg-purple-600 text-white shadow-md"
                     : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
@@ -1802,7 +1834,7 @@ export default function StudyPlanner() {
               </button>
               <button
                 onClick={() => setActiveResearchTab("method")}
-                className={`py-2.5 px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
+                className={`flex-1 sm:flex-none justify-center py-2.5 px-2 sm:px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
                   activeResearchTab === "method"
                     ? "bg-purple-600 text-white shadow-md"
                     : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
@@ -1813,7 +1845,7 @@ export default function StudyPlanner() {
               </button>
               <button
                 onClick={() => setActiveResearchTab("analysis")}
-                className={`py-2.5 px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
+                className={`flex-1 sm:flex-none justify-center py-2.5 px-2 sm:px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
                   activeResearchTab === "analysis"
                     ? "bg-purple-600 text-white shadow-md"
                     : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
@@ -1828,12 +1860,12 @@ export default function StudyPlanner() {
             {activeResearchTab === "findings" && (
               <>
                 {/* Top Block: Header */}
-                <div className="px-8 pt-6 pb-4 rounded-t-xl bg-white">
+                <div className="px-5 sm:px-8 pt-4 sm:pt-6 pb-4 rounded-t-xl bg-white">
                   <div className="space-y-0">
                     {/* Research Questions Selector */}
-                    <div className="flex items-center justify-between gap-6">
-                      <h4 className="text-lg font-semibold text-ink mt-6 mb-3">Research Findings</h4>
-                  <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                      <h4 className="text-lg font-semibold text-ink mt-2 mb-1 sm:mt-6 sm:mb-3">Research Findings</h4>
+                  <div className="flex items-center gap-2 sm:gap-4">
                     <button
                       onClick={() => setSelectedResearchQuestion(Math.max(0, selectedResearchQuestion - 1))}
                       disabled={selectedResearchQuestion === 0}
@@ -1841,7 +1873,7 @@ export default function StudyPlanner() {
                     >
                       <FontAwesomeIcon icon={faChevronLeft} className="text-lg" />
                     </button>
-                    <div className="flex gap-2">
+                    <div className="flex gap-1.5 sm:gap-2">
                       {[0, 1, 2, 3, 4].map((idx) => (
                         <button
                           key={idx}
@@ -1869,7 +1901,7 @@ export default function StudyPlanner() {
                 </div>
 
                 {/* Bottom Block: Content */}
-                <div className="p-8 rounded-b-xl bg-white h-[600px] overflow-y-auto">
+                <div className="p-5 sm:p-8 rounded-b-xl bg-white lg:h-[600px] lg:overflow-y-auto">
                   <div className="space-y-4">
                     {/* Research Question Display */}
                 <div className="pb-0">
@@ -1898,7 +1930,7 @@ export default function StudyPlanner() {
                 </div>
 
                 {/* Sticky Notes Insights */}
-                <div className="grid grid-cols-4 gap-8">
+                <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-8 lg:grid-cols-4">
                   {
                     [
                       [
@@ -1942,12 +1974,13 @@ export default function StudyPlanner() {
                         className="relative bg-yellow-100 shadow-md hover:shadow-lg transition-all duration-300"
                         style={{
                           transform: `rotate(${idx % 2 === 0 ? -3 : 3}deg)`,
-                          width: "170px",
-                          height: "170px",
+                          width: "100%",
+                          maxWidth: "170px",
+                          aspectRatio: "1 / 1",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          padding: "20px"
+                          padding: "18px 14px"
                         }}
                       >
                         {/* Pin */}
@@ -1956,7 +1989,7 @@ export default function StudyPlanner() {
                             boxShadow: "0 2px 4px rgba(0,0,0,0.3)"
                           }}
                         />
-                        <p className="text-sm text-center text-ink leading-relaxed" style={{ fontFamily: "cursive", fontStyle: "italic" }}>
+                        <p className="text-[13px] sm:text-sm text-center text-ink leading-snug sm:leading-relaxed" style={{ fontFamily: "cursive", fontStyle: "italic" }}>
                           {insight.text}
                         </p>
                       </div>
@@ -2133,35 +2166,35 @@ export default function StudyPlanner() {
             <h3 className="text-3xl font-bold text-ink mt-12 mb-6">Key Research Highlights</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="relative p-6 rounded-lg bg-white shadow-md hover:shadow-lg transition-all duration-300">
-                <div className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
+                <div className="absolute -top-3 -right-1 sm:-right-3 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
                   <FontAwesomeIcon icon={faStar} className="text-white text-sm" />
                 </div>
                 <p className="text-base font-bold text-ink mb-2">Planning vs. Execution Gap</p>
                 <p className="text-sm text-ink/70 leading-relaxed">Students' aspirations don't match their feasibility, causing repeated planning failures.</p>
               </div>
               <div className="relative p-6 rounded-lg bg-white shadow-md hover:shadow-lg transition-all duration-300">
-                <div className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
+                <div className="absolute -top-3 -right-1 sm:-right-3 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
                   <FontAwesomeIcon icon={faStar} className="text-white text-sm" />
                 </div>
                 <p className="text-base font-bold text-ink mb-2">Absence of Self-Correction</p>
                 <p className="text-sm text-ink/70 leading-relaxed">One missed session cascades into complete plan abandonment without recovery options.</p>
               </div>
               <div className="relative p-6 rounded-lg bg-white shadow-md hover:shadow-lg transition-all duration-300">
-                <div className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
+                <div className="absolute -top-3 -right-1 sm:-right-3 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
                   <FontAwesomeIcon icon={faStar} className="text-white text-sm" />
                 </div>
                 <p className="text-base font-bold text-ink mb-2">Activity vs. Learning Confusion</p>
                 <p className="text-sm text-ink/70 leading-relaxed">Students measure success by task completion and time spent, not actual learning.</p>
               </div>
               <div className="relative p-6 rounded-lg bg-white shadow-md hover:shadow-lg transition-all duration-300">
-                <div className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
+                <div className="absolute -top-3 -right-1 sm:-right-3 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
                   <FontAwesomeIcon icon={faStar} className="text-white text-sm" />
                 </div>
                 <p className="text-base font-bold text-ink mb-2">Need for Transparency</p>
                 <p className="text-sm text-ink/70 leading-relaxed">Students want to understand the reasoning behind plans, not receive rigid prescriptions.</p>
               </div>
               <div className="relative p-6 rounded-lg bg-white shadow-md hover:shadow-lg transition-all duration-300">
-                <div className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
+                <div className="absolute -top-3 -right-1 sm:-right-3 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
                   <FontAwesomeIcon icon={faStar} className="text-white text-sm" />
                 </div>
                 <p className="text-base font-bold text-ink mb-2">Forward-Looking Guidance</p>
@@ -2291,18 +2324,18 @@ export default function StudyPlanner() {
                       </div>
 
                       {/* Content */}
-                      <div className="p-8 space-y-6">
+                      <div className="p-5 sm:p-8 space-y-6">
                         {/* Header */}
                         <div className="space-y-2">
-                          <div className="flex items-center gap-3">
+                          <div className="flex items-start gap-3 sm:items-center">
                             {competitor.imagePath ? (
-                              <img src={competitor.imagePath} alt={competitor.name} className="w-16 h-16 object-contain" />
+                              <img src={competitor.imagePath} alt={competitor.name} className="h-10 w-10 shrink-0 object-contain sm:h-16 sm:w-16" />
                             ) : (
                               <span className="text-4xl">{competitor.icon}</span>
                             )}
                             <div>
-                              <h3 className="text-2xl font-bold text-ink">{competitor.name}</h3>
-                              <p className="text-base text-ink/60">{competitor.description}</p>
+                              <h3 className="text-xl sm:text-2xl font-bold text-ink">{competitor.name}</h3>
+                              <p className="text-sm sm:text-base text-ink/60">{competitor.description}</p>
                             </div>
                           </div>
                         </div>
@@ -2310,10 +2343,10 @@ export default function StudyPlanner() {
                         {/* Key Features */}
                         <div className="space-y-3">
                         <h4 className="text-lg font-semibold text-ink">Key Features</h4>
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                           {competitor.features.map((feature, idx) => (
-                            <div key={idx} className="flex items-center gap-2">
-                              <FontAwesomeIcon icon={faCheck} className="text-green-600 text-sm flex-shrink-0" />
+                            <div key={idx} className="flex items-start gap-2 sm:items-center">
+                              <FontAwesomeIcon icon={faCheck} className="mt-1 text-green-600 text-sm flex-shrink-0 sm:mt-0" />
                               <span className="text-sm text-ink/70">{feature}</span>
                             </div>
                           ))}
@@ -2441,8 +2474,11 @@ export default function StudyPlanner() {
             <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Gaps and Opportunities</h2>
             
             {/* SWOT Bubble Diagram - Above Must Have/Should Have columns */}
-            <div className="w-full flex justify-center py-4 px-4 relative">
-              <SwotDiagram />
+            <div className="relative -mx-4 overflow-x-auto px-4 py-4 sm:mx-0">
+              <p className="pb-2 text-right text-xs text-ink/40 sm:hidden">Swipe to see the full diagram →</p>
+              <div className="mx-auto min-w-[600px] sm:min-w-0">
+                <SwotDiagram />
+              </div>
             </div>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
@@ -2545,105 +2581,105 @@ export default function StudyPlanner() {
                   <tbody>
                     {/* P0 - Row 1 */}
                     <tr className="hover:bg-brand/8 transition-colors duration-200">
-                      <td className="w-20 bg-gradient-to-br from-brand/15 to-brand/10 p-6 text-center border-r border-brand/10">
+                      <td className="w-20 bg-gradient-to-br from-brand/15 to-brand/10 px-3 py-4 sm:p-6 text-center border-r border-brand/10">
                         <div className="flex flex-col items-center gap-1">
                           <span className="font-bold text-brand text-lg">P0</span>
                           <span className="text-xs text-brand/60 font-medium">Critical</span>
                         </div>
                       </td>
-                      <td className="bg-white/80 p-6">
-                        <p className="text-base text-ink font-medium leading-relaxed">How might we reduce the effort students spend deciding what to study and when to study it?</p>
+                      <td className="bg-white/80 px-4 py-4 sm:p-6">
+                        <p className="text-sm sm:text-base text-ink font-medium leading-relaxed">How might we reduce the effort students spend deciding what to study and when to study it?</p>
                       </td>
                     </tr>
                     
                     {/* P0 - Row 2 */}
                     <tr className="hover:bg-brand/8 transition-colors duration-200 border-t border-brand/10">
-                      <td className="w-20 bg-gradient-to-br from-brand/15 to-brand/10 p-6 text-center border-r border-brand/10">
+                      <td className="w-20 bg-gradient-to-br from-brand/15 to-brand/10 px-3 py-4 sm:p-6 text-center border-r border-brand/10">
                         <div className="flex flex-col items-center gap-1">
                           <span className="font-bold text-brand text-lg">P0</span>
                           <span className="text-xs text-brand/60 font-medium">Critical</span>
                         </div>
                       </td>
-                      <td className="bg-white/80 p-6">
-                        <p className="text-base text-ink font-medium leading-relaxed">How might we help students create study plans that better match their available time and daily commitments?</p>
+                      <td className="bg-white/80 px-4 py-4 sm:p-6">
+                        <p className="text-sm sm:text-base text-ink font-medium leading-relaxed">How might we help students create study plans that better match their available time and daily commitments?</p>
                       </td>
                     </tr>
                     
                     {/* P0 - Row 3 */}
                     <tr className="hover:bg-brand/8 transition-colors duration-200 border-t border-brand/10">
-                      <td className="w-20 bg-gradient-to-br from-brand/15 to-brand/10 p-6 text-center border-r border-brand/10">
+                      <td className="w-20 bg-gradient-to-br from-brand/15 to-brand/10 px-3 py-4 sm:p-6 text-center border-r border-brand/10">
                         <div className="flex flex-col items-center gap-1">
                           <span className="font-bold text-brand text-lg">P0</span>
                           <span className="text-xs text-brand/60 font-medium">Critical</span>
                         </div>
                       </td>
-                      <td className="bg-white/80 p-6">
-                        <p className="text-base text-ink font-medium leading-relaxed">How might we help students get back on track when they miss or fall behind on a planned study session?</p>
+                      <td className="bg-white/80 px-4 py-4 sm:p-6">
+                        <p className="text-sm sm:text-base text-ink font-medium leading-relaxed">How might we help students get back on track when they miss or fall behind on a planned study session?</p>
                       </td>
                     </tr>
                     
                     {/* P0 - Row 4 */}
                     <tr className="hover:bg-brand/8 transition-colors duration-200 border-t border-brand/10">
-                      <td className="w-20 bg-gradient-to-br from-brand/15 to-brand/10 p-6 text-center border-r border-brand/10">
+                      <td className="w-20 bg-gradient-to-br from-brand/15 to-brand/10 px-3 py-4 sm:p-6 text-center border-r border-brand/10">
                         <div className="flex flex-col items-center gap-1">
                           <span className="font-bold text-brand text-lg">P0</span>
                           <span className="text-xs text-brand/60 font-medium">Critical</span>
                         </div>
                       </td>
-                      <td className="bg-white/80 p-6">
-                        <p className="text-base text-ink font-medium leading-relaxed">How might we make the next best study action clear to students at any point in their learning journey?</p>
+                      <td className="bg-white/80 px-4 py-4 sm:p-6">
+                        <p className="text-sm sm:text-base text-ink font-medium leading-relaxed">How might we make the next best study action clear to students at any point in their learning journey?</p>
                       </td>
                     </tr>
                     
                     {/* P1 - Row 5 */}
                     <tr className="hover:bg-slate-50 transition-colors duration-200 border-t border-brand/10">
-                      <td className="w-20 bg-slate-50 p-6 text-center border-r border-slate-200">
+                      <td className="w-20 bg-slate-50 px-3 py-4 sm:p-6 text-center border-r border-slate-200">
                         <div className="flex flex-col items-center gap-1">
                           <span className="font-bold text-slate-400 text-lg">P1</span>
                           <span className="text-xs text-slate-400 font-medium">Important</span>
                         </div>
                       </td>
-                      <td className="bg-white p-6">
-                        <p className="text-base text-ink font-medium leading-relaxed">How might we make study plans continuously adapt to changes in a student's time, priorities, progress, and commitments?</p>
+                      <td className="bg-white px-4 py-4 sm:p-6">
+                        <p className="text-sm sm:text-base text-ink font-medium leading-relaxed">How might we make study plans continuously adapt to changes in a student's time, priorities, progress, and commitments?</p>
                       </td>
                     </tr>
                     
                     {/* P1 - Row 6 */}
                     <tr className="hover:bg-slate-50 transition-colors duration-200 border-t border-brand/10">
-                      <td className="w-20 bg-slate-50 p-6 text-center border-r border-slate-200">
+                      <td className="w-20 bg-slate-50 px-3 py-4 sm:p-6 text-center border-r border-slate-200">
                         <div className="flex flex-col items-center gap-1">
                           <span className="font-bold text-slate-400 text-lg">P1</span>
                           <span className="text-xs text-slate-400 font-medium">Important</span>
                         </div>
                       </td>
-                      <td className="bg-white p-6">
-                        <p className="text-base text-ink font-medium leading-relaxed">How might we use learning progress and knowledge gaps to determine what students should study next?</p>
+                      <td className="bg-white px-4 py-4 sm:p-6">
+                        <p className="text-sm sm:text-base text-ink font-medium leading-relaxed">How might we use learning progress and knowledge gaps to determine what students should study next?</p>
                       </td>
                     </tr>
                     
                     {/* P1 - Row 7 */}
                     <tr className="hover:bg-slate-50 transition-colors duration-200 border-t border-brand/10">
-                      <td className="w-20 bg-slate-50 p-6 text-center border-r border-slate-200">
+                      <td className="w-20 bg-slate-50 px-3 py-4 sm:p-6 text-center border-r border-slate-200">
                         <div className="flex flex-col items-center gap-1">
                           <span className="font-bold text-slate-400 text-lg">P1</span>
                           <span className="text-xs text-slate-400 font-medium">Important</span>
                         </div>
                       </td>
-                      <td className="bg-white p-6">
-                        <p className="text-base text-ink font-medium leading-relaxed">How might we help students understand why a study recommendation is being made so they can confidently act on it?</p>
+                      <td className="bg-white px-4 py-4 sm:p-6">
+                        <p className="text-sm sm:text-base text-ink font-medium leading-relaxed">How might we help students understand why a study recommendation is being made so they can confidently act on it?</p>
                       </td>
                     </tr>
                     
                     {/* P1 - Row 8 */}
                     <tr className="hover:bg-slate-50 transition-colors duration-200 border-t border-brand/10">
-                      <td className="w-20 bg-slate-50 p-6 text-center border-r border-slate-200">
+                      <td className="w-20 bg-slate-50 px-3 py-4 sm:p-6 text-center border-r border-slate-200">
                         <div className="flex flex-col items-center gap-1">
                           <span className="font-bold text-slate-400 text-lg">P1</span>
                           <span className="text-xs text-slate-400 font-medium">Important</span>
                         </div>
                       </td>
-                      <td className="bg-white p-6">
-                        <p className="text-base text-ink font-medium leading-relaxed">How might we make falling behind a recoverable part of the learning journey rather than a reason to abandon the plan?</p>
+                      <td className="bg-white px-4 py-4 sm:p-6">
+                        <p className="text-sm sm:text-base text-ink font-medium leading-relaxed">How might we make falling behind a recoverable part of the learning journey rather than a reason to abandon the plan?</p>
                       </td>
                     </tr>
                   </tbody>
