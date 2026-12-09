@@ -40,6 +40,7 @@ sumansahu/
 │   │   ├── PrototypeShowcase.tsx  Tabbed clickable prototypes (After / Before)
 │   │   ├── RetentionFlow.tsx      Interactive 100-student flow chart (Study Planner → Business Objectives)
 │   │   ├── SegmentMindMap.tsx     Study Planner behavioral-segmentation mind map (outcomes → behaviours)
+│   │   ├── JourneyMap.tsx         Study Planner user journey map: New vs Old journey tabs (stages × rows, emotion curve)
 │   │   ├── ProjectMockups.tsx     Illustrated mockups drawn in code (Projects page, banners)
 │   │   ├── ConnectButton.tsx      "Let's connect" button and contact drawer
 │   │   ├── IntroductionModal.tsx  Intro pop-up on /portfolio
