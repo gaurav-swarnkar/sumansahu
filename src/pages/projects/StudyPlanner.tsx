@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { useState, useRef } from "react";
 import ProjectImage from "../../components/ProjectImage";
 import PrototypeShowcase from "../../components/PrototypeShowcase";
+import JourneyMap from "../../components/JourneyMap";
 import SegmentMindMap from "../../components/SegmentMindMap";
 import RetentionFlow from "../../components/RetentionFlow";
 import ScreenCarousel from "../../components/ScreenCarousel";
-import journeyImage from "../../assets/images/projects/study-planner/sections/concept/user-journey.png";
 import conceptAgent from "../../assets/images/projects/study-planner/sections/concept/ai-agent.png";
 import conceptCalendar from "../../assets/images/projects/study-planner/sections/concept/weekly-calendar.png";
 import conceptSetup from "../../assets/images/projects/study-planner/sections/concept/guided-setup.png";
@@ -217,15 +217,6 @@ function SwotDiagram() {
 }
 
 /* ----- Concept & Solution content (text here, images in assets/.../sections/concept and /solution) ----- */
-const journeyStages = [
-  { title: "Set goals", text: "Lists exams, subjects and targets with high motivation.", mood: "high" },
-  { title: "Make a plan", text: "Builds an ambitious plan by hand, often for weeks ahead.", mood: "mid" },
-  { title: "Start studying", text: "First sessions go well while the plan still fits.", mood: "high" },
-  { title: "Life gets in", text: "School, tuition and activities clash with planned sessions.", mood: "low" },
-  { title: "Miss sessions", text: "Work piles up and there is no easy way to re-plan.", mood: "low" },
-  { title: "Drop off", text: "The plan is abandoned and the routine fades.", mood: "low" },
-] as const;
-
 const concepts = [
   { src: conceptAgent, title: "AI study agent", text: "Notsi plans with the student in conversation and explains every suggestion, so the plan feels made with them, not for them." },
   { src: conceptCalendar, title: "Adaptive weekly calendar", text: "The plan lives in a week view built around school, tuition and family time, and adjusts as the week changes." },
@@ -2698,22 +2689,10 @@ export default function StudyPlanner() {
           <div className="space-y-6">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">User Journey</h2>
-              <p className="text-base text-ink/60 max-w-3xl">How a student moves through a study week today, and where the plan breaks down.</p>
+              <p className="text-base text-ink/60 max-w-3xl">How a student moves through a study week, before and after Study Planner: what they do, where they touch the product, how it feels and what we measure.</p>
             </div>
-            <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {journeyStages.map((s, i) => (
-                <li key={s.title} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-brand">0{i + 1}</span>
-                    <span className={`size-2.5 rounded-full ${s.mood === "low" ? "bg-red-400" : s.mood === "mid" ? "bg-amber-400" : "bg-green-500"}`} aria-hidden="true" />
-                  </div>
-                  <p className="mt-2 font-semibold text-ink">{s.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-ink/60">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-            {/* IMAGE (16:8): replace sections/concept/user-journey.png */}
-            <ProjectImage src={journeyImage} alt="User journey map" size="small" />
+            {/* JOURNEY MAP — old vs new, tabs (src/components/JourneyMap.tsx) */}
+            <JourneyMap />
           </div>
 
           {/* --- Concepts --- */}
