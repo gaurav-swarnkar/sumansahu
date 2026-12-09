@@ -6,16 +6,18 @@ import { useEffect, useRef, useState } from "react";
  * 12 interviewed students raised that finding (a student can raise several, so totals exceed 12).
  * COUNTS ARE ESTIMATES: replace `n` below with the coded interview tallies when available,
  * and drop the "estimated" note at the bottom once they are real.
- * Colour = outcome, shaded from dark (most mentioned) to light, using the theme's purple ramp.
+ * Layout: one golden-ratio rectangle split in a spiral (left, top, right, bottom…) into the five outcomes, sized by volume;
+ * findings are tiled inside each section. Thin white lines join everything into one box.
+ * Colour: a pastel per outcome (largest first); a tile is deeper the more students raised it.
  */
 
 const STUDENTS = 12;
 type Finding = { label: string; n: number };
-type Outcome = { name: string; summary: string; color: string; findings: Finding[] };
+type Outcome = { name: string; summary: string; color: string; accent: string; findings: Finding[] };
 
 const OUTCOMES: Outcome[] = [
   {
-    name: "Planning vs. execution gap", color: "#3f0390",
+    name: "Planning vs. execution gap", color: "#dccbff", accent: "#5b2bc4",
     summary: "Aspirations don't match the time students really have, so plans fail again and again.",
     findings: [
       { label: "Plans don't fit around school and activities", n: 11 },
@@ -25,7 +27,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Absence of self-correction", color: "#4c04a9",
+    name: "Absence of self-correction", color: "#fbd3e4", accent: "#ad2f68",
     summary: "One missed session cascades into abandoning the whole plan.",
     findings: [
       { label: "One missed session derails the week", n: 10 },
@@ -34,7 +36,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Need for transparency", color: "#6505e7",
+    name: "Need for transparency", color: "#ffdcbf", accent: "#a85410",
     summary: "Students want the reasoning behind a plan, not a rigid prescription.",
     findings: [
       { label: "Want the 'why' behind each suggestion", n: 8 },
@@ -43,7 +45,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Activity vs. learning confusion", color: "#7322ff",
+    name: "Activity vs. learning confusion", color: "#cdeedd", accent: "#1d7550",
     summary: "Success is measured in ticks and minutes, not in what was learned.",
     findings: [
       { label: "Track time and ticks, not learning", n: 7 },
@@ -52,7 +54,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Forward-looking guidance", color: "#884bdb",
+    name: "Forward-looking guidance", color: "#d3e5fa", accent: "#285f9e",
     summary: "Students need to know what's next, not only what's been done.",
     findings: [
       { label: "Don't know what to study next", n: 7 },
@@ -98,13 +100,41 @@ function squarify(values: number[], r: Rect): Rect[] {
   return out;
 }
 
-const GAP = 2, HEAD = 46; // white spacer between tiles; outcome header height
+const HEAD = 40; // section header height (px)
+const PHI = 1.618;
+
+// Spiral slice: each value takes its share of what's left, from the left, top, right, bottom in turn.
+function spiral(values: number[], r: Rect, dirs: ("l" | "t" | "r" | "b")[]): Rect[] {
+  let rem = { ...r }, rest = values.reduce((a, b) => a + b, 0);
+  return values.map((v, i) => {
+    if (i === values.length - 1) return rem;
+    const k = v / rest, d = dirs[i % 4];
+    rest -= v;
+    let out: Rect;
+    if (d === "l") { out = { ...rem, w: rem.w * k }; rem = { ...rem, x: rem.x + out.w, w: rem.w - out.w }; }
+    else if (d === "t") { out = { ...rem, h: rem.h * k }; rem = { ...rem, y: rem.y + out.h, h: rem.h - out.h }; }
+    else if (d === "r") { out = { ...rem, x: rem.x + rem.w * (1 - k), w: rem.w * k }; rem = { ...rem, w: rem.w - out.w }; }
+    else { out = { ...rem, y: rem.y + rem.h * (1 - k), h: rem.h * k }; rem = { ...rem, h: rem.h - out.h }; }
+    return out;
+  });
+}
+
+// Inset a rect so white lines show: 3px between sections, 1px between findings, none under a header.
+function edge(T: Rect, S: Rect, isHead: boolean, head = 0) {
+  const at = (a: number, b: number) => Math.abs(a - b) < 0.5;
+  const l = at(T.x, S.x) ? 1.5 : 0.5, r = at(T.x + T.w, S.x + S.w) ? 1.5 : 0.5;
+  const t = isHead ? 1.5 : head && at(T.y, S.y + head) ? 0 : at(T.y, S.y) ? 1.5 : 0.5;
+  const b = isHead ? 0 : at(T.y + T.h, S.y + S.h) ? 1.5 : 0.5;
+  return { left: T.x + l, top: T.y + t, width: T.w - l - r, height: T.h - t - b };
+}
+
+// tile fill: the section pastel, lighter for findings fewer students raised
+const shade = (hex: string, n: number, max: number) => `${hex}${Math.round((0.45 + 0.55 * (n / max)) * 255).toString(16).padStart(2, "0")}`;
 
 export default function ResearchTreemap() {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(800);
   const [active, setActive] = useState<{ g: number; f: number } | null>(null);
-  const [table, setTable] = useState(false);
 
   useEffect(() => {
     const el = box.current;
@@ -112,105 +142,57 @@ export default function ResearchTreemap() {
     const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [table]);
+  }, []);
 
-  const height = width < 640 ? Math.round(width * 1.45) : Math.round(width * 0.56);
+  const narrow = width < 640;
+  const height = Math.round(narrow ? width * 2.5 : width / PHI); // golden rectangle; on phones the sections stack full width
   const totals = OUTCOMES.map((o) => o.findings.reduce((a, f) => a + f.n, 0));
-  const groups = squarify(totals, { x: 0, y: 0, w: width, h: height });
-  const all = totals.reduce((a, b) => a + b, 0);
-  const sel = active ?? { g: 0, f: 0 };
-  const so = OUTCOMES[sel.g], sf = so.findings[sel.f];
+  const sections = spiral(totals, { x: 0, y: 0, w: width, h: height }, narrow ? ["t", "t", "t", "t"] : ["l", "t", "r", "b"]);
+  const act = active && OUTCOMES[active.g].findings[active.f];
 
   return (
     <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-sm font-medium text-ink">What students raised in interviews</p>
-          <p className="text-xs text-muted">Tile size = students (of {STUDENTS}) who raised each finding · {all} mentions in total</p>
-        </div>
-        <div role="tablist" aria-label="Research highlights view" className="inline-flex rounded-full bg-canvas p-1 text-xs">
-          {[["Treemap", false], ["Table", true]].map(([l, t]) => (
-            <button key={String(l)} role="tab" aria-selected={table === t} onClick={() => setTable(t as boolean)}
-              className={`rounded-full px-3 py-1 font-medium transition-colors ${table === t ? "bg-white text-brand-700 shadow-sm ring-1 ring-ink/5" : "text-muted hover:text-ink"}`}>{l as string}</button>
-          ))}
-        </div>
+      <div ref={box} className="relative w-full overflow-hidden rounded-2xl bg-white" style={{ height }} onMouseLeave={() => setActive(null)}>
+        {sections.map((S, g) => {
+          const o = OUTCOMES[g], max = Math.max(...o.findings.map((f) => f.n));
+          const head = S.h > HEAD + 40 ? HEAD : 0;
+          const tiles = squarify(o.findings.map((f) => f.n), { x: S.x, y: S.y + head, w: S.w, h: S.h - head });
+          return (
+            <div key={o.name}>
+              {/* section header, same pastel as its tiles so the section reads as one block */}
+              {head > 0 && (
+                <div className="absolute flex items-baseline justify-between gap-2 px-3 pt-2.5" style={{ ...edge({ x: S.x, y: S.y, w: S.w, h: head }, S, true), background: o.color }}>
+                  <p className="truncate text-[13px] font-semibold text-ink" title={o.name}>{o.name}</p>
+                  <p className="shrink-0 text-[13px] font-semibold tabular-nums" style={{ color: o.accent }}>{totals[g]}</p>
+                </div>
+              )}
+              {tiles.map((T, f) => {
+                const fd = o.findings[f], on = active?.g === g && active?.f === f;
+                const box = edge(T, S, false, head), w = box.width, h = box.height;
+                const num = w > 36 && h > 30, lines = Math.floor((h - 20 - (num ? 28 : 0)) / 16), label = w > 80 && lines >= 1;
+                return (
+                  <button key={fd.label} type="button"
+                    onMouseEnter={() => setActive({ g, f })} onFocus={() => setActive({ g, f })} onClick={() => setActive({ g, f })}
+                    aria-label={`${o.name}: ${fd.label}, ${fd.n} of ${STUDENTS} students`}
+                    className="absolute flex flex-col justify-between overflow-hidden p-3 text-left outline-none transition-[filter] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/40"
+                    style={{ ...box, background: shade(o.color, fd.n, max), filter: on ? "brightness(0.95) saturate(1.3)" : undefined }}>
+                    {label
+                      ? <span className="overflow-hidden text-[12px] leading-4 text-ink-soft" style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: Math.min(lines, 4) }}>{fd.label}</span>
+                      : <span />}
+                    {num && <span className="text-xl font-semibold leading-none tabular-nums" style={{ color: o.accent }}>{fd.n}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })}
       </div>
 
-      {table ? (
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[480px] text-left text-sm">
-            <thead className="text-[11px] uppercase tracking-wide text-muted">
-              <tr><th className="py-2 pr-3 font-medium">Outcome</th><th className="py-2 pr-3 font-medium">Finding</th><th className="py-2 text-right font-medium">Students</th></tr>
-            </thead>
-            <tbody>
-              {OUTCOMES.map((o, g) => o.findings.map((f, i) => (
-                <tr key={f.label} className="border-t border-ink/5">
-                  <td className="py-2 pr-3 align-top font-medium text-ink">{i === 0 ? <>{o.name} <span className="font-normal text-muted">({totals[g]})</span></> : ""}</td>
-                  <td className="py-2 pr-3 text-ink-soft">{f.label}</td>
-                  <td className="py-2 text-right tabular-nums text-ink">{f.n} of {STUDENTS}</td>
-                </tr>
-              )))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <>
-          <div ref={box} className="relative mt-4 w-full overflow-hidden rounded-xl" style={{ height }} onMouseLeave={() => setActive(null)}>
-            {groups.map((G, g) => {
-              const o = OUTCOMES[g];
-              const showHead = G.h > HEAD + 40 && G.w > 120;
-              const inner = { x: G.x, y: G.y + (showHead ? HEAD : 0), w: G.w, h: G.h - (showHead ? HEAD : 0) };
-              const tiles = squarify(o.findings.map((f) => f.n), inner);
-              return (
-                <div key={o.name}>
-                  {showHead && (
-                    <div className="absolute flex flex-col justify-center px-3 text-white" style={{ left: G.x + GAP / 2, top: G.y + GAP / 2, width: G.w - GAP, height: HEAD, background: o.color, borderBottom: "1px solid rgba(255,255,255,0.25)" }}>
-                      <p className="truncate text-[13px] font-semibold leading-tight">{o.name}</p>
-                      <p className="text-[11px] text-white/75">{totals[g]} mentions</p>
-                    </div>
-                  )}
-                  {tiles.map((T, f) => {
-                    const fd = o.findings[f], on = active?.g === g && active?.f === f;
-                    const mid = T.w > 52 && T.h > 34, lines = Math.floor((T.h - GAP - 20 - (mid ? 26 : 0)) / 16), big = T.w > 84 && lines >= 1;
-                    return (
-                      <button key={fd.label} type="button"
-                        onMouseEnter={() => setActive({ g, f })} onFocus={() => setActive({ g, f })} onClick={() => setActive({ g, f })}
-                        aria-label={`${o.name}: ${fd.label}, ${fd.n} of ${STUDENTS} students`}
-                        className="absolute flex flex-col justify-end overflow-hidden p-2.5 text-left text-white outline-none transition-[filter] focus-visible:ring-2 focus-visible:ring-lime"
-                        style={{ left: T.x + GAP / 2, top: T.y + GAP / 2, width: T.w - GAP, height: T.h - GAP, background: o.color, opacity: active && !on ? 0.72 : 1, filter: on ? "brightness(1.18)" : undefined }}>
-                        {big && <span className="mb-auto overflow-hidden text-[12px] leading-4 text-white/90" style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: Math.min(lines, 4) }}>{fd.label}</span>}
-                        {mid && <span className="text-lg font-semibold leading-none tabular-nums">{fd.n}<span className="ml-0.5 text-[11px] font-normal text-white/70">/{STUDENTS}</span></span>}
-                      </button>
-                    );
-                  })}
-                  {!showHead && (
-                    <span className="pointer-events-none absolute left-0 top-0 m-1 rounded bg-black/20 px-1.5 text-[10px] font-medium text-white" style={{ left: G.x, top: G.y }}>{o.name}</span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* detail for the hovered / focused tile */}
-          <div aria-live="polite" className="mt-3 flex flex-wrap items-start gap-x-4 gap-y-1 rounded-xl bg-canvas px-4 py-3">
-            <span className="mt-1 size-2.5 shrink-0 rounded-sm" style={{ background: so.color }} aria-hidden="true" />
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-ink">{sf.label}</p>
-              <p className="text-xs text-muted">{so.name}: {so.summary}</p>
-            </div>
-            <p className="w-full pl-6 text-sm font-semibold tabular-nums text-brand-700 sm:w-auto sm:pl-0">{sf.n} of {STUDENTS} students <span className="font-normal text-muted">({Math.round((sf.n / STUDENTS) * 100)}%)</span></p>
-          </div>
-
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-soft">
-            {OUTCOMES.map((o, g) => (
-              <li key={o.name} className="inline-flex items-center gap-1.5">
-                <span className="size-2.5 rounded-sm" style={{ background: o.color }} aria-hidden="true" />{o.name} <span className="text-muted">{totals[g]}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      <p className="mt-3 text-[11px] text-muted">Counts are estimated, not exact tallies. A student can raise more than one finding.</p>
+      {/* hovered tile, in full (labels in small tiles are cut short) */}
+      <p aria-live="polite" className="mt-3 min-h-5 text-sm text-ink-soft">
+        {act ? <><span className="font-medium text-ink">{act.label}</span> · {act.n} of {STUDENTS} students</> : <span className="text-muted">Section and tile size = students out of {STUDENTS} who raised each finding. Hover or tap a tile to read it in full.</span>}
+      </p>
+      <p className="mt-1 text-[11px] text-muted">Counts are estimated, not exact tallies. A student can raise more than one finding.</p>
     </div>
   );
 }
