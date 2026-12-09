@@ -5,6 +5,8 @@ import { useState, useRef } from "react";
 import ProjectImage from "../../components/ProjectImage";
 import PrototypeShowcase from "../../components/PrototypeShowcase";
 import JourneyMap from "../../components/JourneyMap";
+import UserFlow from "../../components/UserFlow";
+import ResearchTreemap from "../../components/ResearchTreemap";
 import SegmentMindMap from "../../components/SegmentMindMap";
 import RetentionFlow from "../../components/RetentionFlow";
 import ScreenCarousel from "../../components/ScreenCarousel";
@@ -26,7 +28,6 @@ import recovery3 from "../../assets/images/projects/study-planner/sections/solut
 import momentum1 from "../../assets/images/projects/study-planner/sections/solution/momentum-1.png";
 import momentum2 from "../../assets/images/projects/study-planner/sections/solution/momentum-2.png";
 import momentum3 from "../../assets/images/projects/study-planner/sections/solution/momentum-3.png";
-import researchHighlightsImage from "../../assets/images/projects/study-planner/sections/research-highlights.jpg";
 import sumansahuImage from "../../assets/images/common/suman-sahu.png";
 import student1 from "../../assets/images/projects/study-planner/student-1.png";
 import student2 from "../../assets/images/projects/study-planner/student-2.png";
@@ -2193,8 +2194,8 @@ export default function StudyPlanner() {
               </div>
             </div>
 
-            {/* IMAGE (16:12) — replace sections/research-highlights.jpg */}
-            <ProjectImage src={researchHighlightsImage} alt="Key research highlights" />
+            {/* TREEMAP — research outcomes sized by how many students raised them (src/components/ResearchTreemap.tsx) */}
+            <ResearchTreemap />
           </div>
 
           {/* Subsection 3: Secondary Research */}
@@ -2693,6 +2694,16 @@ export default function StudyPlanner() {
             </div>
             {/* JOURNEY MAP — old vs new, tabs (src/components/JourneyMap.tsx) */}
             <JourneyMap />
+          </div>
+
+          {/* --- User flow --- */}
+          <div className="space-y-6">
+            <div className="space-y-3">
+              <h2 className="text-3xl font-bold text-ink mt-12 mb-6">User Flow</h2>
+              <p className="text-base text-ink/60 max-w-3xl">The screens, choices and dead ends a student meets from first open to the next day. In the old flow every branch led out of the app; in the new one every branch leads back into studying.</p>
+            </div>
+            {/* USER FLOW — new vs old flowchart, tabs (src/components/UserFlow.tsx) */}
+            <UserFlow />
           </div>
 
           {/* --- Concepts --- */}
