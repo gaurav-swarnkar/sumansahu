@@ -2156,6 +2156,8 @@ export default function StudyPlanner() {
           {/* Subsection 2B: Key Takeaways from Primary Research */}
           <div className="space-y-6 mt-12 mb-16">
             <h3 className="text-3xl font-bold text-ink mt-12 mb-6">Key Research Highlights</h3>
+            {/* TREEMAP — research outcomes sized by how many students raised them (src/components/ResearchTreemap.tsx) */}
+            <ResearchTreemap />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="relative p-6 rounded-lg bg-white shadow-md hover:shadow-lg transition-all duration-300">
                 <div className="absolute -top-3 -right-1 sm:-right-3 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-md">
@@ -2194,8 +2196,6 @@ export default function StudyPlanner() {
               </div>
             </div>
 
-            {/* TREEMAP — research outcomes sized by how many students raised them (src/components/ResearchTreemap.tsx) */}
-            <ResearchTreemap />
           </div>
 
           {/* Subsection 3: Secondary Research */}
