@@ -41,6 +41,9 @@ sumansahu/
 │   │   ├── RetentionFlow.tsx      Interactive 100-student flow chart (Study Planner → Business Objectives)
 │   │   ├── SegmentMindMap.tsx     Study Planner behavioral-segmentation mind map (outcomes → behaviours)
 │   │   ├── JourneyMap.tsx         Study Planner user journey map: New vs Old journey tabs (stages × rows, emotion curve)
+│   │   ├── ResearchTreemap.tsx    Study Planner key research highlights treemap (outcomes → findings, sized by students)
+│   │   ├── UserFlow.tsx           Study Planner user flow: New vs Old flowchart tabs (screens, decisions, loops, drop-offs)
+│   │   ├── HScroll.tsx            Sideways scroller with a visible bar, ‹ › buttons and drag (journey map, user flow)
 │   │   ├── ProjectMockups.tsx     Illustrated mockups drawn in code (Projects page, banners)
 │   │   ├── ConnectButton.tsx      "Let's connect" button and contact drawer
 │   │   ├── IntroductionModal.tsx  Intro pop-up on /portfolio

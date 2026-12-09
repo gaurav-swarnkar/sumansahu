@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import HScroll from "./HScroll";
 
 /*
  * Study Planner user journey map: New journey (with Notsi) vs Old journey (today), as tabs.
@@ -79,6 +80,7 @@ const ORDER: Key[] = ["new", "old"];
 export default function JourneyMap() {
   const [tab, setTab] = useState<Key>("new");
   const [compare, setCompare] = useState(true);
+
   const J = JOURNEYS[tab];
   const other = JOURNEYS[tab === "new" ? "old" : "new"];
   const color = TONE[tab];
@@ -113,7 +115,8 @@ export default function JourneyMap() {
         {tab === "old" ? "Motivation is highest on day one and falls with every clash and missed session." : "The plan bends with the week, so the low points are shallower and the journey ends in a habit."}
       </p>
 
-      <div className="-mx-4 mt-5 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
+      <div className="mt-5">
+      <HScroll label="Journey map" id="journey-map" step={(COL_W + GAP) * 2}>
         <div className="grid w-max gap-2" style={{ gridTemplateColumns: `96px repeat(6, ${COL_W}px)` }}>
           {/* Stages: light chevrons with step numbers */}
           <div className={`${label} flex items-center`}>Stage</div>
@@ -165,12 +168,13 @@ export default function JourneyMap() {
             })}
           </>)}
         </div>
+      </HScroll>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5"><span className="w-5 border-t-2" style={{ borderColor: color }} />{J.label}</span>
         {compare && <span className="inline-flex items-center gap-1.5"><span className="w-5 border-t-2 border-dashed" style={{ borderColor: TONE[tab === "new" ? "old" : "new"] }} />{other.label}</span>}
-        <span>KPIs in purple are measured (session length, Day-7 retention). Scroll sideways to see every stage.</span>
+        <span>KPIs in purple are measured (session length, Day-7 retention). Drag the map or use the bar to see every stage.</span>
       </div>
     </div>
   );
