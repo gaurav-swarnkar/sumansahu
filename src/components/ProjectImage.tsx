@@ -5,9 +5,10 @@ import { useState } from "react";
  *   size="large"  → 16:12 (big, full-width images)
  *   size="small"  → 16:8  (wide banner-like images)
  *   size="screen" → 16:10 (product screens, used by ScreenCarousel)
+ *   size="ui"     → 1440:1024 (full Figma desktop frames, shown uncropped)
  * To swap the picture, replace the file it imports (see src/assets/images/projects/<project>/sections/).
  */
-const ratios = { large: "16 / 12", small: "16 / 8", screen: "16 / 10" } as const;
+const ratios = { large: "16 / 12", small: "16 / 8", screen: "16 / 10", ui: "1440 / 1024" } as const;
 
 export default function ProjectImage({ src, alt, size = "large", className = "" }: { src: string; alt: string; size?: keyof typeof ratios; className?: string }) {
   const [loaded, setLoaded] = useState(false);
