@@ -8,7 +8,7 @@ import PrototypeFrame from "./PrototypeFrame";
  * A swipeable image carousel with an explanation block on each slide.
  * Desktop: the block floats over the bottom-left of the image. Mobile: it sits under the image.
  * Usage: <ScreenCarousel slides={[{ src: img1, title: "Short title", text: "One or two sentences." }, ...]} />
- * size: "screen" (16:10, default) or "large" (16:12).
+ * size: "screen" (16:10, default), "large" (16:12) or "ui" (1440:1024 Figma frames; the explanation sits under the image so it never covers the UI).
  */
 /** src = an image file; html = a prototype page in public/prototypes/ (shown instead of the image when set). */
 export type Slide = { src: string; html?: string; title: string; text?: string };
@@ -26,7 +26,7 @@ function Arrow({ dir, onClick, disabled, className = "" }: { dir: "prev" | "next
   );
 }
 
-export default function ScreenCarousel({ slides, size = "screen" }: { slides: Slide[]; size?: "screen" | "large" }) {
+export default function ScreenCarousel({ slides, size = "screen" }: { slides: Slide[]; size?: "screen" | "large" | "ui" }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -50,7 +50,7 @@ export default function ScreenCarousel({ slides, size = "screen" }: { slides: Sl
             <div key={i} className="relative w-full shrink-0 snap-center">
               {s.html ? <PrototypeFrame page={s.html} title={s.title} /> : <ProjectImage src={s.src} alt={s.title} size={size} />}
               {/* Explanation block */}
-              <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-sm sm:bg-white/90 sm:p-5 sm:shadow-lg sm:backdrop-blur-md">
+              <div className={size === "ui" ? "mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:p-5" : "mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-sm sm:bg-white/90 sm:p-5 sm:shadow-lg sm:backdrop-blur-md"}>
                 <p className="text-xs font-semibold text-brand">
                   {String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
                 </p>

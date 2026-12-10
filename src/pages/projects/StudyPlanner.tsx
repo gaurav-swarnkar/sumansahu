@@ -13,21 +13,20 @@ import ScreenCarousel from "../../components/ScreenCarousel";
 import conceptAgent from "../../assets/images/projects/study-planner/sections/concept/ai-agent.png";
 import conceptCalendar from "../../assets/images/projects/study-planner/sections/concept/weekly-calendar.png";
 import conceptSetup from "../../assets/images/projects/study-planner/sections/concept/guided-setup.png";
-import overplanning1 from "../../assets/images/projects/study-planner/sections/solution/overplanning-1.png";
-import overplanning2 from "../../assets/images/projects/study-planner/sections/solution/overplanning-2.png";
-import overplanning3 from "../../assets/images/projects/study-planner/sections/solution/overplanning-3.png";
-import fit1 from "../../assets/images/projects/study-planner/sections/solution/plan-action-fit-1.png";
-import fit2 from "../../assets/images/projects/study-planner/sections/solution/plan-action-fit-2.png";
-import fit3 from "../../assets/images/projects/study-planner/sections/solution/plan-action-fit-3.png";
-import flexibility1 from "../../assets/images/projects/study-planner/sections/solution/flexibility-1.png";
-import flexibility2 from "../../assets/images/projects/study-planner/sections/solution/flexibility-2.png";
-import flexibility3 from "../../assets/images/projects/study-planner/sections/solution/flexibility-3.png";
-import recovery1 from "../../assets/images/projects/study-planner/sections/solution/recovery-1.png";
-import recovery2 from "../../assets/images/projects/study-planner/sections/solution/recovery-2.png";
-import recovery3 from "../../assets/images/projects/study-planner/sections/solution/recovery-3.png";
-import momentum1 from "../../assets/images/projects/study-planner/sections/solution/momentum-1.png";
-import momentum2 from "../../assets/images/projects/study-planner/sections/solution/momentum-2.png";
-import momentum3 from "../../assets/images/projects/study-planner/sections/solution/momentum-3.png";
+import overplanning1 from "../../assets/images/projects/study-planner/sections/solution/overplanning-1.webp";
+import overplanning2 from "../../assets/images/projects/study-planner/sections/solution/overplanning-2.webp";
+import overplanning3 from "../../assets/images/projects/study-planner/sections/solution/overplanning-3.webp";
+import fit1 from "../../assets/images/projects/study-planner/sections/solution/plan-action-fit-1.webp";
+import fit2 from "../../assets/images/projects/study-planner/sections/solution/plan-action-fit-2.webp";
+import fit3 from "../../assets/images/projects/study-planner/sections/solution/plan-action-fit-3.webp";
+import flexibility1 from "../../assets/images/projects/study-planner/sections/solution/flexibility-1.webp";
+import flexibility2 from "../../assets/images/projects/study-planner/sections/solution/flexibility-2.webp";
+import flexibility3 from "../../assets/images/projects/study-planner/sections/solution/flexibility-3.webp";
+import recovery1 from "../../assets/images/projects/study-planner/sections/solution/recovery-1.webp";
+import recovery2 from "../../assets/images/projects/study-planner/sections/solution/recovery-2.webp";
+import recovery3 from "../../assets/images/projects/study-planner/sections/solution/recovery-3.webp";
+import momentum1 from "../../assets/images/projects/study-planner/sections/solution/momentum-1.webp";
+import momentum2 from "../../assets/images/projects/study-planner/sections/solution/momentum-2.webp";
 import sumansahuImage from "../../assets/images/common/suman-sahu.png";
 import student1 from "../../assets/images/projects/study-planner/student-1.png";
 import student2 from "../../assets/images/projects/study-planner/student-2.png";
@@ -237,12 +236,33 @@ const pughCriteria: { name: string; gap: string; weight: number; scores: number[
   { name: "Effort to build", gap: "Feasibility", weight: 1, scores: [-1, 0, 1] },
 ];
 
+// SCREENS: new Notesight designs exported from Figma ("Notesight App · Attempt 2 · Playful minimal"),
+// cropped to the 1440×1024 frame at 1.5× — replace sections/solution/<name>-1/2/3.webp to update.
 const solutions = [
-  { problem: "Overplanning", title: "Plans sized to real time", text: "The planner starts from the time a student actually has and caps each day's load, so plans stay achievable instead of ambitious.", slides: [{ src: overplanning1, title: "Set available time per day", text: "Students tell the planner how much time they really have each day, before any sessions are added." }, { src: overplanning2, title: "Daily load kept within limits", text: "The plan never schedules more study than the time available, so every day stays achievable." }, { src: overplanning3, title: "A warning when a plan is overloaded", text: "If a student adds too much, Notsi flags it and suggests what to move or drop." }] },
-  { problem: "Poor plan-action fit", title: "Sessions that fit the day", text: "Study sessions are placed around fixed commitments like school, tuition and activities, in short blocks that fit the gaps.", slides: [{ src: fit1, title: "Add fixed commitments", text: "School, tuition, activities and family time go in first, so the plan works around real life." }, { src: fit2, title: "Sessions placed in free gaps", text: "Study sessions are slotted into the gaps between commitments automatically." }, { src: fit3, title: "Short, focused session blocks", text: "Sessions are short and focused, which makes them easier to start and finish." }] },
-  { problem: "Lack of flexibility", title: "Change plans in one step", text: "Students can move a session or ask Notsi to rebalance the week, and the rest of the plan adjusts automatically.", slides: [{ src: flexibility1, title: "Drag a session to a new time", text: "Any session can be moved with a drag; the rest of the day adjusts around it." }, { src: flexibility2, title: "Ask Notsi to rebalance the week", text: "One request to Notsi rebalances the whole week when priorities change." }, { src: flexibility3, title: "The updated week at a glance", text: "Students see exactly what changed, so they stay in control of their plan." }] },
-  { problem: "Weak recovery", title: "Missed sessions are rescheduled, not lost", text: "When a session is missed, Notsi proposes a catch-up plan the student can apply or tweak, so one bad day doesn't end the plan.", slides: [{ src: recovery1, html: "study-planner/recovery-1-home-nudge.html", title: "A missed session is detected", text: "When a session is missed, the planner notices instead of silently falling behind." }, { src: recovery2, title: "Proposed changes to catch up", text: "Notsi proposes a catch-up plan: short reviews placed in the days ahead." }, { src: recovery3, title: "Apply or tweak the new plan", text: "Students apply the proposal in one tap or tweak it, and keep going." }] },
-  { problem: "Reduced momentum", title: "Progress you can see", text: "Streaks, a weekly goal and visible progress turn studying into a habit worth keeping.", slides: [{ src: momentum1, title: "Weekly goal progress", text: "A weekly goal ring shows how close the student is to their target." }, { src: momentum2, title: "Study streaks", text: "Streaks reward showing up every day, building a habit over time." }, { src: momentum3, title: "Progress by subject", text: "Progress per subject shows learning, not just time spent." }] },
+  { problem: "Overplanning", title: "Plans sized to real time", text: "Notsi learns the student's real week before planning anything, then starts light on purpose and grows the plan only once it sticks.", slides: [
+    { src: overplanning1, title: "Notsi learns the real week", text: "Students describe their week in a sentence. Notsi turns it into school, soccer and orchestra blocks and works out the free time, about 9 hours on weekdays." },
+    { src: overplanning2, title: "A first plan that starts light", text: "Five sessions and 30 minutes a day, with the reasons spelled out. 'Make it lighter' is one tap away if it still feels like too much." },
+    { src: overplanning3, title: "Day one: start small", text: "Home opens with a single 15-minute starter quiz, not a wall of tasks, so the first win comes in minutes." },
+  ] },
+  { problem: "Poor plan-action fit", title: "Sessions that fit the day", text: "Sessions are placed in the real gaps between school and activities, sized to the time that's actually free, and kept short enough to start.", slides: [
+    { src: fit1, title: "A week built around real life", text: "Soccer, tutoring and orchestra sit in the week first. Subjects are dragged into the free gaps, and Notsi flags a better slot when one fits." },
+    { src: fit2, title: "The next session, sized to the gap", text: "Home shows one session that fits right now: 15, 30 or 60 minutes, free until 5:00 before soccer." },
+    { src: fit3, title: "Short, focused sessions", text: "Focus mode hides everything but the question, with hints and a coach on hand, so a short session stays productive." },
+  ] },
+  { problem: "Lack of flexibility", title: "Change plans in one step", text: "Students ask Notsi in plain words, from anywhere, and the plan adjusts around the change instead of being rebuilt by hand.", slides: [
+    { src: flexibility1, title: "Ask Notsi to rework the day", text: "'Make Saturday lighter, I have a match.' Notsi proposes the changes, shows what moves and keeps the daily goal from overloading." },
+    { src: flexibility2, title: "See the month, lighten a busy week", text: "The month view shows daily goals as rings. When a mock-test week looks packed, Notsi offers to lighten it in one tap." },
+    { src: flexibility3, title: "Notsi from anywhere", text: "⌘K opens Notsi over any screen: 'What should I study for 20 minutes?' gets a session that fits, ready to start or add to the plan." },
+  ] },
+  { problem: "Weak recovery", title: "Missed sessions are rescheduled, not lost", text: "When sessions slip, Notsi notices, suggests where they fit back in and rearranges the week on a single yes.", slides: [
+    { src: recovery1, title: "Notsi notices what slipped", text: "'2 sessions slipped this week. Want me to fit them back in?' Missed sessions don't reset anything, and a 10-minute comeback is offered." },
+    { src: recovery2, title: "New slots that fit", text: "Notsi finds free slots this week around soccer and orchestra, and explains why each one works before anything moves." },
+    { src: recovery3, title: "One yes rearranges the week", text: "Both sessions are back in the week with an undo, and Notsi offers a reminder before the next one." },
+  ] },
+  { problem: "Reduced momentum", title: "Progress you can see", text: "A visible journey to the exam, small wins and a clear next focus turn studying into a habit worth keeping.", slides: [
+    { src: momentum1, title: "Your journey to the exam", text: "'You're 68% ready.' The path from first session to the PSAT shows where the student is, topic progress and small wins this week." },
+    { src: momentum2, title: "Wins on the go", text: "On mobile, a quick win is one tap from home, and finishing a session is celebrated with what it added to the week." },
+  ] },
 ];
 
 function PughMatrix() {
@@ -2742,7 +2762,7 @@ export default function StudyPlanner() {
                 <p className="text-base leading-relaxed text-ink/70 max-w-3xl">{s.text}</p>
               </div>
               {/* SCREENS: replace sections/solution/<name>-1/2/3.png */}
-              <ScreenCarousel slides={s.slides} />
+              <ScreenCarousel slides={s.slides} size="ui" />
             </div>
           ))}
         </section>
