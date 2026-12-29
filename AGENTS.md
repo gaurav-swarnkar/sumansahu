@@ -42,3 +42,14 @@ This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin con
 - Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
 - Ensure JSX tags are closed and braces are balanced.
 - Export components as default exports.
+
+## Figma sources
+
+Use these through the Figma MCP tools whenever work touches the portfolio's design or content.
+
+- **Design file** (portfolio project designs): https://www.figma.com/design/tqUpZW5yF91hIU5SaiHhBr/Sumansahu_Portfolio_Projects?node-id=3-4
+  - fileKey: `tqUpZW5yF91hIU5SaiHhBr`
+  - Pages: `0:1` Cover · `3:2` Design System · `3:3` 01 AI Study Planner · `3:4` 02 AI Truck Loading · `3:5` 03 Recipe-to-Inventory · `3:6` 04 Brand Experience · `3:7` 05 Design Systems · `422:5641` Archive
+- **FigJam board** (case-study content and copy): https://www.figma.com/board/ialR8mdxQcELfGjqsqTVgE/Content-Board?node-id=2-156
+  - fileKey: `ialR8mdxQcELfGjqsqTVgE` (read with `get_figjam`)
+  - Page `2:156` "P2 - Let's Transport": context outline, problem statement, opportunity, solutions, process/results, user flows
