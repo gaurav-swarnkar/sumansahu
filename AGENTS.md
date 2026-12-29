@@ -49,7 +49,9 @@ Use these through the Figma MCP tools whenever work touches the portfolio's desi
 
 - **Design file** (portfolio project designs): https://www.figma.com/design/tqUpZW5yF91hIU5SaiHhBr/Sumansahu_Portfolio_Projects?node-id=3-4
   - fileKey: `tqUpZW5yF91hIU5SaiHhBr`
+  - Truck Loading research (journey map, funnel, competitors, trends, interviews, problem list) is digested in `docs/figma/truck-loading-research.md`
   - Pages: `0:1` Cover · `3:2` Design System · `3:3` 01 AI Study Planner · `3:4` 02 AI Truck Loading · `3:5` 03 Recipe-to-Inventory · `3:6` 04 Brand Experience · `3:7` 05 Design Systems · `422:5641` Archive
 - **FigJam board** (case-study content and copy): https://www.figma.com/board/ialR8mdxQcELfGjqsqTVgE/Content-Board?node-id=2-156
   - fileKey: `ialR8mdxQcELfGjqsqTVgE` (read with `get_figjam`)
   - Page `2:156` "P2 - Let's Transport": context outline, problem statement, opportunity, solutions, process/results, user flows
+  - Page `0:1` "Suman": case-study outlines for Project 3 Recipe AI and Project 4 Clickbacon Assisted System (headings only so far)
