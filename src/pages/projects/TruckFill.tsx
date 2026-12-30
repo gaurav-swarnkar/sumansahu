@@ -1,5 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
-import { MotionConfig, motion } from "motion/react";
+import { motion } from "motion/react";
+import { Deck, Reveal, Slide, SlideHeader, gutter } from "../../components/slides";
 import { usePageReady } from "../../lib/pageReady";
 import coverTown from "../../assets/images/projects/truck-fill/cover-town.webp";
 import logo from "../../assets/images/projects/truck-fill/logo.svg";
@@ -46,54 +46,8 @@ import flowRoad from "../../assets/images/projects/truck-fill/flow-road.webp";
  * 02 · LetsTransport case study: the 13 slides of the Figma section
  * "Presentation Claude · Layout variants", one <Slide> each, in the same order.
  * Slide ids match the menu in src/data/projects.ts.
- *
- * Sizing: Figma slides are 1440 x 810 and each one fills the screen. All units mean
- * "one Figma pixel", so calc(80*var(--x)) is "80px in Figma":
- *   --x  across: side gaps and columns, follows the panel width
- *   --y  down: rows and top / bottom gaps, follows the screen height
- *   --u  type and pictures: the smaller of the two, so nothing is stretched or cut
- *   --m  one pixel for minimum text sizes; drops below 1px only while the open side
- *        menu squeezes a small laptop screen, so the whole slide shrinks together
- * From lg (1024px screens) the slides follow the Figma layout; below that they stack.
+ * Slide layout, sizing and text styles: src/components/slides.tsx.
  */
-
-const unit = {
-  "--x": "calc(100cqw / 1440)",
-  "--u": "min(var(--x), max(0.68px, calc(100svh / 810)))",
-  "--y": "clamp(var(--u), calc(100svh / 810), calc(1.7 * var(--u)))",
-} as CSSProperties;
-const gutter = "px-5 min-[672px]:px-10 lg:px-[calc(80*var(--x))]";
-
-function Slide({ id, label, className = "bg-white text-lt-ink", children }: { id: string; label: string; className?: string; children: ReactNode }) {
-  return (
-    <section id={id} aria-label={label} className={`relative scroll-mt-14 snap-start snap-always overflow-hidden lg:scroll-mt-0 lg:min-h-[calc(810*var(--y))] ${className}`}>
-      {children}
-    </section>
-  );
-}
-
-function SlideHeader({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return (
-    <p className={`lt-label border-b px-5 py-4 text-center lg:py-[calc(26*var(--y))] ${dark ? "border-lt-ink-2 text-white" : "border-lt-line text-lt-ink"}`}>
-      {children}
-    </p>
-  );
-}
-
-/** Fades content up once, when it scrolls into view. */
-function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 /* ---------- 01 · Cover ---------- */
 
@@ -622,24 +576,20 @@ function FrictionToSolutions() {
 
 export default function TruckFill() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="@container w-full">
-        <div style={unit} className="[--m:1px] lg:[--m:min(1px,100cqw/976)]">
-          <Cover />
-          <About />
-          <Audience />
-          <LoadOwnerStory />
-          <TruckOwnerStory />
-          <ProblemsSolution />
-          <MyRole />
-          <Approach />
-          <Decisions />
-          <MarketInsights />
-          <ThingsToSolve />
-          <UxPriorities />
-          <FrictionToSolutions />
-        </div>
-      </div>
-    </MotionConfig>
+    <Deck font="lt">
+      <Cover />
+      <About />
+      <Audience />
+      <LoadOwnerStory />
+      <TruckOwnerStory />
+      <ProblemsSolution />
+      <MyRole />
+      <Approach />
+      <Decisions />
+      <MarketInsights />
+      <ThingsToSolve />
+      <UxPriorities />
+      <FrictionToSolutions />
+    </Deck>
   );
 }

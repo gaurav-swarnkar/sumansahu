@@ -106,10 +106,10 @@
   --color-lt-press: #c23e2b;
 }
 
-/* LetsTransport type styles. Sizes are the Figma pixels times --u (set in
- * TruckFill.tsx), which follows the screen, with a readable minimum. */
+/* Slide type styles. Sizes are the design pixels times --u (set in
+ * components/slides.tsx), which follows the screen, with a readable minimum. */
 @utility lt-headline {
-  font: 600 max(calc(34 * var(--m)), calc(60 * var(--u))) / 1.0667 var(--font-lt-display);
+  font: var(--deck-title, 600) max(calc(34 * var(--m)), calc(60 * var(--u))) / 1.0667 var(--font-lt-display);
   letter-spacing: -0.025em;
   text-wrap: balance;
   /* follow the Figma line breaks once the slide layout applies */
@@ -118,18 +118,34 @@
   }
 }
 @utility lt-subtitle {
-  font: 600 max(calc(20 * var(--m)), calc(28 * var(--u))) / 1.2143 var(--font-lt-display);
+  font: var(--deck-title, 600) max(calc(20 * var(--m)), calc(28 * var(--u))) / 1.2143 var(--font-lt-display);
   letter-spacing: -0.01em;
 }
 @utility lt-lead {
-  font: 400 max(calc(17 * var(--m)), calc(24 * var(--u))) / 1.5 var(--font-lt-text);
+  font: var(--deck-text, 400) max(calc(17 * var(--m)), calc(24 * var(--u))) / 1.5 var(--font-lt-text);
   letter-spacing: -0.005em;
 }
 @utility lt-body {
-  font: 400 max(calc(15 * var(--m)), calc(20 * var(--u))) / 1.5 var(--font-lt-text);
+  font: var(--deck-text, 400) max(calc(15 * var(--m)), calc(20 * var(--u))) / 1.5 var(--font-lt-text);
 }
 @utility lt-label {
-  font: 500 max(calc(14 * var(--m)), calc(18 * var(--u))) / 1.3333 var(--font-lt-text);
+  font: var(--deck-label, 500) max(calc(14 * var(--m)), calc(18 * var(--u))) / 1.3333 var(--font-lt-text);
+}
+
+/* Slides set in the portfolio's own typeface (Study Planner, My Journey) */
+.deck-site {
+  --font-lt-display: var(--font-sans);
+  --font-lt-text: var(--font-sans);
+  --deck-title: 730;
+  --deck-text: 480;
+  --deck-label: 620;
+
+  & :is(h1, h2) {
+    text-wrap: balance;
+  }
+  & p {
+    text-wrap: pretty;
+  }
 }
 
 /* White cards on the cream page get a fine edge */

@@ -3,10 +3,10 @@ import { LOADER_MS } from "../lib/pageReady";
 import truck from "../assets/images/projects/truck-fill/role-truck.webp";
 
 /**
- * Short loader shown while a project page opens. A line fills up over the wait;
+ * Short loader shown while a project page or My Journey opens. A line fills up over the wait;
  * on the LetsTransport project a truck drives along it.
  */
-export default function ProjectLoader({ projectId }: { projectId: string }) {
+export default function ProjectLoader({ projectId }: { projectId?: string }) {
   const isTransport = projectId === "truck-fill";
   const drive = { duration: LOADER_MS / 1000, ease: [0.45, 0, 0.3, 1] as const };
 
@@ -37,7 +37,7 @@ export default function ProjectLoader({ projectId }: { projectId: string }) {
             transition={drive}
           />
         </div>
-        <p className="mt-4 text-center text-sm font-medium">Loading project</p>
+        <p className="mt-4 text-center text-sm font-medium">{projectId ? "Loading project" : "Loading my journey"}</p>
       </div>
     </motion.div>
   );

@@ -1,279 +1,165 @@
-import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faDownload,
-  faLocationDot,
-  faGraduationCap,
-  faBuilding,
-  faUniversity,
-  faPen,
-} from "@fortawesome/free-solid-svg-icons";
-import { workExperience, education } from "../data/about";
+import { faDownload } from "@fortawesome/free-solid-svg-icons";
 import JourneyCarousel from "../components/JourneyCarousel";
+import SectionShell from "../components/SectionShell";
+import { Deck, Reveal, Slide, gutter } from "../components/slides";
+import { education, workExperience } from "../data/about";
 import awardVideo from "../assets/videos/about/award.mp4";
-import { useSplitVariants } from "../lib/transitions";
 
-function ArrowForward({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} fill="none">
-      <path
-        d="M16 25.333 14.133 23.4l6-6H6.667v-2.8H20.133l-6-6L16 6.667 25.333 16 16 25.333Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
+/*
+ * My Journey (/about): same frame as a project page (components/SectionShell.tsx),
+ * with one full-screen slide per section. Text lives in src/data/about.ts.
+ */
 
 const sections = [
   { id: "summary", label: "Summary" },
-  { id: "work-experience", label: "Work Experience" },
+  { id: "work-experience", label: "Work experience" },
   { id: "education", label: "Education" },
   { id: "achievements", label: "Achievements" },
-] as const;
+];
 
-type SectionId = (typeof sections)[number]["id"];
+const resume = `${import.meta.env.BASE_URL}resume.pdf`;
+const padding = `py-12 lg:py-[calc(76*var(--y))] ${gutter}`;
 
-function WorkExperienceSection() {
-  return (
-    <div className="space-y-16">
-      <p className="text-xs font-medium uppercase tracking-wide text-ink/70">
-        Work Experience
-      </p>
-      <div className="space-y-8">
-        {workExperience.map((exp, i) => (
-          <div key={exp.id} className="relative flex gap-6">
-            <div className="flex flex-col items-center">
-              <span className="mt-2 size-3.5 shrink-0 rounded-full bg-brand" />
-              {i < workExperience.length - 1 && (
-                <span className="mt-2 w-px flex-1 bg-ink/10" />
-              )}
-            </div>
-            <div className="flex-1 space-y-3 rounded-lg bg-white/90 p-6 backdrop-blur-sm shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-lg font-semibold text-ink">
-                  {exp.role} · <span className="text-brand">{exp.company}</span>
-                </h3>
-                <span className="text-xs font-medium text-ink/65">
-                  {exp.duration}
-                </span>
-              </div>
-              <p className="flex items-center gap-2 text-xs text-ink/65">
-                <FontAwesomeIcon icon={faLocationDot} className="size-3" />
-                {exp.location}
-              </p>
-              <ul className="space-y-2 pt-1">
-                {exp.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-sm text-ink/70">
-                    <span className="mt-0.5 text-brand">→</span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function EducationSection() {
-  return (
-    <div className="space-y-8">
-      {/* Education Cards Grid */}
-      <div className="grid gap-8 grid-cols-1 md:grid-cols-2">
-        {education.map((edu) => (
-          <div
-            key={edu.id}
-            className="rounded-[28px] overflow-hidden bg-[#fbe9e1] shadow-sm"
-          >
-            {/* Image Container */}
-            {edu.image && (
-              <div className="relative h-[500px] w-full overflow-hidden bg-[#fbe9e1]">
-                <img
-                  src={edu.image}
-                  alt={edu.degree}
-                  className="h-full w-full object-cover"
-                />
-                {/* Color overlay for consistency */}
-                <div className="absolute inset-0 bg-[#fbe9e1] opacity-10 mix-blend-multiply" />
-              </div>
-            )}
-
-            {/* Content Container */}
-            <div className="space-y-6 px-10 pb-12 pt-8">
-              {/* Date with accent line */}
-              <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#4a4a50]">
-                  {edu.duration}
-                </p>
-                <div className="w-6 h-0.5 bg-[#b93a36]" />
-              </div>
-
-              {/* Degree Title */}
-              <h3 className="text-xl font-bold leading-tight text-[#2b2b30]">
-                {edu.degree}
-              </h3>
-
-              {/* Institution with Icon */}
-              <div className="flex items-center gap-2">
-                <FontAwesomeIcon 
-                  icon={edu.institution === "Self-directed" ? faPen : faUniversity} 
-                  className="w-3.5 h-3.5 text-[#b93a36]" 
-                />
-                <p className="text-sm font-medium text-[#b93a36]">
-                  {edu.institution}
-                </p>
-              </div>
-
-              {/* Description */}
-              <p className="text-base leading-relaxed text-[#4a4a50]">
-                {edu.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function AchievementsSection() {
-  return (
-    <div className="absolute inset-0 -m-0 h-full w-full overflow-hidden">
-      <video src={awardVideo} className="h-full w-full object-cover" autoPlay loop muted style={{ objectPosition: "left center" }} />
-      
-      {/* Award Description Card */}
-      <div className="absolute inset-0 flex items-end justify-start p-8 sm:p-12">
-        <div className="w-fit space-y-3 rounded-lg bg-white/80 px-6 py-4">
-          <h3 className="inline-block border-b-4 border-brand pb-2 text-[clamp(24px,3vw,40px)] font-semibold leading-tight text-ink drop-shadow-lg">
-            Service Award
-          </h3>
-          <p className="max-w-lg text-base leading-relaxed text-ink/70 drop-shadow-md">
-            Recognized for outstanding contribution and innovation in product design and user experience excellence.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SectionContent({ sectionId }: { sectionId: SectionId }) {
-  switch (sectionId) {
-    case "work-experience":
-      return <WorkExperienceSection />;
-    case "education":
-      return <EducationSection />;
-    case "achievements":
-      return <AchievementsSection />;
-    default:
-      return null;
-  }
-}
-
-function DownloadResumeButton() {
+function ResumeButton({ className, children }: { className: string; children: ReactNode }) {
   return (
     <a
-      href={`${import.meta.env.BASE_URL}resume.pdf`}
+      href={resume}
       download
-      className="group relative flex h-[56px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-brand text-white transition-colors hover:bg-brand-600"
+      className={`group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full font-semibold transition-colors ${className}`}
     >
-      <FontAwesomeIcon
-        icon={faDownload}
-        className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5"
-      />
-      <span className="text-[16px] font-semibold leading-none">
-        Download Resume
-      </span>
+      <FontAwesomeIcon icon={faDownload} className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+      {children}
     </a>
   );
 }
 
-export default function AboutPage() {
-  const [activeSection, setActiveSection] = useState<SectionId>("summary");
-  const split = useSplitVariants();
+function Summary() {
+  return (
+    <Slide id="summary" label="Summary" className="bg-white text-ink">
+      <div className="h-[calc(100svh-7rem)] min-h-[440px] lg:h-[max(100svh,calc(810*var(--y)))]">
+        <JourneyCarousel />
+      </div>
+    </Slide>
+  );
+}
+
+function WorkExperience() {
+  return (
+    <Slide id="work-experience" label="Work experience" className="bg-white text-ink">
+      <div className={`flex flex-col gap-8 lg:min-h-[calc(810*var(--y))] lg:justify-between lg:gap-[calc(40*var(--y))] ${padding}`}>
+        <Reveal className="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <h1 className="lt-headline">Work experience</h1>
+          </div>
+          <ResumeButton className="bg-brand px-5 py-3 text-sm text-white hover:bg-brand-600">Download resume</ResumeButton>
+        </Reveal>
+        <div>
+          {workExperience.map((job, i) => (
+            <Reveal
+              key={job.id}
+              delay={i * 0.1}
+              className="grid gap-3 border-t border-ink/15 py-7 lg:grid-cols-[calc(280*var(--x))_calc(360*var(--x))_1fr] lg:gap-[calc(32*var(--x))] lg:py-[calc(32*var(--y))]"
+            >
+              <div>
+                <p className="lt-label text-ink">{job.duration}</p>
+                <p className="lt-label mt-1 text-muted">{job.location}</p>
+              </div>
+              <div>
+                <h2 className="lt-subtitle">{job.company}</h2>
+                <p className="lt-body mt-1 text-brand">{job.role}</p>
+              </div>
+              <ul className="grid gap-2 lg:gap-[calc(8*var(--y))]">
+                {job.points.map((point) => (
+                  <li key={point} className="lt-body text-ink-soft">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </Slide>
+  );
+}
+
+function Education() {
+  return (
+    <Slide id="education" label="Education" className="bg-cream text-ink">
+      <div className={`flex flex-col gap-8 lg:min-h-[calc(810*var(--y))] lg:justify-between lg:gap-[calc(40*var(--y))] ${padding}`}>
+        <Reveal>
+          <h2 className="lt-headline">Education</h2>
+        </Reveal>
+        <div className="grid flex-1 gap-5 lg:grid-cols-2 lg:gap-[calc(24*var(--x))]">
+          {education.map((edu, i) => (
+            <Reveal key={edu.id} delay={i * 0.1} className="flex flex-col overflow-hidden rounded-2xl bg-[#faf7f2] lg:flex-row">
+              <img src={edu.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover object-[50%_65%] lg:aspect-auto lg:w-[46%]" />
+              <div className="flex flex-1 flex-col justify-between gap-6 p-6 lg:p-[calc(32*var(--u))]">
+                <p className="lt-label text-brand">{edu.duration}</p>
+                <div>
+                  <h3 className="lt-subtitle">{edu.degree}</h3>
+                  <p className="lt-label mt-2 text-muted">{edu.institution}</p>
+                  <p className="lt-body mt-4 text-ink-soft lg:mt-[calc(18*var(--y))]">{edu.description}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </Slide>
+  );
+}
+
+function Achievements() {
+  // the clip only plays while it is on screen
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    const watch = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    }, { threshold: 0.3 });
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-page">
-      {/* ambient blobs */}
-
-      <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[minmax(360px,32%)_1fr]">
-        {/* ---- sidebar nav ---- */}
-        <motion.div variants={split.left} className="flex flex-col gap-10 px-0 py-12 -mt-10 lg:max-h-screen lg:px-16 lg:py-20 lg:-mt-10 relative">
-          <div className="flex items-center justify-between px-4 lg:px-0 gap-3">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => window.history.back()}
-                aria-label="Go back"
-                className="group flex size-12 shrink-0 items-center justify-center rounded-full bg-cream text-brand transition-colors hover:bg-brand-600 hover:text-white"
-              >
-                <ArrowForward className="size-5 rotate-180 transition-transform duration-300 group-hover:rotate-135" />
-              </button>
-              <span className="text-sm font-medium text-ink/70">My Journey</span>
-            </div>
-          </div>
-
-          <nav className="flex flex-col gap-8 pt-4 px-4 lg:px-0 lg:gap-10 lg:pt-5">
-            {sections.map((section) => {
-              const isActive = section.id === activeSection;
-              return (
-                <button
-                  key={section.id}
-                  onClick={() => setActiveSection(section.id)}
-                  className="group flex items-center gap-3 text-left"
-                >
-                  <span
-                    className={`font-semibold leading-none transition-all duration-300 ${
-                      isActive
-                        ? "text-[clamp(28px,3vw,40px)] text-ink"
-                        : "text-[clamp(20px,2.2vw,28px)] text-ink/65 group-hover:text-ink"
-                    }`}
-                  >
-                    {section.label}
-                  </span>
-                  {isActive && (
-                    <span className="block size-2.5 shrink-0 rounded-full bg-brand" />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="mt-auto pt-10">
-            <DownloadResumeButton />
-          </div>
-        </motion.div>
-
-        {/* ---- content panel ---- */}
-        <motion.div variants={split.right} className="relative min-h-[70vh] overflow-hidden lg:max-h-screen lg:min-h-screen">
-          <AnimatePresence mode="wait">
-            {activeSection === "summary" ? (
-              <motion.div
-                key="summary"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="absolute inset-0"
-              >
-                <JourneyCarousel />
-              </motion.div>
-            ) : (
-              <motion.div
-                key={activeSection}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="absolute inset-0 flex flex-col overflow-y-auto bg-page px-4 py-12 lg:px-16 lg:py-20"
-              >
-                <SectionContent sectionId={activeSection} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+    <Slide id="achievements" label="Achievements" className="bg-[#c9c9c9] text-ink">
+      <video ref={video} src={awardVideo} loop muted playsInline preload="metadata" aria-label="Suman holding the framed Service Award" className="aspect-[4/3] w-full object-cover object-[28%_50%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" />
+      <div className="relative bg-white px-5 py-10 min-[672px]:px-10 lg:absolute lg:right-[calc(48*var(--x))] lg:bottom-[calc(48*var(--y))] lg:w-[calc(430*var(--u))] lg:rounded-2xl lg:p-[calc(36*var(--u))]">
+        <h2 className="lt-headline">Service Award</h2>
+        <p className="lt-label mt-3 text-muted">Polynomial.ai, 2023–24</p>
+        <p className="lt-body mt-4 text-ink-soft lg:mt-[calc(18*var(--y))]">Recognized for outstanding contribution and innovation in product design and user experience.</p>
       </div>
-    </section>
+    </Slide>
+  );
+}
+
+export default function AboutPage() {
+  return (
+    <SectionShell
+      title="My Journey"
+      sections={sections}
+      back={{ to: "/", label: "Back to home" }}
+      slides
+      menuFooter={<ResumeButton className="bg-brand px-5 py-3 text-sm text-white hover:bg-brand-600">Download resume</ResumeButton>}
+      mobileAction={<ResumeButton className="bg-white px-4 py-2 text-sm text-brand">Resume</ResumeButton>}
+    >
+      {({ mobileNav, stickyTabs }) => (
+        <>
+          <div className="bg-brand-700 px-4 py-3 lg:hidden">{mobileNav}</div>
+          <div className="sticky top-0 z-30 lg:hidden">{stickyTabs}</div>
+          <Deck>
+            <Summary />
+            <WorkExperience />
+            <Education />
+            <Achievements />
+          </Deck>
+        </>
+      )}
+    </SectionShell>
   );
 }

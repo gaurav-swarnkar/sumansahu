@@ -18,10 +18,11 @@ sumansahu/
 │   ├── pages/                 ONE FILE PER PAGE
 │   │   ├── HomePage.tsx           /            Home (hero, intro text, menu)
 │   │   ├── ProjectsPage.tsx       /projects    Project list + preview panels
-│   │   ├── ProjectDetailPage.tsx  /project/…   Project page frame: side menu, scrolling
+│   │   ├── ProjectDetailPage.tsx  /project/…   Picks the project (and its ?v=2 page, if any)
 │   │   ├── AboutPage.tsx          /about       My Journey, work, education, achievements
 │   │   └── projects/          THE CASE STUDY CONTENT OF EACH PROJECT
-│   │       ├── StudyPlanner.tsx       01 Product & UX Design
+│   │       ├── StudyPlanner.tsx       01 Study Planner: 13 slides
+│   │       ├── StudyPlannerV2.tsx     The earlier, long Study Planner page, at /project/study-planner?v=2
 │   │       ├── TruckFill.tsx          02 LetsTransport: 13 full-width slides from Figma
 │   │       ├── RecipeStock.tsx        03 Enterprise Workflows
 │   │       ├── BrandExperience.tsx    04 Brand Experience
@@ -31,6 +32,8 @@ sumansahu/
 │   ├── components/            REUSABLE PIECES used by several pages
 │   │   ├── ProjectContent.tsx     Project page banner, Watch/Experience buttons + pop-ups,
 │   │   │                          and the list that picks the right case study
+│   │   ├── SectionShell.tsx       Frame of project pages and My Journey: side menu, loader, scrolling, phone tabs
+│   │   ├── slides.tsx             Slide building blocks: Deck, Slide, Reveal and how slides are sized
 │   │   ├── ProjectLoader.tsx      2-second loader when a project opens
 │   │   ├── ProjectImage.tsx       Project image box: 16:12 (large), 16:8 (small) or 16:10 (screen), shimmer while loading
 │   │   ├── ScreenCarousel.tsx     Swipeable image carousel with an explanation block on each slide
@@ -112,6 +115,8 @@ import studyPlannerBanner from "../assets/images/projects/study-planner/banner.w
 ```
 
 ### Project section images (16:12 and 16:8)
+The Study Planner slides (`StudyPlanner.tsx`) use `sections/cover-week.webp`, `sections/student-1/2/3.webp` and the solution screens; their short texts are in the lists above each slide. The rest of this part is about the earlier long page, `StudyPlannerV2.tsx`.
+
 Study Planner images are in `src/assets/images/projects/study-planner/sections/`:
 
 | File | Where | Shape |
@@ -125,7 +130,7 @@ Study Planner images are in `src/assets/images/projects/study-planner/sections/`
 
 **Solution section** (`sections/solution/`): three 16:10 screens (e.g. 1600×1000) per problem, shown as a carousel:
 `overplanning-1/2/3.png`, `plan-action-fit-1/2/3.png`, `flexibility-1/2/3.png`, `recovery-1/2/3.png`, `momentum-1/2/3.png`.
-Texts and screen captions are in the `journeyStages`, `concepts` and `solutions` lists near the top of `src/pages/projects/StudyPlanner.tsx`. Each slide is `{ src, title, text }`: the title and text appear in the block over the image. To add a 4th slide, add an import and one more line.
+Texts and screen captions are in the `journeyStages`, `concepts` and `solutions` lists near the top of `src/pages/projects/StudyPlannerV2.tsx`. Each slide is `{ src, title, text }`: the title and text appear in the block over the image. To add a 4th slide, add an import and one more line.
 The **Concept Selection** (Pugh) matrix is built from the `pughConcepts` and `pughCriteria` lists in the same file: change a score (1 better, 0 same, -1 worse) or a weight, and totals, rank and the "Selected" column update automatically.
 
 Replace a file with the same name and it shows up. Other sizes still work: the picture is cropped to fit the shape.
@@ -135,7 +140,7 @@ To add another one, in the page file write `<ProjectImage src={myImage} alt="…
 Prototype pages live in `public/prototypes/study-planner/`. Each is a 1440 × 1024 HTML screen styled by `_shared/notesight.css` (the onboarding pages carry their own styles, matching the old and new product). Show one as a still with `<PrototypeFrame page="…" />`, or as clickable tabs with `<PrototypeShowcase tabs={[…]} />` (used in the Study Planner project summary).
 1. Copy `_template.html`, rename it (e.g. `ftue-2-goal.html`) and build the screen.
 2. Add it to the `pages` list in `index.html` so it shows in the gallery.
-3. Show it on the portfolio: in `src/pages/projects/StudyPlanner.tsx`, add `html: "study-planner/ftue-2-goal.html"` to a carousel slide (it replaces that slide's image), or place `<PrototypeFrame page="study-planner/ftue-2-goal.html" title="…" />` anywhere. It scales to fit its box.
+3. Show it on the portfolio: in `src/pages/projects/StudyPlannerV2.tsx`, add `html: "study-planner/ftue-2-goal.html"` to a carousel slide (it replaces that slide's image), or place `<PrototypeFrame page="study-planner/ftue-2-goal.html" title="…" />` anywhere. It scales to fit its box.
 
 ### Change text on a project page
 Open that project's file in `src/pages/projects/` and search for the sentence.

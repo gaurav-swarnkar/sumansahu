@@ -34,6 +34,20 @@ export default function JourneyCarousel() {
   const [isVideoReady, setIsVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  // Pause while the visitor is on another section of the page
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [isOnScreen, setIsOnScreen] = useState(true);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const watch = new IntersectionObserver(([entry]) => setIsOnScreen(entry.isIntersecting), { threshold: 0.3 });
+    watch.observe(root);
+    return () => watch.disconnect();
+  }, []);
+  // The visitor's own choice, kept apart from the scroll and hover pauses
+  const [isHovered, setIsHovered] = useState(false);
+  const isRunning = isPlaying && isOnScreen && !isHovered;
+
   const goTo = (i: number) =>
     setIndex(((i % journeyTimeline.length) + journeyTimeline.length) % journeyTimeline.length);
 
@@ -43,17 +57,17 @@ export default function JourneyCarousel() {
   const videoSrc = slides[index] || slides[0]; // Fallback to first video
 
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isRunning) return;
     const timer = setInterval(() => {
       setIndex((current) => (current + 1) % journeyTimeline.length);
     }, SLIDE_DURATION_MS);
     return () => clearInterval(timer);
-  }, [index, isPlaying]);
+  }, [index, isRunning]);
 
-  // Control video playback based on isPlaying state and video readiness
+  // Control video playback based on whether it should run and video readiness
   useEffect(() => {
     if (videoRef.current) {
-      if (isPlaying && isVideoReady) {
+      if (isRunning && isVideoReady) {
         const playPromise = videoRef.current.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
@@ -65,7 +79,7 @@ export default function JourneyCarousel() {
         videoRef.current.pause();
       }
     }
-  }, [isPlaying, isVideoReady]);
+  }, [isRunning, isVideoReady]);
 
   // Reset video ready state when video source changes
   useEffect(() => {
@@ -98,7 +112,7 @@ export default function JourneyCarousel() {
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-white">
+    <div ref={rootRef} className="relative h-full w-full overflow-hidden bg-white">
       {/* Video backdrop */}
       <video
         ref={videoRef}
@@ -111,7 +125,7 @@ export default function JourneyCarousel() {
         onCanPlay={handleVideoCanPlay}
         onLoadStart={handleVideoLoadStart}
         onSeeking={handleVideoSeeking}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[72%_50%] lg:object-center"
       >
         <source src={videoSrc} type="video/mp4" />
       </video>
@@ -120,22 +134,22 @@ export default function JourneyCarousel() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/70 to-transparent" />
 
       {/* Header: progress bars and controls inline */}
-      <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-6 sm:p-8">
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-5 max-sm:flex-col max-sm:items-stretch sm:p-8 lg:px-[calc(80*var(--x))]">
         {/* story-style progress bars */}
         <div className="flex flex-1 gap-1.5">
           {journeyTimeline.map((stage, i) => (
             <div
               key={stage.id}
-              className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/30 shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
+              className="h-[3px] flex-1 overflow-hidden rounded-full bg-ink/15"
             >
               {i === index && (
                 <motion.div
-                  key={isPlaying ? "playing" : "paused"}
+                  key={isRunning ? "playing" : "paused"}
                   className="h-full bg-brand"
                   initial={{ width: "0%" }}
-                  animate={{ width: isPlaying ? "100%" : "35%" }}
+                  animate={{ width: isRunning ? "100%" : "35%" }}
                   transition={{
-                    duration: isPlaying ? SLIDE_DURATION_MS / 1000 : 0.2,
+                    duration: isRunning ? SLIDE_DURATION_MS / 1000 : 0.2,
                     ease: "linear",
                   }}
                 />
@@ -146,18 +160,18 @@ export default function JourneyCarousel() {
         </div>
 
         {/* transport controls - larger and inline */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-end gap-2 sm:gap-3">
           <button
             onClick={() => goTo(index - 1)}
             aria-label="Previous stage"
-            className="flex size-12 items-center justify-center rounded-full bg-white/30 text-ink backdrop-blur-sm transition-colors hover:bg-white/40"
+            className="flex size-12 items-center justify-center rounded-full bg-white/70 text-ink backdrop-blur-sm transition-colors hover:bg-white"
           >
             <ArrowForward className="size-5 rotate-180" />
           </button>
           <button
             onClick={() => setIsPlaying((playing) => !playing)}
             aria-label={isPlaying ? "Pause carousel" : "Play carousel"}
-            className="flex size-12 items-center justify-center rounded-full bg-white/30 text-ink backdrop-blur-sm transition-colors hover:bg-white/40"
+            className="flex size-12 items-center justify-center rounded-full bg-white/70 text-ink backdrop-blur-sm transition-colors hover:bg-white"
           >
             <FontAwesomeIcon icon={isPlaying ? faPause : faPlay} className="size-4" />
           </button>
@@ -165,14 +179,14 @@ export default function JourneyCarousel() {
             onClick={() => setIsMuted((muted) => !muted)}
             aria-label={isMuted ? "Unmute video" : "Mute video"}
             title={isMuted ? "🔊 Click to unmute audio" : "🔇 Click to mute audio"}
-            className="flex size-12 items-center justify-center rounded-full bg-white/30 text-ink backdrop-blur-sm transition-colors hover:bg-white/40"
+            className="flex size-12 items-center justify-center rounded-full bg-white/70 text-ink backdrop-blur-sm transition-colors hover:bg-white"
           >
             <FontAwesomeIcon icon={isMuted ? faVolumeMute : faVolumeHigh} className="size-4" />
           </button>
           <button
             onClick={() => goTo(index + 1)}
             aria-label="Next stage"
-            className="flex size-12 items-center justify-center rounded-full bg-white/30 text-ink backdrop-blur-sm transition-colors hover:bg-white/40"
+            className="flex size-12 items-center justify-center rounded-full bg-white/70 text-ink backdrop-blur-sm transition-colors hover:bg-white"
           >
             <ArrowForward className="size-5" />
           </button>
@@ -187,15 +201,15 @@ export default function JourneyCarousel() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="absolute inset-x-0 bottom-0 space-y-2 p-8 pb-24 sm:p-12 sm:pb-32"
-          onMouseEnter={() => setIsPlaying(false)}
-          onMouseLeave={() => setIsPlaying(true)}
+          className="absolute inset-x-0 bottom-0 space-y-2 px-5 pb-8 sm:p-10 lg:px-[calc(80*var(--x))] lg:pb-[calc(76*var(--y))]"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
         >
-          <div className="w-fit space-y-3 rounded-lg bg-white/80 px-6 py-4">
-            <h3 className="inline-block border-b-4 border-brand pb-2 text-[clamp(24px,3vw,40px)] font-semibold leading-tight text-ink drop-shadow-lg">
+          <div className="w-fit rounded-2xl bg-white/95 px-6 py-5 lg:px-[calc(32*var(--u))] lg:py-[calc(28*var(--u))]">
+            <h3 className="lt-headline text-ink">
               {slide.year}
             </h3>
-            <p className="max-w-lg text-base leading-relaxed text-ink/70 drop-shadow-md">
+            <p className="lt-body mt-2 max-w-[34em] text-ink-soft">
               {slide.description}
             </p>
           </div>

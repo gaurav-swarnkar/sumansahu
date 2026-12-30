@@ -2,8 +2,8 @@
  * Edit text here; images live in src/assets/images/about/. */
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { faLayerGroup, faGraduationCap, faPalette, faBullseye, faChessBoard, faAward, faBrain } from "@fortawesome/free-solid-svg-icons";
-import collegeImage from "../assets/images/about/college.png";
-import designThinkingImage from "../assets/images/about/design-thinking.png";
+import collegeImage from "../assets/images/about/college.webp";
+import designThinkingImage from "../assets/images/about/design-thinking.webp";
 
 export type JourneyStage = {
   id: string;
@@ -48,7 +48,7 @@ export const journeyTimeline: JourneyStage[] = [
   },
   {
     id: "stage-5",
-    year: "July 2021 - Dec 2021",
+    year: "Jul – Dec 2021",
     description:
       "UX/UI Designer at SquareOff — moved to Bengaluru mid-pandemic to keep building SaaS products, making board games more scalable.",
     gradient: "bg-gradient-to-br from-taupe to-brand-600",
@@ -58,7 +58,7 @@ export const journeyTimeline: JourneyStage[] = [
     id: "stage-6",
     year: "Jan 2022 – Feb 2026",
     description:
-      "Product Designer at Poynoial.ai — founding member of Pixel Studio, our design lab serving clients like Sutherland and GE. Won the Service Award, 2023–24.",
+      "Product Designer at Polynomial.ai — founding member of Pixel Studio, our design lab serving clients like Sutherland and GE. Won the Service Award, 2023–24.",
     gradient: "bg-gradient-to-br from-brand to-brand-900",
     icon: faAward,
   },
@@ -120,7 +120,7 @@ export const workExperience: WorkExperienceEntry[] = [
   {
     id: "exp-1",
     role: "Product Designer",
-    company: "Poynoial.ai",
+    company: "Polynomial.ai",
     duration: "Jan 2022 – Feb 2026",
     location: "Bengaluru, India",
     points: [
@@ -167,7 +167,7 @@ export const education: EducationEntry[] = [
     id: "edu-2",
     degree: "Creative Design & UX Learning",
     institution: "Self-directed",
-    duration: "JAN 2019 - JUN 2019",
+    duration: "Jan – Jun 2019",
     description: "Sharpened my creative lens through continuous learning, tuning design solutions around specific user needs.",
     image: designThinkingImage,
   },

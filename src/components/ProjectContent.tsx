@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark, faMobileAlt, faDesktop, faChevronDown, faExpand, faMoon, faSun, faPalette, faBars, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
-import { useState, useEffect, type ComponentType } from "react";
+import { Suspense, lazy, useState, useEffect, type ComponentType } from "react";
 import type { Project } from "../data/projects";
 import walkthroughVideo from "../assets/videos/projects/study-planner/walkthrough.mp4";
 import ProjectMockup, { FitGraphic } from "./ProjectMockups";
@@ -10,6 +10,9 @@ import TruckFill from "../pages/projects/TruckFill";
 import RecipeStock from "../pages/projects/RecipeStock";
 import BrandExperience from "../pages/projects/BrandExperience";
 import DesignSystems from "../pages/projects/DesignSystems";
+
+// The long Study Planner page from before the presentation, kept at /project/study-planner?v=2
+const StudyPlannerV2 = lazy(() => import("../pages/projects/StudyPlannerV2"));
 
 /*
  * The shared frame of every project page: banner, Watch / Experience buttons and
@@ -96,7 +99,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
     const Presentation = caseStudies[project.id];
     return (
       <>
-        {mobileNav && <div className="bg-lt-ink px-4 py-3 lg:hidden">{mobileNav}</div>}
+        {mobileNav && <div className={`px-4 py-3 lg:hidden ${project.id === "truck-fill" ? "bg-lt-ink" : "bg-brand-700"}`}>{mobileNav}</div>}
         {stickyTabs && <div className="sticky top-0 z-30 lg:hidden">{stickyTabs}</div>}
         <Presentation />
       </>
@@ -514,8 +517,8 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
       {stickyTabs && <div className="sticky top-0 z-30 lg:hidden">{stickyTabs}</div>}
 
       {(() => {
-        const CaseStudy = caseStudies[project?.id ?? ""] ?? StudyPlanner;
-        return <CaseStudy />;
+        const CaseStudy = project?.id === "study-planner" ? StudyPlannerV2 : caseStudies[project?.id ?? ""];
+        return <Suspense fallback={<div className="min-h-screen" />}>{CaseStudy && <CaseStudy />}</Suspense>;
       })()}
     </>
   );

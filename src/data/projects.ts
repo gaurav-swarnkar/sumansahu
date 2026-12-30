@@ -55,6 +55,8 @@ export type Project = {
    * own cover (no banner or Watch / Experience buttons).
    */
   presentation?: boolean;
+  /** An older page of the project, kept at /project/<id>?v=2. */
+  earlierVersion?: { presentation: boolean; contents: ProjectContent[] };
   contents: ProjectContent[];
   experienceJourneys?: {
     before: ExperienceJourney[];
@@ -74,16 +76,35 @@ export const projects: Project[] = [
     visual: "tablets",
     backgroundVideo: studyPlannerVideo,
     bannerImage: studyPlannerBanner,
+    presentation: true,
     contents: [
-      { id: "project-summary", label: "Project Summary" },
-      { id: "business-problem", label: "Business Usecase" },
-      { id: "user-problem", label: "User Problems" },
-      { id: "research", label: "Research" },
-      { id: "design-strategy", label: "Concept" },
-      { id: "solution", label: "Solution" },
-      { id: "validation", label: "User Validation" },
-      { id: "impact", label: "Conclusion" },
+      { id: "overview", label: "Overview" },
+      { id: "the-problem", label: "The problem" },
+      { id: "the-students", label: "The students" },
+      { id: "planning-habits", label: "Planning habits" },
+      { id: "five-gaps", label: "Five gaps" },
+      { id: "the-concept", label: "The concept" },
+      { id: "plans-real-time", label: "Plans sized to real time" },
+      { id: "sessions-fit", label: "Sessions that fit" },
+      { id: "easy-changes", label: "Easy changes" },
+      { id: "missed-sessions", label: "Missed sessions" },
+      { id: "visible-progress", label: "Visible progress" },
+      { id: "impact", label: "Impact" },
+      { id: "try-it", label: "Try it" },
     ],
+    earlierVersion: {
+      presentation: false,
+      contents: [
+        { id: "project-summary", label: "Project Summary" },
+        { id: "business-problem", label: "Business Usecase" },
+        { id: "user-problem", label: "User Problems" },
+        { id: "research", label: "Research" },
+        { id: "design-strategy", label: "Concept" },
+        { id: "solution", label: "Solution" },
+        { id: "validation", label: "User Validation" },
+        { id: "impact", label: "Conclusion" },
+      ],
+    },
     experienceJourneys: {
       before: [
         { 
