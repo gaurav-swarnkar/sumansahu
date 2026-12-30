@@ -195,7 +195,6 @@ export const projects: Project[] = [
     pills: ["93% accurate stock estimates", "Daily stock count cut from 2 hrs to 15 min"],
     panel: "bg-gradient-to-br from-brand-800 to-[#2a0166]",
     visual: "receipt",
-    hidden: true,
     contents: [
       { id: "project-summary", label: "Project Summary" },
       { id: "business-problem", label: "Business Usecase" },
@@ -253,7 +252,6 @@ export const projects: Project[] = [
     pills: ["Websites that tell the brand story", "Designed and shipped end to end"],
     panel: "bg-gradient-to-br from-brand-700 to-[#1c0140]",
     visual: "brand",
-    hidden: true,
     contents: [
       { id: "project-summary", label: "Project Summary" },
       { id: "challenge", label: "The Challenge" },
@@ -270,7 +268,6 @@ export const projects: Project[] = [
     pills: ["One system, many products", "Tokens to production components"],
     panel: "bg-gradient-to-br from-brand-800 to-[#140033]",
     visual: "system",
-    hidden: true,
     contents: [
       { id: "project-summary", label: "Project Summary" },
       { id: "challenge", label: "The Challenge" },
