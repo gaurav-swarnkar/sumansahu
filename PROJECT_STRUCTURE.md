@@ -60,7 +60,7 @@ sumansahu/
 │   │   ├── pageReady.ts           Project loader timing (how long it shows)
 │   │   ├── sectionPaging.ts       One scroll = one slide (LetsTransport, desktop)
 │   │   ├── transitions.ts         Page and panel animations
-│   │   ├── visits.ts              Reports opened /portfolio?s=…&org=… links to workshop.sumansahu.in
+│   │   ├── visits.ts              Reports opened /portfolio?s=…&org=…&v=… links to workshop.sumansahu.in
 │   │   └── mediaSkeleton.ts       Shimmer on every image/video until it loads (add data-no-skeleton to skip one)
 │   │
 │   └── assets/                ALL IMAGES AND VIDEOS

@@ -36,7 +36,7 @@ function SiteRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Animated><HomePage /></Animated>} />
-        <Route path="/portfolio" element={<Navigate to="/" replace />} />
+        <Route path="/portfolio/*" element={<Navigate to="/" replace />} />
         <Route
           path="/projects"
           element={
