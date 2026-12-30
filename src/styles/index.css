@@ -33,10 +33,10 @@
   --color-lt-press: #c23e2b;
 }
 
-/* LetsTransport type styles. Slides are 1440 wide in Figma, so sizes scale with
- * the content panel (cqw) between a readable minimum and a large-screen maximum. */
+/* LetsTransport type styles. Sizes are the Figma pixels times --u (set in
+ * TruckFill.tsx), which follows the screen, with a readable minimum. */
 @utility lt-headline {
-  font: 600 clamp(34px, 4.1667cqw, 80px) / 1.0667 var(--font-lt-display);
+  font: 600 max(34px, calc(60 * var(--u))) / 1.0667 var(--font-lt-display);
   letter-spacing: -0.025em;
   text-wrap: balance;
   /* follow the Figma line breaks once the slide layout applies */
@@ -45,18 +45,18 @@
   }
 }
 @utility lt-subtitle {
-  font: 600 clamp(20px, 1.9444cqw, 37px) / 1.2143 var(--font-lt-display);
+  font: 600 max(20px, calc(28 * var(--u))) / 1.2143 var(--font-lt-display);
   letter-spacing: -0.01em;
 }
 @utility lt-lead {
-  font: 400 clamp(17px, 1.6667cqw, 32px) / 1.5 var(--font-lt-text);
+  font: 400 max(17px, calc(24 * var(--u))) / 1.5 var(--font-lt-text);
   letter-spacing: -0.005em;
 }
 @utility lt-body {
-  font: 400 clamp(15px, 1.3889cqw, 27px) / 1.5 var(--font-lt-text);
+  font: 400 max(15px, calc(20 * var(--u))) / 1.5 var(--font-lt-text);
 }
 @utility lt-label {
-  font: 500 clamp(14px, 1.25cqw, 24px) / 1.3333 var(--font-lt-text);
+  font: 500 max(14px, calc(18 * var(--u))) / 1.3333 var(--font-lt-text);
 }
 
 html,

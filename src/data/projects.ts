@@ -184,7 +184,7 @@ export const projects: Project[] = [
       { id: "market-insights", label: "Market Insights" },
       { id: "things-to-solve", label: "Things to Solve For" },
       { id: "ux-priorities", label: "UX Priorities" },
-      { id: "friction-to-flow", label: "From Friction to Flow" },
+      { id: "friction-to-solutions", label: "Friction to Solutions" },
     ],
   },
   {

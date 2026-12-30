@@ -187,8 +187,8 @@ export default function ProjectDetailPage() {
 
       {/* The content always keeps its full width; the open menu lies over it, so nothing reflows */}
       <div
-        className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[56px_minmax(0,1fr)]"
-        style={{ "--menu-open": "clamp(360px, 32vw, 614px)" } as React.CSSProperties}
+        className="relative z-10 mx-auto grid min-h-screen w-full grid-cols-1 lg:grid-cols-[48px_minmax(0,1fr)]"
+        style={{ "--menu-open": "clamp(264px, 20vw, 360px)" } as React.CSSProperties}
       >
         <AnimatePresence>{!ready && <ProjectLoader key="loader" projectId={project.id} />}</AnimatePresence>
 
@@ -202,54 +202,34 @@ export default function ProjectDetailPage() {
             onFocus={(e) => e.target.matches(":focus-visible") && setIsMenuHeld(true)}
             onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(":hover") && setIsMenuHeld(false)}
             className={`absolute inset-y-0 left-0 max-h-screen overflow-hidden bg-canvas shadow-[12px_0_24px_rgba(0,0,0,0.08)] transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-              isMenuOpen ? "w-[var(--menu-open)]" : "w-14"
+              isMenuOpen ? "w-[var(--menu-open)]" : "w-12"
             }`}
           >
             {/* warm + lime glows */}
             <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
 
+            {/* Back button: same place whether the menu is open or closed */}
+            <button
+              onClick={() => navigate("/projects")}
+              aria-label="Back to projects"
+              className="group absolute left-1.5 top-8 z-10 flex items-center gap-3 text-sm font-semibold text-brand"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-lilac-100 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+                <ArrowForward className="size-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-0.5" />
+              </span>
+              <span className={`whitespace-nowrap transition-opacity duration-300 ${isMenuOpen ? "opacity-100" : "opacity-0"}`}>Back to projects</span>
+            </button>
+
             {/* Open: full menu. Stays in the page while closed so the keyboard can reach it. */}
             <div
-              className={`relative flex h-full w-[var(--menu-open)] flex-col gap-10 overflow-y-auto px-10 py-16 transition-opacity xl:px-16 ${
+              className={`absolute inset-x-0 bottom-0 top-20 w-[var(--menu-open)] overflow-y-auto pb-8 pl-[54px] pr-5 pt-4 transition-opacity ${
                 isMenuOpen ? "opacity-100 delay-100 duration-400" : "pointer-events-none opacity-0 duration-200"
               }`}
             >
-              {/* Breadcrumb: back + quick links to home and projects */}
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-                <button
-                  onClick={goBack}
-                  aria-label="Go back"
-                  title="Back"
-                  className="group flex size-9 shrink-0 items-center justify-center rounded-full bg-lilac-100 text-brand transition-colors hover:bg-brand-600 hover:text-white"
-                >
-                  <ArrowForward className="size-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-0.5" />
-                </button>
-                <span className="mx-1 h-5 w-px bg-ink/15" aria-hidden="true" />
-                <button
-                  onClick={() => navigate("/")}
-                  aria-label="Home"
-                  title="Home"
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full text-ink/50 transition-colors hover:bg-lilac-100 hover:text-brand"
-                >
-                  <HomeIcon className="size-4" />
-                </button>
-                <ChevronSmall className="size-3 text-ink/30" />
-                <button
-                  onClick={() => navigate("/projects")}
-                  aria-label="Projects"
-                  title="Projects"
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full text-ink/50 transition-colors hover:bg-lilac-100 hover:text-brand"
-                >
-                  <GridIcon className="size-4" />
-                </button>
-                <ChevronSmall className="size-3 text-ink/30" />
-                <span className="truncate text-sm font-semibold text-brand" aria-current="page">
-                  {project.word}
-                </span>
-              </nav>
+              <p className="mb-6 truncate text-xs font-medium text-ink/50">{project.word}</p>
 
               {/* Content Menu */}
-              <nav className="flex flex-col gap-5 pt-2 lg:gap-6">
+              <nav className="flex flex-col gap-[clamp(12px,2.2vh,24px)]">
                 {project.contents.map((content, index) => (
                   <button
                     key={content.id}
@@ -259,29 +239,26 @@ export default function ProjectDetailPage() {
                     <span
                       className={`flex max-w-full items-center gap-3 whitespace-nowrap font-semibold leading-tight transition-all duration-300 ${
                         index === activeContent
-                          ? "text-[clamp(18px,1.6vw,26px)] text-ink"
-                          : "text-[clamp(15px,1.25vw,20px)] text-ink/50 group-hover:text-ink"
+                          ? "text-[clamp(16px,1.15vw,20px)] text-ink"
+                          : "text-[clamp(14px,1vw,17px)] text-ink/50 group-hover:text-ink"
                       }`}
                     >
                       {/* always one line: long labels truncate rather than wrap */}
                       <span className="truncate">{content.label}</span>
-                      {index === activeContent && <span className="size-2.5 shrink-0 rounded-full bg-brand" />}
+                      {index === activeContent && <span className="size-2 shrink-0 rounded-full bg-brand" />}
                     </span>
                   </button>
                 ))}
               </nav>
             </div>
 
-            {/* Closed: home icon and one dot per section (a picture of the menu; hovering opens the real one) */}
+            {/* Closed: one dot per section (a picture of the menu; hovering opens the real one) */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-y-0 left-0 flex w-14 flex-col items-center gap-6 bg-white/95 py-12 transition-opacity ${
+              className={`pointer-events-none absolute inset-y-0 left-0 w-12 bg-white/95 pt-24 transition-opacity ${
                 isMenuOpen ? "opacity-0 duration-200" : "opacity-100 delay-200 duration-400"
               }`}
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lilac-100 text-brand">
-                <HomeIcon className="size-5" />
-              </span>
               <span className="flex flex-col items-center gap-3">
                 {project.contents.map((content, index) => (
                   <span
