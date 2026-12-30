@@ -46,7 +46,8 @@ sumansahu/
 │   │   ├── ConnectButton.tsx      "Let's connect" button and contact drawer
 │   │   ├── IntroductionModal.tsx  Intro pop-up, not used right now
 │   │   ├── JourneyCarousel.tsx    Video carousel on the About page
-│   │   └── HeroPortrait.tsx       Home page portrait: transparent looping video (still image only if it fails)
+│   │   ├── HeroScene.tsx          Home page 3D scene: still picture first, then the live three.js loop
+│   │   └── desk-scene/            The scene itself: desk-scene.ts (three.js) and desk-scene.glb (Blender model)
 │   │
 │   ├── data/                  CONTENT YOU EDIT WITHOUT TOUCHING LAYOUT
 │   │   ├── projects.ts            Project titles, categories, menu items, order, cover media
@@ -66,7 +67,7 @@ sumansahu/
 │   └── assets/                ALL IMAGES AND VIDEOS
 │       ├── images/
 │       │   ├── common/            Used on several pages (suman-sahu.png profile photo)
-│       │   ├── home/              hero-portrait.png
+│       │   ├── home/              desk-scene-still.png (shown while the 3D scene loads)
 │       │   ├── about/             college.png, design-thinking.png
 │       │   └── projects/
 │       │       ├── study-planner/     banner.webp, personas, students, learners
@@ -78,7 +79,6 @@ sumansahu/
 │       │       ├── truck-fill/        3D renders (.webp) and icons (.svg) from Figma
 │       │       └── recipe-stock/      photos and personas
 │       └── videos/
-│           ├── home/              hero-portrait.webm (animated portrait with transparent background)
 │           ├── about/             journey-1 … journey-7.mp4, award.mp4
 │           └── projects/
 │               └── study-planner/ background.mp4 (Projects page), walkthrough.mp4 (Watch button)

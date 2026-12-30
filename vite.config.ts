@@ -28,6 +28,9 @@ export default defineConfig(({ mode }) => {
               return `assets/fonts/[name].[ext]`
             } else if (ext === 'css') {
               return `assets/css/[name].[ext]`
+            } else if (ext === 'glb') {
+              // the hash makes browsers load a changed 3D model
+              return `assets/models/[name].[hash].[ext]`
             } else {
               return `assets/misc/[name].[ext]`
             }
