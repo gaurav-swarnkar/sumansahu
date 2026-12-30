@@ -175,7 +175,7 @@ export default function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <section className="relative min-h-screen w-full overflow-hidden bg-canvas flex items-center justify-center">
+      <section className="relative min-h-screen w-full overflow-hidden bg-white flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-ink mb-4">Project Not Found</h1>
           <button
@@ -191,10 +191,7 @@ export default function ProjectDetailPage() {
 
 
   return (
-    <section className="relative min-h-screen w-full overflow-x-clip bg-canvas">
-      {/* blush + pistachio glows */}
-      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-blush blur-[110px]" />
-      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-pistachio opacity-60 blur-[70px]" />
+    <section className="relative min-h-screen w-full overflow-x-clip bg-white">
 
       <div
         className="relative z-10 min-h-screen w-full lg:flex"
@@ -211,10 +208,8 @@ export default function ProjectDetailPage() {
             onClick={() => setIsMenuHeld(true)}
             onFocus={(e) => e.target.matches(":focus-visible") && setIsMenuHeld(true)}
             onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(":hover") && setIsMenuHeld(false)}
-            className="absolute inset-0 max-h-screen overflow-hidden bg-canvas shadow-[12px_0_24px_rgba(0,0,0,0.08)]"
+            className="absolute inset-0 max-h-screen overflow-hidden bg-white shadow-[12px_0_24px_rgba(0,0,0,0.08)]"
           >
-            {/* blush + pistachio glows */}
-            <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-pistachio opacity-60 blur-[70px]" />
 
             {/* Back button: same place whether the menu is open or closed */}
             <button
@@ -222,7 +217,7 @@ export default function ProjectDetailPage() {
               aria-label="Back to projects"
               className="group absolute left-1.5 top-8 z-10 flex items-center gap-3 text-sm font-semibold text-brand"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-blush transition-colors group-hover:bg-brand-600 group-hover:text-white">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-cream transition-colors group-hover:bg-brand-600 group-hover:text-white">
                 <ArrowForward className="size-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-0.5" />
               </span>
               <span className={`whitespace-nowrap transition-opacity duration-300 ${isMenuOpen ? "opacity-100" : "opacity-0"}`}>Back to projects</span>
@@ -283,9 +278,9 @@ export default function ProjectDetailPage() {
         <motion.div variants={split.right} 
           ref={contentPanelRef}
           onScroll={handleScroll}
-          className={`relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-canvas ${
+          className={`relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-white ${
             // tablets: a swipe also lands on one slide at a time
-            isPresentation ? "lg:pointer-coarse:snap-y lg:pointer-coarse:snap-mandatory" : ""
+            isPresentation ? "lg:pointer-coarse:snap-y lg:pointer-coarse:snap-mandatory" : "on-white"
           }`}
         >
           <PageReadyContext.Provider value={ready}>

@@ -53,18 +53,18 @@ import imgRestaurantHall from "../../assets/images/projects/recipe-stock/restaur
 /* ================================================================== */
 
 const C = {
-  brand: "#5c3268",
-  brand800: "#351a3e",
-  brand900: "#281230",
-  plumSoft: "#835d90",
-  plumLight: "#b795c0",
-  blush: "#e8dede",
-  ink: "#2b1532",
-  muted: "#75647b",
-  paper: "#fdfaf9",
+  brand: "#673260",
+  brand800: "#4a1024",
+  brand900: "#360a19",
+  taupe: "#857062",
+  taupeLight: "#bfa99a",
+  cream: "#f3e9dc",
+  ink: "#360a19",
+  muted: "#776560",
+  paper: "#fdfbf8",
   tomato: "#b64a54",
   saffron: "#d3a368",
-  basil: "#4f8570",
+  basil: "#6d6b45",
 };
 
 /** Section opener, matching the other case studies: plain title + optional lead statement. */
@@ -125,9 +125,9 @@ function Leader({ label, value, strong = false, muted = false }: { label: ReactN
 }
 
 function Sticky({ children, tone = "yellow", rotate = 0 }: { children: ReactNode; tone?: "yellow" | "lilac" | "mint" | "peach"; rotate?: number }) {
-  const tones = { yellow: "bg-[#f5e8d6]", lilac: "bg-[#eadfec]", mint: "bg-[#d5e3dc]", peach: "bg-[#f1dcda]" };
+  const tones = { yellow: "bg-[#f5e8d6]", lilac: "bg-[#eedfe9]", mint: "bg-[#e4dacf]", peach: "bg-[#f0dcd9]" };
   return (
-    <div className={`${tones[tone]} p-4 text-sm leading-snug text-ink shadow-[0_6px_14px_rgba(43,21,50,0.12)]`} style={{ transform: `rotate(${rotate}deg)` }}>
+    <div className={`${tones[tone]} p-4 text-sm leading-snug text-ink shadow-[0_6px_14px_rgba(54,10,25,0.12)]`} style={{ transform: `rotate(${rotate}deg)` }}>
       {children}
     </div>
   );
@@ -249,7 +249,7 @@ function TwoReceipts() {
       <div className="space-y-2">
         <Label>After · with the stock agent</Label>
         <Receipt tone="dark" className="rotate-1 drop-shadow-xl">
-          <p className="text-center text-xs font-bold tracking-[0.2em] text-pistachio">STOREROOM · NIGHT SHIFT</p>
+          <p className="text-center text-xs font-bold tracking-[0.2em] text-taupe-light">STOREROOM · NIGHT SHIFT</p>
           <p className="mb-3 text-center text-[11px] text-white/60">Tue · 180 items · 1 person</p>
           <div className="space-y-1.5">
             <Leader label="Estimate from 412 bills" value="auto" />
@@ -258,7 +258,7 @@ function TwoReceipts() {
             <Leader label="Tag causes of gaps" value="4 min" />
           </div>
           <div className="my-3 border-t-2 border-dashed border-white/25" />
-          <Leader label="TOTAL" value={<span className="text-pistachio">15 min</span>} strong />
+          <Leader label="TOTAL" value={<span className="text-taupe-light">15 min</span>} strong />
           <Leader label="Estimate accuracy" value="93%" muted />
           <Leader label="Variance explained" value="100% tagged" muted />
           <p className="mt-4 text-center text-[11px] text-white/60">*** home by 11:40 pm ***</p>
@@ -300,7 +300,7 @@ function CoreOutcomes() {
   return (
     <div className="grid gap-6 md:grid-cols-3">
       {coreOutcomes.map((o, i) => (
-        <figure key={o.title} className="bg-white p-3 pb-5 shadow-[0_8px_20px_rgba(43,21,50,0.1)]" style={{ transform: `rotate(${[-1.2, 0.8, -0.6][i]}deg)` }}>
+        <figure key={o.title} className="bg-white p-3 pb-5 shadow-[0_8px_20px_rgba(54,10,25,0.1)]" style={{ transform: `rotate(${[-1.2, 0.8, -0.6][i]}deg)` }}>
           {o.image ? (
             <img src={o.image} alt={o.imageAlt ?? o.title} className="aspect-[4/3] w-full object-cover" />
           ) : (
@@ -336,14 +336,14 @@ function FollowTheMoney() {
         <div className="flex h-12 overflow-hidden rounded-md text-xs font-semibold text-white">
           <div className="flex items-center justify-center bg-brand-800" style={{ width: "30%" }}>Food cost target 30%</div>
           <div className="flex items-center justify-center bg-red-500" style={{ width: "4%" }} title="4 pts over target" />
-          <div className="flex items-center justify-center bg-blush text-ink/70" style={{ width: "66%" }}>Labour, rent, overheads & profit</div>
+          <div className="flex items-center justify-center bg-cream text-ink/70" style={{ width: "66%" }}>Labour, rent, overheads & profit</div>
         </div>
         <p className="text-sm text-ink/70"><span className="font-semibold text-red-600">+4 pts</span> over the food-cost target: about <strong>₹1.6 L a month</strong> straight off the margin.</p>
       </div>
       <div className="space-y-2">
         <Label>Inside food cost</Label>
         <div className="flex h-12 overflow-hidden rounded-md text-xs font-semibold">
-          <div className="flex items-center justify-center bg-plum-soft text-white" style={{ width: "91%" }}>Explained by sales × recipes</div>
+          <div className="flex items-center justify-center bg-taupe text-white" style={{ width: "91%" }}>Explained by sales × recipes</div>
           <div className="flex items-center justify-center bg-[repeating-linear-gradient(45deg,#b64a54,#b64a54_6px,#cb7278_6px,#cb7278_12px)] text-white" style={{ width: "9%" }}>9%</div>
         </div>
         <p className="text-sm text-ink/70"><Hl>9% of food cost (≈ ₹1.2 L) couldn't be traced</Hl> to any sale. Nobody knew if it was wastage, portioning or theft.</p>
@@ -355,8 +355,8 @@ function FollowTheMoney() {
 const leakCauses = [
   { label: "Over-portioning", pct: 38, color: C.brand800 },
   { label: "Spoilage & wastage", pct: 27, color: C.brand },
-  { label: "Data & counting errors", pct: 12, color: C.plumSoft },
-  { label: "Unrecorded staff meals", pct: 15, color: C.plumLight },
+  { label: "Data & counting errors", pct: 12, color: C.taupe },
+  { label: "Unrecorded staff meals", pct: 15, color: C.taupeLight },
   { label: "Missing / theft", pct: 8, color: C.tomato },
 ];
 
@@ -489,10 +489,10 @@ function BuyerVsUser() {
 
 function EmpathyMap() {
   const q = [
-    { k: "Says", tone: "bg-[#eadfec]", items: ["\"Give me ten minutes, I'm still counting.\"", "\"The numbers were fine when I left.\""] },
+    { k: "Says", tone: "bg-[#eedfe9]", items: ["\"Give me ten minutes, I'm still counting.\"", "\"The numbers were fine when I left.\""] },
     { k: "Thinks", tone: "bg-[#f5e8d6]", items: ["Did I count the back shelf already?", "If it doesn't match, it's on me."] },
-    { k: "Does", tone: "bg-[#d5e3dc]", items: ["Counts 180 items by torchlight after service", "Rounds odd numbers to make totals look right"] },
-    { k: "Feels", tone: "bg-[#f1dcda]", items: ["Exhausted: starts counting at 11:20 pm", "Anxious when the owner asks about variance"] },
+    { k: "Does", tone: "bg-[#e4dacf]", items: ["Counts 180 items by torchlight after service", "Rounds odd numbers to make totals look right"] },
+    { k: "Feels", tone: "bg-[#f0dcd9]", items: ["Exhausted: starts counting at 11:20 pm", "Anxious when the owner asks about variance"] },
   ];
   return (
     <div className="relative grid gap-3 md:grid-cols-2">
@@ -635,7 +635,7 @@ function Hypotheses() {
   return (
     <div className="space-y-3">
       {hypotheses.map((h, i) => (
-        <div key={i} className="grid gap-px overflow-hidden rounded-xl bg-ink/10 md:grid-cols-3">
+        <div key={i} className="grid gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10 md:grid-cols-3">
           {[
             { k: "We believe", v: h.believe },
             { k: "If we", v: h.ifWe },
@@ -695,7 +695,7 @@ function Headlines() {
     { big: "38%", small: "of outlets billed on paper", text: "At least one counter wrote bills by hand during rush hour." },
   ];
   return (
-    <div className="grid gap-px overflow-hidden rounded-xl bg-ink md:grid-cols-2">
+    <div className="grid gap-px overflow-hidden rounded-xl border border-ink bg-ink md:grid-cols-2">
       {items.map((h) => (
         <div key={h.big} className="bg-white p-6">
           <p className="text-4xl font-bold tracking-tight text-ink">{h.big}</p>
@@ -845,7 +845,7 @@ const hmwNotes = [
 
 function HmwWall() {
   return (
-    <div className="rounded-xl bg-[#ddd0d0] p-6 shadow-inner">
+    <div className="rounded-xl bg-[#e0d3c5] p-6 shadow-inner">
       <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
         {hmwNotes.map((n) => (
           <Sticky key={n.q} tone={n.tone} rotate={n.r}>
@@ -919,7 +919,7 @@ function DataModel() {
             { t: "+", c: "text-white/60" },
             { t: "Deliveries", c: "text-white" },
             { t: "−", c: "text-white/60" },
-            { t: "Σ (dishes sold × recipe)", c: "text-pistachio" },
+            { t: "Σ (dishes sold × recipe)", c: "text-taupe-light" },
             { t: "−", c: "text-white/60" },
             { t: "Logged waste", c: "text-white" },
             { t: "=", c: "text-white/60" },
@@ -1075,7 +1075,7 @@ function ScreenRecipe() {
       <div className="space-y-2 p-3">
         <p className="text-[10px] text-ink/65">Kitchen · 5 dishes to review</p>
         <p className="text-sm font-bold text-ink">Paneer butter masala</p>
-        <span className="inline-flex items-center gap-1 rounded-full bg-blush px-2 py-0.5 text-[9px] font-semibold text-brand"><FontAwesomeIcon icon={faWandMagicSparkles} className="size-2.5" /> AI draft</span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-cream px-2 py-0.5 text-[9px] font-semibold text-brand"><FontAwesomeIcon icon={faWandMagicSparkles} className="size-2.5" /> AI draft</span>
         {[
           ["Paneer", "120 g", true],
           ["Butter", "15 g", false],
@@ -1111,10 +1111,10 @@ function ScreenScan() {
             </div>
           ))}
         </div>
-        <div className="absolute inset-x-3 top-8 h-[150px] rounded-xl border-2 border-dashed border-pistachio" />
+        <div className="absolute inset-x-3 top-8 h-[150px] rounded-xl border-2 border-dashed border-taupe-light" />
         <div className="absolute inset-x-0 bottom-0 space-y-1.5 rounded-t-2xl bg-white p-3">
           <p className="text-[10px] font-semibold text-ink">22 read · 1 line needs a tap</p>
-          <div className="h-1.5 rounded-full bg-blush"><div className="h-full w-[95%] rounded-full bg-brand" /></div>
+          <div className="h-1.5 rounded-full bg-cream"><div className="h-full w-[95%] rounded-full bg-brand" /></div>
           <div className="rounded-lg bg-brand py-2 text-center text-[10px] font-semibold text-white">Add to tonight's stock</div>
         </div>
       </div>
@@ -1128,7 +1128,7 @@ function ScreenVerify() {
       <div className="space-y-2 p-3">
         <p className="text-[10px] text-ink/65">Closing stock · Tue</p>
         <p className="text-sm font-bold text-ink">Verify 8 of 180</p>
-        <div className="h-1.5 rounded-full bg-blush"><div className="h-full w-3/8 rounded-full bg-brand" style={{ width: "37%" }} /></div>
+        <div className="h-1.5 rounded-full bg-cream"><div className="h-full w-3/8 rounded-full bg-brand" style={{ width: "37%" }} /></div>
         {[
           { i: "Butter", e: "0.8 kg", w: "Used faster than usual", s: "check" },
           { i: "Tomato", e: "6.5 kg", w: "Recipe not confirmed", s: "check" },
@@ -1184,7 +1184,7 @@ function Walkthrough() {
     <div className="space-y-16">
       {walkthrough.map((w, i) => (
         <div key={w.title} className={`grid items-center gap-8 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-          <div className="rounded-2xl bg-gradient-to-br from-blush/70 via-white to-white p-6">{w.screen}</div>
+          <div className="rounded-2xl bg-gradient-to-br from-cream/70 via-white to-white p-6">{w.screen}</div>
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Step {i + 1} · {w.kicker}</p>
             <h3 className="text-2xl font-bold leading-tight text-ink">{w.title}</h3>
@@ -1204,7 +1204,7 @@ function Walkthrough() {
 function NotABlameTool() {
   return (
     <div className="grid gap-6 rounded-2xl bg-ink p-6 text-white md:grid-cols-[auto_1fr] md:p-8">
-      <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-pistachio"><FontAwesomeIcon icon={faShieldHalved} className="size-7" /></span>
+      <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-taupe-light"><FontAwesomeIcon icon={faShieldHalved} className="size-7" /></span>
       <div className="space-y-4">
         <h3 className="text-2xl font-bold">Designed not to point fingers</h3>
         <p className="text-white/75">Stock numbers decide who gets blamed. Early concepts that showed "who counted what" made managers round numbers to protect themselves, which made the data worse.</p>
@@ -1215,7 +1215,7 @@ function NotABlameTool() {
             { t: "Owners see patterns", d: "Reports show trends by dish and cause, not by person." },
           ].map((x) => (
             <div key={x.t} className="rounded-xl bg-white/5 p-4">
-              <p className="font-semibold text-pistachio">{x.t}</p>
+              <p className="font-semibold text-taupe-light">{x.t}</p>
               <p className="mt-1 text-sm text-white/70">{x.d}</p>
             </div>
           ))}
@@ -1348,7 +1348,7 @@ function AdoptionFunnel() {
     <div className="space-y-2">
       {funnel.map((f, i) => (
         <div key={f.s} className="flex items-center gap-3">
-          <div className="flex h-11 items-center justify-between rounded-md px-4 text-sm font-semibold text-white" style={{ width: `${(f.n / 64) * 100}%`, background: [C.brand900, C.brand800, C.brand, C.plumSoft, "#8f6d9b"][i], minWidth: 180 }}>
+          <div className="flex h-11 items-center justify-between rounded-md px-4 text-sm font-semibold text-white" style={{ width: `${(f.n / 64) * 100}%`, background: [C.brand900, C.brand800, C.brand, C.taupe, "#8d7665"][i], minWidth: 180 }}>
             <span className="truncate">{f.s}</span>
             <span className="">{f.n}</span>
           </div>
@@ -1367,13 +1367,13 @@ function ChatQuotes() {
     { id: "imran", text: "It wrote the recipe for me, I just fixed the grams. Weekend portions I'll fix.", time: "9:10 am" },
   ];
   return (
-    <div className="mx-auto max-w-md rounded-2xl bg-[#e8dede] p-4 shadow-inner">
+    <div className="mx-auto max-w-md rounded-2xl bg-[#f3e9dc] p-4 shadow-inner">
       <p className="mb-3 text-center text-[10px] text-ink/65">Outlet ops group · pilot week 6</p>
       <div className="space-y-3">
         {msgs.map((m, i) => (
           <div key={i} className={`flex items-end gap-2 ${m.id === "kavita" ? "flex-row-reverse" : ""}`}>
             <Face id={m.id} size={30} />
-            <div className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm shadow-sm ${m.id === "kavita" ? "rounded-br-sm bg-[#d5e3dc]" : "rounded-bl-sm bg-white"}`}>
+            <div className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm shadow-sm ${m.id === "kavita" ? "rounded-br-sm bg-[#e4dacf]" : "rounded-bl-sm bg-white"}`}>
               <p className="text-[11px] font-semibold text-brand">{people[m.id].name.split(" ")[0]}</p>
               <p className="text-ink/85">{m.text}</p>
               <p className="text-right text-[10px] text-ink/65">{m.time}</p>
@@ -1429,7 +1429,7 @@ function ExperimentLog() {
 function Roadmap() {
   const cols = [
     { k: "Now", tone: "border-brand bg-brand/5", items: [{ i: faCartShopping, t: "Suggested orders sent to suppliers" }, { i: faCarrot, t: "Expiry tracking with use-first nudges" }] },
-    { k: "Next", tone: "border-plum-soft bg-white", items: [{ i: faBoxesStacked, t: "Central kitchen → outlet transfers" }, { i: faCamera, t: "Photo-based spot checks of shelves" }] },
+    { k: "Next", tone: "border-taupe bg-white", items: [{ i: faBoxesStacked, t: "Central kitchen → outlet transfers" }, { i: faCamera, t: "Photo-based spot checks of shelves" }] },
     { k: "Later", tone: "border-ink/20 bg-white", items: [{ i: faArrowTrendUp, t: "Demand forecasting for par levels" }, { i: faScaleBalanced, t: "Smart-scale integration for high-value items" }] },
   ];
   return (
@@ -1623,7 +1623,7 @@ export default function RecipeStockCaseStudy() {
               { t: "Paper isn't an edge case.", d: "For a third of outlets, paper bills were the business. Designing them in widened the market." },
             ].map((l, i) => (
               <li key={l.t} className="grid gap-2 md:grid-cols-[60px_1fr]">
-                <span className="text-4xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_#5c3268]">{i + 1}</span>
+                <span className="text-4xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_#673260]">{i + 1}</span>
                 <div>
                   <p className="text-xl font-bold text-ink">{l.t}</p>
                   <p className="mt-1 text-ink/70">{l.d}</p>

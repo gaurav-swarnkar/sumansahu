@@ -25,14 +25,14 @@ import { Body, Card, FeatureCards, ImageSlot, Lead, RoleCard, SectionTitle, SubT
  */
 
 const palette = [
-  { name: "brand-900", hex: "#281230" },
-  { name: "brand-800", hex: "#351a3e" },
-  { name: "brand-600", hex: "#4b2756" },
-  { name: "brand", hex: "#5c3268" },
-  { name: "plum-soft", hex: "#835d90" },
-  { name: "blush", hex: "#e8dede" },
-  { name: "ink", hex: "#2b1532" },
-  { name: "pistachio", hex: "#bcd1c7" },
+  { name: "brand-900", hex: "#360a19" },
+  { name: "brand-800", hex: "#4a1024" },
+  { name: "brand-600", hex: "#56204a" },
+  { name: "brand", hex: "#673260" },
+  { name: "taupe", hex: "#857062" },
+  { name: "cream", hex: "#f3e9dc" },
+  { name: "ink", hex: "#360a19" },
+  { name: "taupe-light", hex: "#cdbfb1" },
 ];
 
 const typeScale = [

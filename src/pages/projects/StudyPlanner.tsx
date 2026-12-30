@@ -100,101 +100,101 @@ function SwotDiagram() {
   return (
     <div className="w-full">
       <svg viewBox="0 0 900 500" className="w-full h-auto">
-        {/* Background quadrants - All White */}
-        <rect x="10" y="10" width="430" height="230" rx="20" fill="white" />
-        <rect x="460" y="10" width="430" height="230" rx="20" fill="white" />
-        <rect x="10" y="260" width="430" height="230" rx="20" fill="white" />
-        <rect x="460" y="260" width="430" height="230" rx="20" fill="white" />
+        {/* Background quadrants */}
+        <rect x="10" y="10" width="430" height="230" rx="20" fill="#fbf7f1" />
+        <rect x="460" y="10" width="430" height="230" rx="20" fill="#fbf7f1" />
+        <rect x="10" y="260" width="430" height="230" rx="20" fill="#fbf7f1" />
+        <rect x="460" y="260" width="430" height="230" rx="20" fill="#fbf7f1" />
         
         {/* Quadrant Headers */}
         <g>
-          <text x="70" y="40" fontSize="18" fontWeight="bold" fill="#2b1532" fontFamily="Poppins">STRENGTHS</text>
+          <text x="70" y="40" fontSize="18" fontWeight="bold" fill="#360a19" fontFamily="Poppins">STRENGTHS</text>
         </g>
         
         <g>
-          <text x="680" y="40" fontSize="18" fontWeight="bold" fill="#2b1532" fontFamily="Poppins">WEAKNESSES</text>
+          <text x="680" y="40" fontSize="18" fontWeight="bold" fill="#360a19" fontFamily="Poppins">WEAKNESSES</text>
         </g>
         
         <g>
-          <text x="70" y="470" fontSize="18" fontWeight="bold" fill="#2b1532" fontFamily="Poppins">OPPORTUNITIES</text>
+          <text x="70" y="470" fontSize="18" fontWeight="bold" fill="#360a19" fontFamily="Poppins">OPPORTUNITIES</text>
         </g>
         
         <g>
-          <text x="680" y="470" fontSize="18" fontWeight="bold" fill="#2b1532" fontFamily="Poppins">THREATS</text>
+          <text x="680" y="470" fontSize="18" fontWeight="bold" fill="#360a19" fontFamily="Poppins">THREATS</text>
         </g>
         
         {/* Center Circle - Purple with white text */}
-        <circle cx="450" cy="250" r="60" fill="#5c3268" stroke="none" />
+        <circle cx="450" cy="250" r="60" fill="#673260" stroke="none" />
         <text x="450" y="245" fontSize="20" fontWeight="bold" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">SWOT</text>
         <text x="450" y="265" fontSize="13" fontWeight="600" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">Analysis</text>
         
         {/* STRENGTHS - Stroke Circles (Top Left) - Should Have 7-10 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(7, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="220" cy="120" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="220" y="120" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">7</text>
+          <circle cx="220" cy="120" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="220" y="120" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">7</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(8, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="340" cy="100" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="340" y="100" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">8</text>
+          <circle cx="340" cy="100" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="340" y="100" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">8</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(9, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="180" cy="200" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="180" y="200" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">9</text>
+          <circle cx="180" cy="200" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="180" y="200" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">9</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(10, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="310" cy="185" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="310" y="185" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">10</text>
+          <circle cx="310" cy="185" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="310" y="185" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">10</text>
         </g>
         
         {/* WEAKNESSES - Stroke Circles (Top Right) - Must Have 1-4 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(1, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="680" cy="120" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="680" y="120" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">1</text>
+          <circle cx="680" cy="120" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="680" y="120" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">1</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(2, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="560" cy="100" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="560" y="100" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">2</text>
+          <circle cx="560" cy="100" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="560" y="100" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">2</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(3, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="720" cy="200" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="720" y="200" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">3</text>
+          <circle cx="720" cy="200" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="720" y="200" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">3</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(4, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="590" cy="185" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="590" y="185" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">4</text>
+          <circle cx="590" cy="185" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="590" y="185" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">4</text>
         </g>
         
         {/* OPPORTUNITIES - Stroke Circles (Bottom Left) - Should Have 11-13 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(11, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="220" cy="380" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="220" y="380" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">11</text>
+          <circle cx="220" cy="380" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="220" y="380" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">11</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(12, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="340" cy="400" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="340" y="400" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">12</text>
+          <circle cx="340" cy="400" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="340" y="400" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">12</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(13, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="180" cy="300" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="180" y="300" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">13</text>
+          <circle cx="180" cy="300" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="180" y="300" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">13</text>
         </g>
         
         {/* THREATS - Stroke Circles (Bottom Right) - Must Have 5-6 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(5, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="680" cy="380" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="680" y="380" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">5</text>
+          <circle cx="680" cy="380" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="680" y="380" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">5</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(6, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="560" cy="400" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
-          <text x="560" y="400" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">6</text>
+          <circle cx="560" cy="400" r="20" fill="none" stroke="#673260" strokeWidth="2" />
+          <text x="560" y="400" fontSize="14" fontWeight="normal" fill="#673260" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">6</text>
         </g>
       </svg>
       
@@ -719,7 +719,7 @@ export default function StudyPlanner() {
                           y1={300 - (val / 100) * 240 - 20}
                           x2="950"
                           y2={300 - (val / 100) * 240 - 20}
-                          stroke="rgba(43, 21, 50, 0.1)"
+                          stroke="rgba(54,10,25, 0.1)"
                           strokeWidth="1"
                         />
                       ))}
@@ -731,7 +731,7 @@ export default function StudyPlanner() {
                           x="50"
                           y={300 - (val / 100) * 240 - 15}
                           fontSize="11"
-                          fill="rgba(43, 21, 50, 0.6)"
+                          fill="rgba(54,10,25, 0.6)"
                           textAnchor="end"
                         >
                           {(val / 100) * 2100}
@@ -762,7 +762,7 @@ export default function StudyPlanner() {
                               y={yPos}
                               width="50"
                               height={barHeight}
-                              fill="#5c3268"
+                              fill="#673260"
                               rx="4"
                               opacity="0.9"
                             />
@@ -770,7 +770,7 @@ export default function StudyPlanner() {
                               x={data.x}
                               y="295"
                               fontSize="12"
-                              fill="rgba(43, 21, 50, 0.6)"
+                              fill="rgba(54,10,25, 0.6)"
                               textAnchor="middle"
                             >
                               {data.month}
@@ -802,7 +802,7 @@ export default function StudyPlanner() {
                           y1={360 - (val / 40) * 280}
                           x2="920"
                           y2={360 - (val / 40) * 280}
-                          stroke="rgba(43, 21, 50, 0.08)"
+                          stroke="rgba(54,10,25, 0.08)"
                           strokeWidth="1"
                         />
                       ))}
@@ -814,7 +814,7 @@ export default function StudyPlanner() {
                           x="70"
                           y={365 - (val / 40) * 280}
                           fontSize="11"
-                          fill="rgba(43, 21, 50, 0.5)"
+                          fill="rgba(54,10,25, 0.5)"
                           textAnchor="end"
                           dominantBaseline="middle"
                         >
@@ -828,7 +828,7 @@ export default function StudyPlanner() {
                       <path
                         d="M 90,297 Q 130,290 170,283 Q 210,290 250,290 Q 290,297 330,304 Q 370,290 410,276 Q 450,283 490,290"
                         fill="none"
-                        stroke="rgba(43, 21, 50, 0.4)"
+                        stroke="rgba(54,10,25, 0.4)"
                         strokeWidth="3"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -838,7 +838,7 @@ export default function StudyPlanner() {
                       <path
                         d="M 490,290 Q 530,269 570,248 Q 610,230 650,213 Q 690,220 730,227 Q 770,199 810,171 Q 850,153 890,136 Q 930,118 970,101"
                         fill="none"
-                        stroke="#5c3268"
+                        stroke="#673260"
                         strokeWidth="3"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -864,7 +864,7 @@ export default function StudyPlanner() {
                           cx={point.x}
                           cy={point.y}
                           r="4"
-                          fill="#5c3268"
+                          fill="#673260"
                           stroke="white"
                           strokeWidth="2"
                         />
@@ -890,7 +890,7 @@ export default function StudyPlanner() {
                           x={point.x}
                           y="385"
                           fontSize="11"
-                          fill="rgba(43, 21, 50, 0.6)"
+                          fill="rgba(54,10,25, 0.6)"
                           textAnchor="middle"
                         >
                           {point.label}
@@ -898,10 +898,10 @@ export default function StudyPlanner() {
                       ))}
                       
                       {/* ANNOTATION: May - AI Study Planner Launched */}
-                      <line x1="570" y1="248" x2="570" y2="150" stroke="rgba(92, 50, 104, 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-                      <rect x="495" y="115" width="150" height="33" fill="#5c3268" rx="4" opacity="0.15" />
-                      <text x="570" y="130" fontSize="12" fontWeight="600" fill="#5c3268" textAnchor="middle">AI Study Planner</text>
-                      <text x="570" y="143" fontSize="11" fontWeight="500" fill="#5c3268" textAnchor="middle">launched</text>
+                      <line x1="570" y1="248" x2="570" y2="150" stroke="rgba(103,50,96, 0.3)" strokeWidth="1" strokeDasharray="3,3" />
+                      <rect x="495" y="115" width="150" height="33" fill="#673260" rx="4" opacity="0.15" />
+                      <text x="570" y="130" fontSize="12" fontWeight="600" fill="#673260" textAnchor="middle">AI Study Planner</text>
+                      <text x="570" y="143" fontSize="11" fontWeight="500" fill="#673260" textAnchor="middle">launched</text>
                     </svg>
                     </div>
                     
@@ -1044,7 +1044,7 @@ export default function StudyPlanner() {
             <h2 className="text-xl font-semibold text-ink">My Role</h2>
             <div className="space-y-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <div className="size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-blush shadow-lg ring-2 ring-brand/20">
+                <div className="size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-cream shadow-lg ring-2 ring-brand/20">
                   <img src={sumansahuImage} alt="Suman Sahu" className="h-full w-full object-cover" />
                 </div>
                 <div className="space-y-1">
@@ -1086,14 +1086,14 @@ export default function StudyPlanner() {
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: flippedCard === 'retention' ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  backgroundColor: flippedCard === 'retention' ? '#7a4c88' : 'rgba(255, 255, 255, 0.9)',
+                  backgroundColor: flippedCard === 'retention' ? '#8a4a7c' : 'rgba(255, 255, 255, 0.9)',
                 }}
                 onMouseEnter={(e) => {
                   if (flippedCard !== 'retention') {
                     const heading = e.currentTarget.querySelector('.front-content h3') as HTMLElement;
                     const metrics = e.currentTarget.querySelectorAll('.front-content .text-3xl, .front-content .text-2xl') as NodeListOf<HTMLElement>;
-                    if (heading) heading.style.color = '#7a4c88';
-                    metrics.forEach((m: HTMLElement) => m.style.color = '#7a4c88');
+                    if (heading) heading.style.color = '#8a4a7c';
+                    metrics.forEach((m: HTMLElement) => m.style.color = '#8a4a7c');
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -1153,14 +1153,14 @@ export default function StudyPlanner() {
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: flippedCard === 'engagement' ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  backgroundColor: flippedCard === 'engagement' ? '#7a4c88' : 'rgba(255, 255, 255, 0.9)',
+                  backgroundColor: flippedCard === 'engagement' ? '#8a4a7c' : 'rgba(255, 255, 255, 0.9)',
                 }}
                 onMouseEnter={(e) => {
                   if (flippedCard !== 'engagement') {
                     const heading = e.currentTarget.querySelector('.front-content h3') as HTMLElement;
                     const metrics = e.currentTarget.querySelectorAll('.front-content .text-3xl, .front-content .text-2xl') as NodeListOf<HTMLElement>;
-                    if (heading) heading.style.color = '#7a4c88';
-                    metrics.forEach((m: HTMLElement) => m.style.color = '#7a4c88');
+                    if (heading) heading.style.color = '#8a4a7c';
+                    metrics.forEach((m: HTMLElement) => m.style.color = '#8a4a7c');
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -1220,14 +1220,14 @@ export default function StudyPlanner() {
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: flippedCard === 'sustainability' ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  backgroundColor: flippedCard === 'sustainability' ? '#7a4c88' : 'rgba(255, 255, 255, 0.9)',
+                  backgroundColor: flippedCard === 'sustainability' ? '#8a4a7c' : 'rgba(255, 255, 255, 0.9)',
                 }}
                 onMouseEnter={(e) => {
                   if (flippedCard !== 'sustainability') {
                     const heading = e.currentTarget.querySelector('.front-content h3') as HTMLElement;
                     const metrics = e.currentTarget.querySelectorAll('.front-content .text-3xl, .front-content .text-2xl') as NodeListOf<HTMLElement>;
-                    if (heading) heading.style.color = '#7a4c88';
-                    metrics.forEach((m: HTMLElement) => m.style.color = '#7a4c88');
+                    if (heading) heading.style.color = '#8a4a7c';
+                    metrics.forEach((m: HTMLElement) => m.style.color = '#8a4a7c');
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -1319,7 +1319,7 @@ export default function StudyPlanner() {
                   <h3 className="mt-3 text-lg font-semibold text-ink">{o.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{o.text}</p>
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-ink/5 pt-4 text-xs font-semibold">
-                    <span className="flex items-center gap-1.5 rounded-full bg-blush/60 px-2.5 py-1 text-brand-800">
+                    <span className="flex items-center gap-1.5 rounded-full bg-cream/60 px-2.5 py-1 text-brand-800">
                       <FontAwesomeIcon icon={faBullseye} className="size-3" /> {o.target}
                     </span>
                     {o.achieved && (
@@ -1819,7 +1819,7 @@ export default function StudyPlanner() {
                 "How do students understand their progress toward a goal, and what helps them move forward?",
               ].map((q, i) => (
                 <div key={q} className="flex gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/5">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blush text-sm font-bold text-brand">{i + 1}</span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream text-sm font-bold text-brand">{i + 1}</span>
                   <p className="text-sm leading-relaxed text-ink/80">{q}</p>
                 </div>
               ))}
@@ -1872,7 +1872,7 @@ export default function StudyPlanner() {
             {activeResearchTab === "findings" && (
               <>
                 {/* Top Block: Header */}
-                <div className="px-5 sm:px-8 pt-4 sm:pt-6 pb-4 rounded-t-xl bg-white">
+                <div className="px-5 sm:px-8 pt-4 sm:pt-6 pb-4 rounded-t-xl border border-b-0 border-taupe/30 bg-white">
                   <div className="space-y-0">
                     {/* Research Questions Selector */}
                     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
@@ -1913,7 +1913,7 @@ export default function StudyPlanner() {
                 </div>
 
                 {/* Bottom Block: Content */}
-                <div className="p-5 sm:p-8 rounded-b-xl bg-white lg:h-[600px] lg:overflow-y-auto">
+                <div className="p-5 sm:p-8 rounded-b-xl border border-t-0 border-taupe/30 bg-white lg:h-[600px] lg:overflow-y-auto">
                   <div className="space-y-4">
                     {/* Research Question Display */}
                 <div className="pb-0">
@@ -1998,7 +1998,7 @@ export default function StudyPlanner() {
                         {/* Pin */}
                         <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-3 h-3 rounded-full bg-red-500" 
                           style={{
-                            boxShadow: "0 2px 4px rgba(0,0,0,0.3)"
+                            boxShadow: "0 2px 4px rgba(0, 0, 0,0.3)"
                           }}
                         />
                         <p className="text-[13px] sm:text-sm text-center text-ink leading-snug sm:leading-relaxed" style={{ fontFamily: "cursive", fontStyle: "italic" }}>

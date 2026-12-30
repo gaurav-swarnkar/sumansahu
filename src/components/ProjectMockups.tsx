@@ -8,7 +8,7 @@ import type { Project } from "../data/projects";
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl bg-white p-3 text-ink shadow-[0_12px_32px_rgba(43,21,50,0.35)] ${className}`}>
+    <div className={`rounded-2xl bg-white p-3 text-ink shadow-[0_12px_32px_rgba(54,10,25,0.35)] ${className}`}>
       {children}
     </div>
   );
@@ -26,12 +26,12 @@ function Sparkle({ className = "" }: { className?: string }) {
 function StudyPlannerMockup({ detailed = false }: { detailed?: boolean }) {
   const sessions = [
     { time: "09:00", label: "Maths · Calculus", tone: "bg-brand", width: "w-full" },
-    { time: "11:30", label: "Physics revision", tone: "bg-plum-soft", width: "w-4/5" },
-    { time: "14:00", label: "Break", tone: "bg-pistachio", width: "w-2/5" },
+    { time: "11:30", label: "Physics revision", tone: "bg-taupe", width: "w-4/5" },
+    { time: "14:00", label: "Break", tone: "bg-taupe-light", width: "w-2/5" },
     { time: "16:00", label: "Chemistry quiz prep", tone: "bg-brand-800", width: "w-3/4" },
     ...(detailed
       ? [
-          { time: "18:00", label: "Flashcards · Biology", tone: "bg-plum-soft", width: "w-3/5" },
+          { time: "18:00", label: "Flashcards · Biology", tone: "bg-taupe", width: "w-3/5" },
           { time: "20:00", label: "Mock test", tone: "bg-brand", width: "w-4/5" },
         ]
       : []),
@@ -45,7 +45,7 @@ function StudyPlannerMockup({ detailed = false }: { detailed?: boolean }) {
             <p className="text-[10px] font-medium text-muted">Today</p>
             <p className="text-sm font-semibold leading-tight">Mon, 12 Nov</p>
           </div>
-          <span className="flex items-center gap-1 rounded-full bg-blush px-2 py-1 text-[9px] font-semibold text-brand">
+          <span className="flex items-center gap-1 rounded-full bg-cream px-2 py-1 text-[9px] font-semibold text-brand">
             <Sparkle className="size-2.5" /> AI plan
           </span>
         </div>
@@ -53,7 +53,7 @@ function StudyPlannerMockup({ detailed = false }: { detailed?: boolean }) {
           {sessions.map((s) => (
             <li key={s.time} className="flex items-center gap-2">
               <span className="w-8 shrink-0 text-[9px] font-medium text-muted">{s.time}</span>
-              <span className={`${s.width} truncate rounded-md ${s.tone} px-2 py-1 text-[10px] font-medium ${s.tone === "bg-pistachio" ? "text-ink" : "text-white"}`}>
+              <span className={`${s.width} truncate rounded-md ${s.tone} px-2 py-1 text-[10px] font-medium ${s.tone === "bg-taupe-light" ? "text-ink" : "text-white"}`}>
                 {s.label}
               </span>
             </li>
@@ -63,8 +63,8 @@ function StudyPlannerMockup({ detailed = false }: { detailed?: boolean }) {
       <Card className="w-[96px] shrink-0 text-center">
         <div className="relative mx-auto size-14">
           <svg viewBox="0 0 36 36" className="size-full -rotate-90">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#e8dede" strokeWidth="4" />
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#5c3268" strokeWidth="4" strokeDasharray="94.2" strokeDashoffset="26" strokeLinecap="round" />
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#f3e9dc" strokeWidth="4" />
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#673260" strokeWidth="4" strokeDasharray="94.2" strokeDashoffset="26" strokeLinecap="round" />
           </svg>
           <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold">72%</span>
         </div>
@@ -73,11 +73,11 @@ function StudyPlannerMockup({ detailed = false }: { detailed?: boolean }) {
     </div>
     {detailed && (
       <Card className="flex items-center gap-3">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-pistachio text-sm">🔥</span>
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-taupe-light text-sm">🔥</span>
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-semibold leading-tight">6-day study streak</p>
           <p className="text-[9px] text-muted">Physics exam in 5 days · on track</p>
-          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-blush">
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cream">
             <div className="h-full w-[68%] rounded-full bg-brand" />
           </div>
         </div>
@@ -91,7 +91,7 @@ function StudyPlannerMockup({ detailed = false }: { detailed?: boolean }) {
 function TruckFillMockup({ detailed = false }: { detailed?: boolean }) {
   // 5 columns x 4 rows of pallets; last two slots left empty
   const pallets = Array.from({ length: 20 }, (_, i) => i);
-  const tones = ["bg-brand", "bg-plum-soft", "bg-brand-800", "bg-blush"];
+  const tones = ["bg-brand", "bg-taupe", "bg-brand-800", "bg-cream"];
   return (
     <Card className="w-full max-w-[340px]">
       <div className="flex items-center justify-between">
@@ -99,7 +99,7 @@ function TruckFillMockup({ detailed = false }: { detailed?: boolean }) {
           <p className="text-[10px] font-medium text-muted">Load plan</p>
           <p className="text-sm font-semibold leading-tight">Truck TRK-204</p>
         </div>
-        <span className="rounded-full bg-pistachio px-2 py-1 text-[10px] font-semibold text-ink">92% full</span>
+        <span className="rounded-full bg-taupe-light px-2 py-1 text-[10px] font-semibold text-ink">92% full</span>
       </div>
 
       {/* truck: trailer grid + cab */}
@@ -133,7 +133,7 @@ function TruckFillMockup({ detailed = false }: { detailed?: boolean }) {
         </div>
       )}
 
-      <div className="mt-3 flex items-start gap-2 rounded-xl bg-blush/60 p-2">
+      <div className="mt-3 flex items-start gap-2 rounded-xl bg-cream/60 p-2">
         <Sparkle className="mt-0.5 size-3 shrink-0 text-brand" />
         <p className="text-[10px] leading-snug text-ink-soft">
           Agent rearranged 4 pallets for better weight balance. 18 of 20 slots used, so one trip saved.
@@ -163,7 +163,7 @@ function RecipeStockMockup({ detailed = false }: { detailed?: boolean }) {
           <p className="text-[10px] font-medium text-muted">Recipe</p>
           <p className="text-sm font-semibold leading-tight">Paneer Tikka · 4 servings</p>
         </div>
-        <span className="flex items-center gap-1 rounded-full bg-blush px-2 py-1 text-[9px] font-semibold text-brand">
+        <span className="flex items-center gap-1 rounded-full bg-cream px-2 py-1 text-[9px] font-semibold text-brand">
           <Sparkle className="size-2.5" /> Auto-mapped
         </span>
       </div>
@@ -211,10 +211,10 @@ function BrandWebsiteMockup({ detailed = false }: { detailed?: boolean }) {
           </div>
           <div className="rounded-xl bg-gradient-to-br from-brand to-brand-900 p-3 text-white">
             <p className="text-sm font-bold leading-tight">Make every visit feel like the brand.</p>
-            <span className="mt-2 inline-block rounded-full bg-pistachio px-2.5 py-1 text-[9px] font-bold text-ink">Explore</span>
+            <span className="mt-2 inline-block rounded-full bg-taupe-light px-2.5 py-1 text-[9px] font-bold text-ink">Explore</span>
           </div>
           <div className="grid grid-cols-3 gap-1.5">
-            {["bg-blush", "bg-brand/20", "bg-pistachio/60"].map((c) => (
+            {["bg-cream", "bg-brand/20", "bg-taupe-light/60"].map((c) => (
               <span key={c} className={`h-10 rounded-lg ${c}`} />
             ))}
           </div>
@@ -223,7 +223,7 @@ function BrandWebsiteMockup({ detailed = false }: { detailed?: boolean }) {
       {detailed && (
         <Card className="flex items-center gap-3">
           <div className="flex gap-1">
-            {["bg-brand", "bg-brand-900", "bg-pistachio", "bg-blush"].map((c) => (
+            {["bg-brand", "bg-brand-900", "bg-taupe-light", "bg-cream"].map((c) => (
               <span key={c} className={`size-6 rounded-full ${c}`} />
             ))}
           </div>
@@ -244,7 +244,7 @@ function DesignSystemMockup({ detailed = false }: { detailed?: boolean }) {
       <Card>
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold">Components</p>
-          <span className="rounded-full bg-blush px-2 py-0.5 text-[9px] font-semibold text-brand">v3.2</span>
+          <span className="rounded-full bg-cream px-2 py-0.5 text-[9px] font-semibold text-brand">v3.2</span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <span className="rounded-lg bg-brand px-3 py-1.5 text-[10px] font-semibold text-white">Primary</span>
@@ -263,7 +263,7 @@ function DesignSystemMockup({ detailed = false }: { detailed?: boolean }) {
         </div>
       </Card>
       <Card className="grid grid-cols-5 gap-1.5">
-        {["#281230", "#351a3e", "#4b2756", "#5c3268", "#e8dede"].map((c) => (
+        {["#360a19", "#4a1024", "#56204a", "#673260", "#f3e9dc"].map((c) => (
           <div key={c} className="space-y-1">
             <span className="block h-7 rounded-md" style={{ background: c }} />
             <span className="block h-1 rounded bg-ink/10" />

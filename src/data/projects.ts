@@ -193,7 +193,7 @@ export const projects: Project[] = [
     word: "Enterprise Workflows",
     title: "Recipe-to-Inventory Automation System",
     pills: ["93% accurate stock estimates", "Daily stock count cut from 2 hrs to 15 min"],
-    panel: "bg-gradient-to-br from-brand-800 to-[#281230]",
+    panel: "bg-gradient-to-br from-brand-800 to-[#360a19]",
     visual: "receipt",
     contents: [
       { id: "project-summary", label: "Project Summary" },
@@ -250,7 +250,7 @@ export const projects: Project[] = [
     word: "Brand Experience",
     title: "Brand Websites & Digital Experiences",
     pills: ["Websites that tell the brand story", "Designed and shipped end to end"],
-    panel: "bg-gradient-to-br from-brand-700 to-[#1f0d26]",
+    panel: "bg-gradient-to-br from-brand-700 to-[#2a0712]",
     visual: "brand",
     contents: [
       { id: "project-summary", label: "Project Summary" },
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     word: "Design Systems",
     title: "Scalable Design Systems for SaaS Platforms",
     pills: ["One system, many products", "Tokens to production components"],
-    panel: "bg-gradient-to-br from-brand-800 to-[#1f0d26]",
+    panel: "bg-gradient-to-br from-brand-800 to-[#2a0712]",
     visual: "system",
     contents: [
       { id: "project-summary", label: "Project Summary" },

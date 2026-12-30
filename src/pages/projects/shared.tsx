@@ -59,7 +59,7 @@ export function RoleCard({ title, meta, text }: { title: string; meta: string; t
   return (
     <Card className="space-y-5">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-        <div className="size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-blush shadow-lg ring-2 ring-brand/20">
+        <div className="size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-cream shadow-lg ring-2 ring-brand/20">
           <img src={sumansahuImage} alt="Suman Sahu" className="h-full w-full object-cover" />
         </div>
         <div className="space-y-1">

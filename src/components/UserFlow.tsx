@@ -123,7 +123,7 @@ const NODE_W = 140, COL = 168, PAD = 10, TOP = 64;
 const ROW_Y = [TOP + 44, TOP + 168, TOP + 292, TOP + 372]; // row centres; row 3 is the loop lane
 const H: Record<Kind, number> = { start: 52, end: 52, screen: 72, action: 72, system: 72, decision: 60, drop: 60 };
 const cx = (c: number) => PAD + c * COL + NODE_W / 2;
-const BRAND = "#5c3268", LINE = "#cdbdd1", MUTED = "#75647b";
+const BRAND = "#673260", LINE = "#cdbfb1", MUTED = "#776560";
 
 type Pt = [number, number];
 function roundedPath(pts: Pt[], r = 10) {
@@ -163,7 +163,7 @@ function NodeBox({ n, tone }: { n: Node; tone: Key }) {
       );
     }
     case "screen":
-      return <div style={style} className={`${base} rounded-xl bg-white text-ink ring-1 ring-blush`}>{eyebrow("Screen")}{n.text}</div>;
+      return <div style={style} className={`${base} rounded-xl bg-white text-ink ring-1 ring-cream`}>{eyebrow("Screen")}{n.text}</div>;
     case "action":
       return <div style={style} className={`${base} rounded-xl bg-canvas text-ink-soft`}>{eyebrow("Student")}{n.text}</div>;
     case "system":
@@ -173,7 +173,7 @@ function NodeBox({ n, tone }: { n: Node; tone: Key }) {
     case "decision":
       return (
         <div style={{ ...style, clipPath: "polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%)" }}
-          className={`${base} items-center bg-blush/70 px-5 text-center font-medium text-ink`}>
+          className={`${base} items-center bg-cream/70 px-5 text-center font-medium text-ink`}>
           {n.text}
         </div>
       );
@@ -232,7 +232,7 @@ export default function UserFlow() {
             {F.phases.map((p, i) => {
               const left = cx(p.from) - NODE_W / 2 - 8, width = (p.to - p.from) * COL + NODE_W + 16;
               return (
-                <div key={p.name} className={`absolute top-0 bottom-0 rounded-2xl ${i % 2 === 0 ? "bg-[#fbf7f7]" : ""}`} style={{ left, width }}>
+                <div key={p.name} className={`absolute top-0 bottom-0 rounded-2xl ${i % 2 === 0 ? "bg-[#fbf7f1]" : ""}`} style={{ left, width }}>
                   <p className="px-3 pt-3 text-[11px] font-medium uppercase tracking-wide text-muted">
                     <span className="mr-1.5 font-semibold text-brand">{String(i + 1).padStart(2, "0")}</span>{p.name}
                   </p>
@@ -267,7 +267,7 @@ export default function UserFlow() {
               const vertical = x0 === x1;
               const style = vertical ? { left: x0 + 6, top: (y0 + y1) / 2 - 9 } : { left: (x0 + x1) / 2, top: y0 - 22, transform: "translateX(-50%)" };
               return (
-                <span key={e.a + e.b + "l"} style={style} className="absolute whitespace-nowrap rounded-full bg-white px-1.5 text-[10px] font-medium text-muted ring-1 ring-blush">
+                <span key={e.a + e.b + "l"} style={style} className="absolute whitespace-nowrap rounded-full bg-white px-1.5 text-[10px] font-medium text-muted ring-1 ring-cream">
                   {e.label}
                 </span>
               );
@@ -286,10 +286,10 @@ export default function UserFlow() {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
-        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded bg-white ring-1 ring-blush" />Screen</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded bg-white ring-1 ring-cream" />Screen</span>
         <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded bg-canvas ring-1 ring-ink/5" />Student action</span>
         {tab === "new" && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded bg-brand/15" />Notsi</span>}
-        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 bg-blush" style={{ clipPath: "polygon(4px 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 4px 100%, 0 50%)" }} />Decision</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 bg-cream" style={{ clipPath: "polygon(4px 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 4px 100%, 0 50%)" }} />Decision</span>
         {tab === "new"
           ? <span className="inline-flex items-center gap-1.5"><span className="w-5 border-t-2" style={{ borderColor: BRAND }} />Way back into studying</span>
           : <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded border border-dashed border-muted/60" />Drop-off</span>}

@@ -27,7 +27,7 @@ export const journeyTimeline: JourneyStage[] = [
     year: "Mar 2015 – Oct 2018",
     description:
       "Graduated with a BCA from NSHM Knowledge Campus, Kolkata — sparking an interest in building front-end digital solutions.",
-    gradient: "bg-gradient-to-br from-plum-soft to-brand-700",
+    gradient: "bg-gradient-to-br from-taupe to-brand-700",
     icon: faGraduationCap,
   },
   {
@@ -35,7 +35,7 @@ export const journeyTimeline: JourneyStage[] = [
     year: "Jan – Jun 2019",
     description:
       "Sharpened a creative lens, learning to tune design solutions around specific user needs.",
-    gradient: "bg-gradient-to-br from-brand-700 via-[#351a3e] to-[#281230]",
+    gradient: "bg-gradient-to-br from-brand-700 via-[#4a1024] to-[#360a19]",
     icon: faPalette,
   },
   {
@@ -43,7 +43,7 @@ export const journeyTimeline: JourneyStage[] = [
     year: "Aug 2019 – Mar 2021",
     description:
       "UI Designer at Greenbook Labs, Bhilai — first go-to-market work on a performance-tracking platform and an ad-network SaaS product.",
-    gradient: "bg-gradient-to-br from-brand-800 to-[#1f0d26]",
+    gradient: "bg-gradient-to-br from-brand-800 to-[#2a0712]",
     icon: faBullseye,
   },
   {
@@ -51,7 +51,7 @@ export const journeyTimeline: JourneyStage[] = [
     year: "July 2021 - Dec 2021",
     description:
       "UX/UI Designer at SquareOff — moved to Bengaluru mid-pandemic to keep building SaaS products, making board games more scalable.",
-    gradient: "bg-gradient-to-br from-plum-soft to-brand-600",
+    gradient: "bg-gradient-to-br from-taupe to-brand-600",
     icon: faChessBoard,
   },
   {

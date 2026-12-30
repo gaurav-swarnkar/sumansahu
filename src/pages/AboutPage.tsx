@@ -86,18 +86,18 @@ function EducationSection() {
         {education.map((edu) => (
           <div
             key={edu.id}
-            className="rounded-[28px] overflow-hidden bg-[#e8dede] shadow-sm"
+            className="rounded-[28px] overflow-hidden bg-[#f3e9dc] shadow-sm"
           >
             {/* Image Container */}
             {edu.image && (
-              <div className="relative h-[500px] w-full overflow-hidden bg-[#e8dede]">
+              <div className="relative h-[500px] w-full overflow-hidden bg-[#f3e9dc]">
                 <img
                   src={edu.image}
                   alt={edu.degree}
                   className="h-full w-full object-cover"
                 />
                 {/* Color overlay for consistency */}
-                <div className="absolute inset-0 bg-[#e8dede] opacity-10 mix-blend-multiply" />
+                <div className="absolute inset-0 bg-[#f3e9dc] opacity-10 mix-blend-multiply" />
               </div>
             )}
 
@@ -105,14 +105,14 @@ function EducationSection() {
             <div className="space-y-6 px-10 pb-12 pt-8">
               {/* Date with accent line */}
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#56435d]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#5d3f47]">
                   {edu.duration}
                 </p>
-                <div className="w-6 h-0.5 bg-[#5c3268]" />
+                <div className="w-6 h-0.5 bg-[#673260]" />
               </div>
 
               {/* Degree Title - Using Poppins (consistent with design) */}
-              <h3 className="text-xl font-bold leading-tight text-[#2b1532]">
+              <h3 className="text-xl font-bold leading-tight text-[#360a19]">
                 {edu.degree}
               </h3>
 
@@ -120,15 +120,15 @@ function EducationSection() {
               <div className="flex items-center gap-2">
                 <FontAwesomeIcon 
                   icon={edu.institution === "Self-directed" ? faPen : faUniversity} 
-                  className="w-3.5 h-3.5 text-[#5c3268]" 
+                  className="w-3.5 h-3.5 text-[#673260]" 
                 />
-                <p className="text-sm font-medium text-[#5c3268]">
+                <p className="text-sm font-medium text-[#673260]">
                   {edu.institution}
                 </p>
               </div>
 
               {/* Description */}
-              <p className="text-base leading-relaxed text-[#56435d]">
+              <p className="text-base leading-relaxed text-[#5d3f47]">
                 {edu.description}
               </p>
             </div>
@@ -195,10 +195,8 @@ export default function AboutPage() {
   const split = useSplitVariants();
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-canvas">
+    <section className="relative min-h-screen w-full overflow-hidden bg-white">
       {/* ambient blobs */}
-      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-blush blur-[110px]" />
-      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-pistachio opacity-60 blur-[70px]" />
 
       <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[minmax(360px,32%)_1fr]">
         {/* ---- sidebar nav ---- */}
@@ -208,7 +206,7 @@ export default function AboutPage() {
               <button
                 onClick={() => window.history.back()}
                 aria-label="Go back"
-                className="group flex size-12 shrink-0 items-center justify-center rounded-full bg-blush text-brand transition-colors hover:bg-brand-600 hover:text-white"
+                className="group flex size-12 shrink-0 items-center justify-center rounded-full bg-cream text-brand transition-colors hover:bg-brand-600 hover:text-white"
               >
                 <ArrowForward className="size-5 rotate-180 transition-transform duration-300 group-hover:rotate-135" />
               </button>
@@ -268,7 +266,7 @@ export default function AboutPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="absolute inset-0 flex flex-col overflow-y-auto bg-canvas px-4 py-12 lg:px-16 lg:py-20"
+                className="absolute inset-0 flex flex-col overflow-y-auto bg-white px-4 py-12 lg:px-16 lg:py-20"
               >
                 <SectionContent sectionId={activeSection} />
               </motion.div>

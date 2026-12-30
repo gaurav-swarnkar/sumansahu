@@ -6,49 +6,50 @@
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
   /* ---- Portfolio palette ----
-   * Deep Plum #5C3268 leads, Pistachio Mist #BCD1C7 is the accent and
-   * Blush Cream #E8DEDE is the surface. Everything below is a shade of these. */
-  --color-brand: #5c3268;
-  --color-brand-600: #4b2756;
-  --color-brand-700: #3f2049;
-  --color-brand-800: #351a3e;
-  --color-brand-900: #281230;
-  --color-plum-soft: #835d90;
-  --color-pistachio: #bcd1c7;
-  --color-blush: #e8dede;
-  --color-canvas: #f9f3f2;
-  --color-ink: #2b1532;
-  --color-ink-soft: #56435d;
-  --color-muted: #75647b;
+   * Plum #673260 leads, taupe #857062 and cream #F3E9DC support it, burgundy
+   * #360A19 is the darkest tone (text, dark panels). Page backgrounds are white;
+   * canvas is a light cream for tiles inside white cards. */
+  --color-brand: #673260;
+  --color-brand-600: #56204a;
+  --color-brand-700: #4f1638;
+  --color-brand-800: #4a1024;
+  --color-brand-900: #360a19;
+  --color-taupe: #857062;
+  --color-taupe-light: #cdbfb1;
+  --color-cream: #f3e9dc;
+  --color-canvas: #fbf7f1;
+  --color-ink: #360a19;
+  --color-ink-soft: #5d3f47;
+  --color-muted: #776560;
 
   /* Tailwind's own ramps, retuned so charts, tags and states sit in the same family:
-   * purple = plum, green / emerald = pistachio, yellow / amber = sand, red = berry */
-  --color-purple-50: #f7f1f6;
-  --color-purple-100: #ece0ee;
-  --color-purple-200: #d9c4dd;
-  --color-purple-300: #c2a3c9;
-  --color-purple-400: #a682b0;
-  --color-purple-500: #7a4c88;
-  --color-purple-600: #5c3268;
-  --color-purple-700: #4b2756;
-  --color-green-50: #eff5f2;
-  --color-green-100: #dce8e1;
-  --color-green-200: #bcd1c7;
-  --color-green-300: #9dbcae;
-  --color-green-400: #7ba491;
-  --color-green-500: #4f8570;
-  --color-green-600: #3a6b58;
-  --color-green-700: #2e5646;
-  --color-green-800: #254538;
-  --color-emerald-50: #eff5f2;
-  --color-emerald-100: #dce8e1;
-  --color-emerald-200: #bcd1c7;
-  --color-emerald-300: #9dbcae;
-  --color-emerald-400: #7ba491;
-  --color-emerald-500: #4f8570;
-  --color-emerald-600: #3a6b58;
-  --color-emerald-700: #2e5646;
-  --color-emerald-800: #254538;
+   * purple = plum, green / emerald = taupe-light, yellow / amber = sand, red = berry */
+  --color-purple-50: #faf4f8;
+  --color-purple-100: #f3e4ef;
+  --color-purple-200: #e3cddd;
+  --color-purple-300: #cfa8c4;
+  --color-purple-400: #b27fa5;
+  --color-purple-500: #8a4a7c;
+  --color-purple-600: #673260;
+  --color-purple-700: #56204a;
+  --color-green-50: #f5f3ec;
+  --color-green-100: #e9e6d9;
+  --color-green-200: #d3cfb8;
+  --color-green-300: #b5b192;
+  --color-green-400: #8f8c66;
+  --color-green-500: #6d6b45;
+  --color-green-600: #57562f;
+  --color-green-700: #474626;
+  --color-green-800: #38371e;
+  --color-emerald-50: #f5f3ec;
+  --color-emerald-100: #e9e6d9;
+  --color-emerald-200: #d3cfb8;
+  --color-emerald-300: #b5b192;
+  --color-emerald-400: #8f8c66;
+  --color-emerald-500: #6d6b45;
+  --color-emerald-600: #57562f;
+  --color-emerald-700: #474626;
+  --color-emerald-800: #38371e;
   --color-yellow-50: #fbf5ec;
   --color-yellow-100: #f5e8d6;
   --color-yellow-200: #ecd4b4;
@@ -76,13 +77,13 @@
   --color-red-600: #9c3945;
   --color-red-700: #802f39;
   --color-red-800: #69272f;
-  --color-blue-100: #dcdae6;
-  --color-blue-600: #4d4570;
-  --color-slate-50: #f8f5f6;
-  --color-slate-200: #e5dde1;
-  --color-slate-400: #998a98;
-  --color-slate-500: #75647b;
-  --color-slate-700: #4d3f51;
+  --color-blue-100: #ece4dc;
+  --color-blue-600: #6b594c;
+  --color-slate-50: #fbf7f1;
+  --color-slate-200: #e6dcd1;
+  --color-slate-400: #9a897c;
+  --color-slate-500: #776560;
+  --color-slate-700: #5d3f47;
 
   --breakpoint-xs: 375px;
 
@@ -125,6 +126,12 @@
   font: 500 max(calc(14 * var(--m)), calc(18 * var(--u))) / 1.3333 var(--font-lt-text);
 }
 
+/* White cards on the white page need an edge to stay readable as cards */
+.on-white :is(.bg-white, .bg-white\/90, .bg-white\/70):is(.rounded-lg, .rounded-xl, .rounded-2xl) {
+  outline: 1px solid rgb(133 112 98 / 0.28);
+  outline-offset: -1px;
+}
+
 html,
 body,
 #root {
@@ -150,7 +157,7 @@ body {
 /* Show scrollbars on content panel (right side) */
 .overflow-y-auto {
   scrollbar-width: thin;
-  scrollbar-color: rgba(92, 50, 104, 0.4) transparent;
+  scrollbar-color: rgba(103,50,96, 0.4) transparent;
 }
 .overflow-y-auto::-webkit-scrollbar {
   display: block;
@@ -160,13 +167,13 @@ body {
   background: transparent;
 }
 .overflow-y-auto::-webkit-scrollbar-thumb {
-  background-color: rgba(92, 50, 104, 0.4);
+  background-color: rgba(103,50,96, 0.4);
   border-radius: 4px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 .overflow-y-auto::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(92, 50, 104, 0.6);
+  background-color: rgba(103,50,96, 0.6);
 }
 
 /* Show scrollbars on mobile devices */
@@ -210,7 +217,7 @@ body {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
   *::-webkit-scrollbar-thumb {
-    background: rgba(92, 50, 104, 0.5);
+    background: rgba(103,50,96, 0.5);
     border-radius: 2px;
     border: none;
     opacity: 0;
@@ -222,14 +229,14 @@ body {
   }
   
   *::-webkit-scrollbar-thumb:hover {
-    background: rgba(92, 50, 104, 0.7);
+    background: rgba(103,50,96, 0.7);
   }
   
   /* For Firefox scrollbar */
   .overflow-y-auto,
   .overflow-x-auto {
     scrollbar-width: thin;
-    scrollbar-color: rgba(92, 50, 104, 0.5) transparent;
+    scrollbar-color: rgba(103,50,96, 0.5) transparent;
   }
 }
 
@@ -318,7 +325,7 @@ body {
 
 /* Same shimmer for light backgrounds (project images) */
 .skeleton-shimmer-light {
-  background: linear-gradient(100deg, rgba(43, 21, 50, 0.04) 20%, rgba(43, 21, 50, 0.1) 40%, rgba(43, 21, 50, 0.04) 60%);
+  background: linear-gradient(100deg, rgba(54,10,25, 0.04) 20%, rgba(54,10,25, 0.1) 40%, rgba(54,10,25, 0.04) 60%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.6s ease-in-out infinite;
 }
@@ -328,7 +335,7 @@ body {
 
 /* Site-wide image/video skeleton (added and removed by src/lib/mediaSkeleton.ts) */
 .media-skeleton {
-  background-color: rgba(92, 50, 104, 0.1);
+  background-color: rgba(103,50,96, 0.1);
   background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0) 60%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.6s ease-in-out infinite;

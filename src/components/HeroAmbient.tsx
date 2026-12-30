@@ -17,7 +17,7 @@ type Orb = {
 // Soft, blurred circles hugging the edges of the purple panel
 const panelOrbs: Orb[] = [
   { className: "-left-24 -top-24 size-72 bg-white/10", x: [0, 30, -10, 0], y: [0, 20, 40, 0], duration: 22 },
-  { className: "-right-28 top-1/4 size-80 bg-blush/15", x: [0, -40, -10, 0], y: [0, 30, -20, 0], duration: 26, delay: 2 },
+  { className: "-right-28 top-1/4 size-80 bg-cream/15", x: [0, -40, -10, 0], y: [0, 30, -20, 0], duration: 26, delay: 2 },
   { className: "-bottom-32 left-1/4 size-96 bg-brand-900/30", x: [0, 40, -30, 0], y: [0, -30, -10, 0], duration: 30, delay: 1 },
   { className: "-bottom-20 -right-20 size-64 bg-white/10", x: [0, -25, 15, 0], y: [0, -35, -10, 0], duration: 24, delay: 4 },
 ];
@@ -58,9 +58,9 @@ export function PurplePanelAmbient({ compact = false }: { compact?: boolean }) {
 // Tiny brand-coloured dots that float gently on the light side
 const dots = [
   { className: "left-[8%] top-[18%] size-2 bg-brand/30", y: [0, -14, 0], duration: 7 },
-  { className: "left-[46%] top-[12%] size-1.5 bg-plum-soft/40", y: [0, 12, 0], duration: 9, delay: 1.5 },
+  { className: "left-[46%] top-[12%] size-1.5 bg-taupe/40", y: [0, 12, 0], duration: 9, delay: 1.5 },
   { className: "left-[62%] top-[30%] size-2.5 bg-brand/20", y: [0, -18, 0], duration: 11, delay: 0.5 },
-  { className: "left-[12%] top-[78%] size-2 bg-plum-soft/30", y: [0, -12, 0], duration: 8, delay: 2 },
+  { className: "left-[12%] top-[78%] size-2 bg-taupe/30", y: [0, -12, 0], duration: 8, delay: 2 },
   { className: "left-[52%] top-[84%] size-1.5 bg-brand/30", y: [0, 10, 0], duration: 10, delay: 3 },
   { className: "left-[70%] top-[66%] size-3 rounded-full border border-brand/25 bg-transparent", y: [0, -16, 0], duration: 12, delay: 1 },
 ];

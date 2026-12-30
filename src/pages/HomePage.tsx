@@ -123,27 +123,8 @@ export default function HomePage() {
   const handleNavigation = (path: string) => navigate(path);
 
   return (
-    <section className="relative w-full h-screen flex flex-col overflow-hidden bg-canvas">
-      {/* blush glow */}
-      <div className="pointer-events-none absolute -left-40 top-8 size-[620px] rounded-full bg-blush blur-[120px]" />
-      {/* pistachio glow behind image */}
-      <div className="pointer-events-none absolute -right-24 -top-40 size-[560px] rounded-full bg-pistachio opacity-60 blur-[80px]" />
+    <section className="relative w-full h-screen flex flex-col overflow-hidden bg-white">
       
-      {/* random moving light strobe - small and faded */}
-      <motion.div
-        animate={{
-          x: [-100, 50, -75, 125, -150, 25, -50, 150, -100],
-          y: [-75, -150, 100, -50, 150, -100, 50, -125, -75],
-          scale: [1, 1.2, 0.9, 1.1, 0.95, 1.15, 1, 0.85, 1],
-        }}
-        transition={{
-          duration: 40,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="pointer-events-none absolute top-1/3 left-1/4 size-[200px] rounded-full bg-pistachio opacity-30 blur-[40px]"
-      />
-
       {/* floating dots on the light side (desktop) */}
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[60%] lg:block">
         <LightSideAmbient />
@@ -161,11 +142,11 @@ export default function HomePage() {
 
           {/* Inline badges */}
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-pistachio/60 px-4 py-2 backdrop-blur-sm text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full bg-taupe-light/60 px-4 py-2 backdrop-blur-sm text-sm">
               <FontAwesomeIcon icon={faBrain} className="text-ink-soft text-sm flex-shrink-0" />
               <span className="font-medium text-ink-soft">AI enabled product designer</span>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-pistachio/60 px-4 py-2 backdrop-blur-sm text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full bg-taupe-light/60 px-4 py-2 backdrop-blur-sm text-sm">
               <FontAwesomeIcon icon={faBriefcase} className="text-ink-soft text-sm flex-shrink-0" />
               <span className="font-medium text-ink-soft">6+ Yrs Exp. in Design</span>
             </div>
@@ -205,11 +186,11 @@ export default function HomePage() {
 
           {/* Badges for mobile - single line */}
           <div className="mt-2 lg:mt-3 hidden lg:flex flex-row lg:flex-nowrap items-center gap-2 lg:gap-1.5 z-30">
-            <div className="inline-flex items-center gap-1 rounded-full bg-pistachio/60 px-3 py-2 lg:px-2 lg:py-1.5 backdrop-blur-sm text-xs lg:text-xs">
+            <div className="inline-flex items-center gap-1 rounded-full bg-taupe-light/60 px-3 py-2 lg:px-2 lg:py-1.5 backdrop-blur-sm text-xs lg:text-xs">
               <FontAwesomeIcon icon={faBrain} className="text-ink-soft text-[20px] lg:text-xs flex-shrink-0" />
               <span className="font-medium text-ink-soft">AI Enabled Product Designer</span>
             </div>
-            <div className="inline-flex items-center gap-1 rounded-full bg-pistachio/60 px-3 py-2 lg:px-2 lg:py-1.5 backdrop-blur-sm text-xs lg:text-xs">
+            <div className="inline-flex items-center gap-1 rounded-full bg-taupe-light/60 px-3 py-2 lg:px-2 lg:py-1.5 backdrop-blur-sm text-xs lg:text-xs">
               <FontAwesomeIcon icon={faBriefcase} className="text-ink-soft text-[20px] lg:text-xs flex-shrink-0" />
               <span className="font-medium text-ink-soft">6 yrs. Experience</span>
             </div>
@@ -308,9 +289,7 @@ export default function HomePage() {
         {/* Bottom Section - Image Container - Normal Flow (not absolute) */}
         <motion.div variants={split.right}
           className="flex-1 relative flex items-center justify-center w-full"
-          style={{ backgroundImage: 'linear-gradient(to bottom, transparent 0%, transparent 30%, rgb(92, 50, 104) 100%)' }}
         >
-          <PurplePanelAmbient compact />
           <HeroPortrait className="w-full h-auto object-contain drop-shadow-2xl" />
         </motion.div>
       </div>

@@ -134,7 +134,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 ref={(el) => {
                   if (el?.complete && el.naturalWidth > 0 && !bannerLoaded) setBannerLoaded(true);
                 }}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_20px_40px_rgba(43,21,50,0.35)] ${bannerLoaded ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_20px_40px_rgba(54,10,25,0.35)] ${bannerLoaded ? "opacity-100" : "opacity-0"}`}
               />
             </div>
           </div>
@@ -270,7 +270,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                       }}
                       className={`w-full text-left px-4 py-2.5 flex items-center gap-2 transition-all ${
                         backgroundTheme === "light"
-                          ? "bg-plum-soft/10 text-plum-soft"
+                          ? "bg-taupe/10 text-taupe"
                           : "text-ink/70 hover:bg-ink/5"
                       }`}
                     >
@@ -284,7 +284,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                       }}
                       className={`w-full text-left px-4 py-2.5 flex items-center gap-2 transition-all border-t border-ink/10 ${
                         backgroundTheme === "dark"
-                          ? "bg-plum-soft/10 text-plum-soft"
+                          ? "bg-taupe/10 text-taupe"
                           : "text-ink/70 hover:bg-ink/5"
                       }`}
                     >
@@ -335,7 +335,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                   }}
                   className={`flex-1 px-2 lg:px-4 py-3 font-semibold transition-all text-xs lg:text-sm ${
                     activeTab === "before"
-                      ? "text-plum-soft border-b-2 border-plum-soft"
+                      ? "text-taupe border-b-2 border-taupe"
                       : "text-ink/70 hover:text-ink"
                   }`}
                 >
@@ -350,7 +350,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                   }}
                   className={`flex-1 px-2 lg:px-4 py-3 font-semibold transition-all text-xs lg:text-sm ${
                     activeTab === "after"
-                      ? "text-plum-soft border-b-2 border-plum-soft"
+                      ? "text-taupe border-b-2 border-taupe"
                       : "text-ink/70 hover:text-ink"
                   }`}
                 >
@@ -370,7 +370,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                       }}
                       className={`w-full text-left px-3 lg:px-4 py-2 lg:py-3 rounded-lg transition-all flex items-center justify-between text-xs lg:text-sm ${
                         expandedJourney === journey.id
-                          ? "text-plum-soft font-semibold"
+                          ? "text-taupe font-semibold"
                           : "text-ink/70 hover:text-ink/90"
                       }`}
                     >
@@ -379,7 +379,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                         <FontAwesomeIcon 
                           icon={faChevronDown} 
                           className={`size-3 transition-transform ${
-                            expandedJourney === journey.id ? "rotate-180 text-plum-soft" : "text-ink/65"
+                            expandedJourney === journey.id ? "rotate-180 text-taupe" : "text-ink/65"
                           }`}
                         />
                       )}
@@ -387,14 +387,14 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
 
                     {/* Accordion Sub-items */}
                     {journey.items && expandedJourney === journey.id && (
-                      <div className="mt-1 lg:mt-2 ml-3 lg:ml-4 space-y-1 border-l-2 border-plum-soft/30 pl-2 lg:pl-3">
+                      <div className="mt-1 lg:mt-2 ml-3 lg:ml-4 space-y-1 border-l-2 border-taupe/30 pl-2 lg:pl-3">
                         {journey.items.map((item) => (
                           <button
                             key={item.id}
                             onClick={() => setSelectedSubItem(item.id)}
                             className={`w-full text-left px-2 lg:px-3 py-1.5 lg:py-2 rounded-lg transition-all text-xs font-medium ${
                               selectedSubItem === item.id
-                                ? "text-plum-soft font-semibold"
+                                ? "text-taupe font-semibold"
                                 : "text-ink/70 hover:text-ink/80"
                             }`}
                           >
@@ -410,10 +410,10 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
 
             {/* Right Main Content Area */}
             <div className="flex-1 overflow-auto relative transition-all duration-300" style={{
-              backgroundColor: backgroundTheme === "light" ? '#f3f4f6' : '#1f2937',
+              backgroundColor: backgroundTheme === "light" ? '#f6f0e7' : '#360a19',
               backgroundImage: backgroundTheme === "light" 
                 ? `radial-gradient(circle, #d4d4d8 0.5px, transparent 0.5px)`
-                : `radial-gradient(circle, #6b7280 0.5px, transparent 0.5px)`,
+                : `radial-gradient(circle, #776560 0.5px, transparent 0.5px)`,
               backgroundSize: '20px 20px',
               backgroundPosition: '0 0'
             }}>
@@ -422,7 +422,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 className="w-full h-full flex items-center justify-center transition-colors duration-300"
                 style={{
                   padding: '16px',
-                  backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#111827'
+                  backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#360a19'
                 }}
               >
                 <iframe
@@ -434,7 +434,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                     border: 'none',
                     transition: 'width 0.3s ease',
                     borderRadius: '8px',
-                    backgroundColor: backgroundTheme === "light" ? '#f9fafb' : '#1f2937'
+                    backgroundColor: backgroundTheme === "light" ? '#fbf7f1' : '#360a19'
                   }}
                   className="h-full"
                 />
@@ -467,7 +467,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
             className="flex-1 w-full h-full flex items-center justify-center transition-colors duration-300"
             style={{
               padding: '16px',
-              backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#111827'
+              backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#360a19'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -480,7 +480,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 border: 'none',
                 transition: 'width 0.3s ease',
                 borderRadius: '8px',
-                backgroundColor: backgroundTheme === "light" ? '#f9fafb' : '#1f2937'
+                backgroundColor: backgroundTheme === "light" ? '#fbf7f1' : '#360a19'
               }}
             />
           </div>
@@ -502,7 +502,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 </svg>
                 Watch
               </button>
-              <button onClick={() => setShowExperienceModal(true)} className="px-5 py-2.5 bg-white text-brand border border-brand/30 font-semibold rounded-full transition-all duration-300 hover:bg-blush flex items-center justify-center gap-2 whitespace-nowrap text-sm" aria-label="Experience">
+              <button onClick={() => setShowExperienceModal(true)} className="px-5 py-2.5 bg-white text-brand border border-brand/30 font-semibold rounded-full transition-all duration-300 hover:bg-cream flex items-center justify-center gap-2 whitespace-nowrap text-sm" aria-label="Experience">
                 <span className="material-symbols-outlined text-sm">pan_tool_alt</span>
                 Experience
               </button>

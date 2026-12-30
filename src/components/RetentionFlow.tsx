@@ -16,7 +16,7 @@ type Band = { id: string; label: string; value: number; d: string };
 
 const SC = {
   before: { label: "Before", color: "#cf8f84", retained: 10, self: 3 as number | null, estimate: false, habit: "need nudges" },
-  after: { label: "After", color: "#3f7561", retained: 37, self: 22 as number | null, estimate: true, habit: "3× daily learning time" },
+  after: { label: "After", color: "#6d6b45", retained: 37, self: 22 as number | null, estimate: true, habit: "3× daily learning time" },
 };
 const TARGET = 25;
 
@@ -131,7 +131,7 @@ export default function RetentionFlow() {
           ))}
 
           {/* Target marker on the Day-7 still-learning node */}
-          <line x1={X1 - 30} x2={X1 + 30} y1={TOP + TARGET * S} y2={TOP + TARGET * S} stroke="#2b1532" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="4 3" />
+          <line x1={X1 - 30} x2={X1 + 30} y1={TOP + TARGET * S} y2={TOP + TARGET * S} stroke="#360a19" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="4 3" />
           <text x={X1 - 36} y={TOP + TARGET * S + 4} textAnchor="end" className="fill-ink/70 text-[13px] font-semibold" style={halo}>Target {TARGET}</text>
 
           {/* Labels (ink text, colour carried by the swatch) */}

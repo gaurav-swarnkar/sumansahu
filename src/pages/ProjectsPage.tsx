@@ -94,11 +94,7 @@ export default function ProjectsPage({
   };
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-canvas">
-      {/* blush + pistachio glows */}
-      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-blush blur-[110px]" />
-      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-pistachio opacity-60 blur-[70px]" />
-      {/* blush + pistachio glows */}
+    <section className="relative min-h-screen w-full overflow-hidden bg-white">
 
       <div className="relative z-10 mx-auto grid min-h-[100dvh] w-full max-w-[1920px] grid-cols-1 grid-rows-[auto_1fr] lg:min-h-screen lg:grid-rows-1 lg:grid-cols-[minmax(360px,32%)_1fr]">
         {/* ---- sidebar nav ---- */}
@@ -108,7 +104,7 @@ export default function ProjectsPage({
             <button
               onClick={() => navigate("/")}
               aria-label="Go to home"
-              className="group flex size-10 shrink-0 items-center justify-center rounded-full bg-blush text-brand transition-colors hover:bg-brand-600 hover:text-white lg:size-12"
+              className="group flex size-10 shrink-0 items-center justify-center rounded-full bg-cream text-brand transition-colors hover:bg-brand-600 hover:text-white lg:size-12"
             >
               <HomeIcon className="size-4 transition-transform duration-300 group-hover:scale-110 lg:size-5" />
             </button>
@@ -119,7 +115,7 @@ export default function ProjectsPage({
               onClick={() => setIsContactOpen(true)}
               aria-label="Contact"
               title="Contact"
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-sm transition-colors hover:bg-blush lg:hidden"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-sm transition-colors hover:bg-cream lg:hidden"
             >
               <FontAwesomeIcon icon={faComment} className="text-base" />
             </button>
@@ -234,7 +230,7 @@ export default function ProjectsPage({
           {project.backgroundVideo && (
             <>
               {/* fill matches the video's own navy, so the whole frame fits on phones */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#03081a] to-[#1c2e65]" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#360a19] to-[#56204a]" />
               <video
                 key={project.id}
                 src={project.backgroundVideo}
@@ -248,7 +244,7 @@ export default function ProjectsPage({
                 style={{ maskImage: "linear-gradient(to bottom, transparent 0%, black 25%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 25%)" }}
               />
               {/* recolours the navy video to plum: swaps the hue, then lifts the blacks to dark plum */}
-              <div className="pointer-events-none absolute inset-0 bg-[#594a5e] mix-blend-color" />
+              <div className="pointer-events-none absolute inset-0 bg-[#5c4a52] mix-blend-color" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-900 to-brand-600 mix-blend-lighten" />
               {/* keeps the title readable over the video */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-brand-900/60 to-transparent" />
@@ -298,7 +294,7 @@ export default function ProjectsPage({
               {/* button pinned to the bottom */}
               <button
                 onClick={() => navigate(`/project/${project.id}`)}
-                className="group flex h-11 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-white text-brand transition-colors hover:bg-blush"
+                className="group flex h-11 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-white text-brand transition-colors hover:bg-cream"
               >
                 <span className="text-[15px] font-semibold leading-none">View Project</span>
                 <ArrowForward className="size-4 shrink-0 transition-transform duration-300 group-hover:-rotate-45" />
@@ -340,7 +336,7 @@ export default function ProjectsPage({
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
               />
               {/* recolours the navy video to plum: swaps the hue, then lifts the blacks to dark plum */}
-              <div className="pointer-events-none absolute inset-0 bg-[#594a5e] mix-blend-color" />
+              <div className="pointer-events-none absolute inset-0 bg-[#5c4a52] mix-blend-color" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-900 to-brand-600 mix-blend-lighten" />
               {/* keeps the title readable over the video */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-brand-900/60 to-transparent" />
@@ -371,7 +367,7 @@ export default function ProjectsPage({
                 <button
                   onClick={() => navigate(`/project/${project.id}`)}
                   aria-label="View Project"
-                  className="group relative mt-1 flex h-14 w-[220px] items-center justify-center gap-3 rounded-full bg-white text-brand transition-all duration-300 hover:bg-blush"
+                  className="group relative mt-1 flex h-14 w-[220px] items-center justify-center gap-3 rounded-full bg-white text-brand transition-all duration-300 hover:bg-cream"
                 >
                   <span className="text-lg font-semibold leading-none tracking-tight">
                     View Project
