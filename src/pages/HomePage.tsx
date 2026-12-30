@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import ConnectButton from "../components/ConnectButton";
 import HeroPortrait from "../components/HeroPortrait";
-import { PurplePanelAmbient } from "../components/HeroAmbient";
 import { useSplitVariants } from "../lib/transitions";
 
 function ArrowForward({ className = "" }: { className?: string }) {
@@ -61,9 +60,9 @@ export default function HomePage() {
 
   return (
     <section className="relative flex h-screen w-full flex-col overflow-hidden bg-night">
-      {/* DESKTOP: copy on the left, portrait panel on the right */}
-      <div className="relative z-10 hidden h-full w-full grid-cols-[1.5fr_1fr] lg:grid">
-        <motion.div variants={split.left} className="relative flex flex-col justify-center pl-[74px] pr-16">
+      {/* DESKTOP: copy on the left, portrait on the right */}
+      <div className="relative z-10 hidden h-full w-full grid-cols-[1.08fr_1fr] lg:grid">
+        <motion.div variants={split.left} className="relative flex flex-col justify-center pl-[74px]">
           <Wordmark className="absolute left-[74px] top-12 text-[26px]" />
           <Headline className="max-w-[900px] text-[clamp(24px,4vw,70px)] leading-tight" />
           <div className="mt-10 flex items-center gap-10">
@@ -72,14 +71,9 @@ export default function HomePage() {
           </div>
         </motion.div>
 
-        {/* right image panel */}
-        <motion.div variants={split.right}
-          className="relative h-full w-full midnight-wash"
-        >
-          <div className="absolute right-0 top-0 h-full w-full midnight-wash" />
-          <PurplePanelAmbient />
-          <div className="absolute right-[21%] top-[7%] h-[86%] w-[80%] border-4 border-white" />
-          <HeroPortrait className="absolute bottom-0 right-[24%] h-[100%] w-auto object-contain drop-shadow-2xl" />
+        {/* portrait, straight on the page background */}
+        <motion.div variants={split.right} className="relative flex min-h-0 min-w-0 items-center justify-center py-10 pr-10">
+          <HeroPortrait className="h-full max-h-[min(100%,860px)] w-full object-contain" />
         </motion.div>
       </div>
 
@@ -92,7 +86,7 @@ export default function HomePage() {
           <Headline className="mt-[5vh] text-center text-[clamp(28px,9vw,44px)] leading-snug" />
         </motion.div>
         <motion.div variants={split.right} className="relative flex min-h-0 w-full flex-1 items-center justify-center pb-24">
-          <HeroPortrait className="h-auto max-h-full w-full object-contain drop-shadow-2xl" />
+          <HeroPortrait className="h-auto max-h-full w-full object-contain" />
         </motion.div>
       </div>
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-ink/10 bg-surface p-4 lg:hidden">

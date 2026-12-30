@@ -131,15 +131,6 @@
   font: 500 max(calc(14 * var(--m)), calc(18 * var(--u))) / 1.3333 var(--font-lt-text);
 }
 
-/* Watercolour wash: indigo at the top running into twilight and blush red */
-@utility midnight-wash {
-  background-color: #1a1b45;
-  background-image:
-    radial-gradient(75% 55% at 100% 100%, rgb(214 95 92 / 0.95) 0%, transparent 75%),
-    radial-gradient(70% 50% at 0% 85%, rgb(135 74 87 / 0.9) 0%, transparent 75%),
-    linear-gradient(170deg, #071238 0%, #1f1d48 45%, #6a3552 100%);
-}
-
 /* Cards sit one step above the dark page and get a fine edge */
 .on-dark .bg-surface:is(.rounded-lg, .rounded-xl, .rounded-2xl) {
   outline: 1px solid rgb(240 138 133 / 0.16);
