@@ -63,6 +63,7 @@ sumansahu/
 │   │
 │   ├── lib/                   HELPER CODE (no visible UI)
 │   │   ├── pageReady.ts           Project loader timing (how long it shows)
+│   │   ├── sectionPaging.ts       One scroll = one slide (LetsTransport, desktop)
 │   │   ├── transitions.ts         Page and panel animations
 │   │   ├── analytics.ts           Visitor tracking for the admin dashboard
 │   │   ├── adminTypes.ts          Data types used by analytics

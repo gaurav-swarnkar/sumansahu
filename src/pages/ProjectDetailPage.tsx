@@ -5,6 +5,7 @@ import { useParams, useNavigate, useLocation } from "react-router-dom";
 import ProjectContent from "../components/ProjectContent";
 import ProjectLoader from "../components/ProjectLoader";
 import { PageReadyContext, useProjectLoader } from "../lib/pageReady";
+import { useSectionPaging } from "../lib/sectionPaging";
 import { useSplitVariants } from "../lib/transitions";
 
 
@@ -102,7 +103,17 @@ export default function ProjectDetailPage() {
   };
   const MOBILE_TABS_OFFSET = 64; // height of the sticky tab bar + breathing room
 
+  const isPresentation = !!project?.presentation;
+  const glideTo = useSectionPaging(contentPanelRef, isPresentation && ready, (index) => {
+    setActiveContent(index);
+    clickLockUntil.current = Date.now() + 1000;
+  });
+
   const scrollToSection = (index: number) => {
+    if (isPresentation && panelScrolls()) {
+      glideTo(index);
+      return;
+    }
     setActiveContent(index);
     clickLockUntil.current = Date.now() + 1000;
     const sectionId = sectionIds[index];
@@ -272,7 +283,10 @@ export default function ProjectDetailPage() {
         <motion.div variants={split.right} 
           ref={contentPanelRef}
           onScroll={handleScroll}
-          className="relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-gray-100/50"
+          className={`relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-gray-100/50 ${
+            // tablets: a swipe also lands on one slide at a time
+            isPresentation ? "lg:pointer-coarse:snap-y lg:pointer-coarse:snap-mandatory" : ""
+          }`}
         >
           <PageReadyContext.Provider value={ready}>
           <ProjectContent

@@ -66,7 +66,7 @@ const gutter = "px-5 min-[672px]:px-10 lg:px-[calc(80*var(--x))]";
 
 function Slide({ id, label, className = "bg-white text-lt-ink", children }: { id: string; label: string; className?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-label={label} className={`relative scroll-mt-14 overflow-hidden lg:scroll-mt-0 lg:min-h-[calc(810*var(--y))] ${className}`}>
+    <section id={id} aria-label={label} className={`relative scroll-mt-14 snap-start snap-always overflow-hidden lg:scroll-mt-0 lg:min-h-[calc(810*var(--y))] ${className}`}>
       {children}
     </section>
   );
