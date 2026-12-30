@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, useEffect, type ReactNode } from "react";
 import HomePage from "./pages/HomePage";
@@ -7,7 +7,6 @@ import ProjectDetailPage from "./pages/ProjectDetailPage";
 import AboutPage from "./pages/AboutPage";
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
-import IntroductionModal from "./components/IntroductionModal";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { initializeAnalytics, trackVisitor } from "./lib/analytics";
 import { pageVariants } from "./lib/transitions";
@@ -16,7 +15,7 @@ import { pageVariants } from "./lib/transitions";
  * ROUTES: every address on the site and the page file it shows.
  *
  *   /                      → pages/HomePage.tsx
- *   /portfolio             → pages/HomePage.tsx + introduction pop-up
+ *   /portfolio             → sends visitors to / for now (its own page comes later)
  *   /projects              → pages/ProjectsPage.tsx
  *   /project/:projectId    → pages/ProjectDetailPage.tsx  (content from pages/projects/)
  *   /about                 → pages/AboutPage.tsx
@@ -33,16 +32,6 @@ function Animated({ children }: { children: ReactNode }) {
   );
 }
 
-function HomeWithIntroduction() {
-  const [isIntroductionOpen, setIsIntroductionOpen] = useState(true);
-  return (
-    <>
-      <HomePage />
-      <IntroductionModal isOpen={isIntroductionOpen} onClose={() => setIsIntroductionOpen(false)} />
-    </>
-  );
-}
-
 function SiteRoutes() {
   const location = useLocation();
   const [active, setActive] = useState(0);
@@ -51,7 +40,7 @@ function SiteRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Animated><HomePage /></Animated>} />
-        <Route path="/portfolio" element={<Animated><HomeWithIntroduction /></Animated>} />
+        <Route path="/portfolio" element={<Navigate to="/" replace />} />
         <Route
           path="/projects"
           element={

@@ -47,7 +47,7 @@ sumansahu/
 │   │   ├── HScroll.tsx            Sideways scroller with a visible bar, ‹ › buttons and drag (journey map, user flow)
 │   │   ├── ProjectMockups.tsx     Illustrated mockups drawn in code (Projects page, banners)
 │   │   ├── ConnectButton.tsx      "Let's connect" button and contact drawer
-│   │   ├── IntroductionModal.tsx  Intro pop-up on /portfolio
+│   │   ├── IntroductionModal.tsx  Intro pop-up, not used right now
 │   │   ├── JourneyCarousel.tsx    Video carousel on the About page
 │   │   ├── HeroPortrait.tsx       Home page portrait: transparent looping video (still image only if it fails)
 │   │   └── ProtectedRoute.tsx     Keeps the admin dashboard behind the login
