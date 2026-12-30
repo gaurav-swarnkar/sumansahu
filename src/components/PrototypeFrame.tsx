@@ -27,7 +27,7 @@ export default function PrototypeFrame({ page, title, interactive = false, class
   return (
     <div
       ref={box}
-      className={`relative w-full overflow-hidden rounded-2xl bg-[#122048] shadow-sm ring-1 ring-ink/5 ${className}`}
+      className={`relative w-full overflow-hidden rounded-2xl bg-[#fff6f1] shadow-sm ring-1 ring-ink/5 ${className}`}
       style={{ aspectRatio: `${DESIGN_W} / ${DESIGN_H}` }}
     >
       {!loaded && <div className="skeleton-shimmer-light absolute inset-0" aria-hidden="true" />}

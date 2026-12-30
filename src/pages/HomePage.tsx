@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ConnectButton from "../components/ConnectButton";
 import HeroScene from "../components/HeroScene";
-import { brightHome, useBrightColours } from "../lib/theme";
 import { useSplitVariants } from "../lib/transitions";
 
 function ArrowForward({ className = "" }: { className?: string }) {
@@ -48,7 +47,7 @@ function ConnectPill({ onClick }: { onClick: () => void }) {
 
 function Headline({ className = "" }: { className?: string }) {
   return (
-    <h1 className={`font-semibold text-ink-soft ${className}`}>
+    <h1 className={`font-semibold text-ink ${className}`}>
       Designing Intelligent <span className="text-rose">Product Experiences</span>
     </h1>
   );
@@ -82,12 +81,11 @@ function TertiaryCta({ label, onClick, className = "" }: { label: string; onClic
 
 export default function HomePage() {
   const navigate = useNavigate();
-  useBrightColours(brightHome);
   const split = useSplitVariants();
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <section className="relative flex h-screen w-full flex-col overflow-hidden bg-night">
+    <section className="relative flex h-screen w-full flex-col overflow-hidden bg-page">
       {/* Top row: the name as a plain wordmark, and the contact button on the same line */}
       <motion.header
         variants={fade}
@@ -109,7 +107,7 @@ export default function HomePage() {
 
         {/* 3D scene, straight on the page background */}
         <motion.div variants={split.right} className="relative flex min-h-0 min-w-0 items-center justify-center py-10 pr-10">
-          <HeroScene theme={brightHome ? "light" : "dark"} className="h-full max-h-[860px] w-full" />
+          <HeroScene className="h-full max-h-[860px] w-full" />
         </motion.div>
       </div>
 
@@ -121,7 +119,7 @@ export default function HomePage() {
           <Headline className="mt-[5vh] text-center text-[clamp(28px,9vw,44px)] leading-snug" />
         </motion.div>
         <motion.div variants={split.right} className="relative flex min-h-0 w-full flex-1 items-center justify-center pb-24">
-          <HeroScene theme={brightHome ? "light" : "dark"} className="h-full w-full" />
+          <HeroScene className="h-full w-full" />
         </motion.div>
       </div>
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-ink/10 bg-surface p-4 lg:hidden">

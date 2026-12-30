@@ -13,7 +13,7 @@ export default function ProjectLoader({ projectId }: { projectId: string }) {
   return (
     <motion.div
       role="status"
-      className={`fixed inset-0 z-20 flex items-center justify-center max-lg:z-[60] lg:absolute lg:pl-[var(--menu-open)] ${isTransport ? "bg-lt-ink text-lt-subtle" : "bg-surface text-ink/70"}`}
+      className={`fixed inset-0 z-20 flex items-center justify-center max-lg:z-[60] lg:absolute lg:pl-[var(--menu-open)] ${isTransport ? "bg-lt-ink text-lt-subtle" : "bg-white text-ink/70"}`}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >

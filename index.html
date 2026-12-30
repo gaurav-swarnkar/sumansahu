@@ -6,16 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><!-- figma:title --></title>
     <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
-    <!-- Right background from the very first paint. Same colours as --color-night in src/styles/index.css -->
+    <!-- Page colour from the very first paint. Same as --color-page in src/styles/index.css -->
     <style>
-      html { background: #040d2d; }
-      html.theme-light { background: #fff6f1; }
+      html { background: #fff6f1; }
     </style>
-    <script>
-      if (new URLSearchParams(location.search).get("theme") === "light" && !/\/(projects?|about|workshop)(\/|$)/.test(location.pathname)) {
-        document.documentElement.classList.add("theme-light");
-      }
-    </script>
     <!-- figma:head-end -->
   </head>
   <body>

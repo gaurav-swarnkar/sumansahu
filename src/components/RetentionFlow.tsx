@@ -15,8 +15,8 @@ type Key = "before" | "after";
 type Band = { id: string; label: string; value: number; d: string };
 
 const SC = {
-  before: { label: "Before", color: "#c9605c", retained: 10, self: 3 as number | null, estimate: false, habit: "need nudges" },
-  after: { label: "After", color: "#6b78b0", retained: 37, self: 22 as number | null, estimate: true, habit: "3× daily learning time" },
+  before: { label: "Before", color: "#e0857c", retained: 10, self: 3 as number | null, estimate: false, habit: "need nudges" },
+  after: { label: "After", color: "#4f7a5a", retained: 37, self: 22 as number | null, estimate: true, habit: "3× daily learning time" },
 };
 const TARGET = 25;
 
@@ -68,7 +68,7 @@ export default function RetentionFlow() {
         ? `Before: of 100 students, ${SC.before.retained} were still learning on Day 7 and only ${SC.before.self} kept going without a nudge.`
         : `After: of 100 students, ${SC.after.retained} were still learning on Day 7 (target ${TARGET}), with 3× the daily learning time. Est. ${SC.after.self} kept going without a nudge.`;
 
-  const halo = { paintOrder: "stroke" as const, stroke: "#0d1a40", strokeWidth: 5, strokeLinejoin: "round" as const };
+  const halo = { paintOrder: "stroke" as const, stroke: "#fff", strokeWidth: 5, strokeLinejoin: "round" as const };
   const swatch = (k: Key, x: number, y: number) => <rect x={x} y={y - 9} width={10} height={10} rx={2} fill={SC[k].color} />;
 
   // Stacked label lines, one per visible scenario
@@ -81,7 +81,7 @@ export default function RetentionFlow() {
     ));
 
   return (
-    <div className="rounded-2xl bg-surface p-5 shadow-sm ring-1 ring-ink/5 sm:p-6">
+    <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/5 sm:p-6">
       <fieldset className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <legend className="sr-only">Show scenarios</legend>
         <span className="text-sm font-medium text-ink/70">Show</span>
@@ -114,7 +114,7 @@ export default function RetentionFlow() {
                 const hot = hover?.k === k && hover.b.id === b.id;
                 return (
                   <g key={b.id}>
-                    {both && k === "before" && <path d={b.d} fill="#0d1a40" />}
+                    {both && k === "before" && <path d={b.d} fill="#fff" />}
                     <path d={b.d} fill={SC[k].color}
                       fillOpacity={hot ? 0.85 : !both ? 0.65 : k === "before" ? 0.6 : 0.3}
                       style={{ cursor: "pointer", transition: "fill-opacity .25s" }}
@@ -131,7 +131,7 @@ export default function RetentionFlow() {
           ))}
 
           {/* Target marker on the Day-7 still-learning node */}
-          <line x1={X1 - 30} x2={X1 + 30} y1={TOP + TARGET * S} y2={TOP + TARGET * S} stroke="#fbeae8" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="4 3" />
+          <line x1={X1 - 30} x2={X1 + 30} y1={TOP + TARGET * S} y2={TOP + TARGET * S} stroke="#2b2b30" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="4 3" />
           <text x={X1 - 36} y={TOP + TARGET * S + 4} textAnchor="end" className="fill-ink/70 text-[13px] font-semibold" style={halo}>Target {TARGET}</text>
 
           {/* Labels (ink text, colour carried by the swatch) */}

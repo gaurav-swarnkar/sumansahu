@@ -61,14 +61,13 @@ sumansahu/
 │   │   ├── pageReady.ts           Project loader timing (how long it shows)
 │   │   ├── sectionPaging.ts       One scroll = one slide (LetsTransport, desktop)
 │   │   ├── transitions.ts         Page and panel animations
-│   │   ├── theme.ts               Bright home page (?theme=light); its colours are .theme-light in styles/index.css
 │   │   ├── visits.ts              Reports opened /portfolio?s=…&org=…&v=… links to workshop.sumansahu.in
 │   │   └── mediaSkeleton.ts       Shimmer on every image/video until it loads (add data-no-skeleton to skip one)
 │   │
 │   └── assets/                ALL IMAGES AND VIDEOS
 │       ├── images/
 │       │   ├── common/            Used on several pages (suman-sahu.png profile photo)
-│       │   ├── home/              desk-scene-still.webp and -light.webp (shown while the 3D scene loads)
+│       │   ├── home/              desk-scene-still-light.webp (shown while the 3D scene loads)
 │       │   ├── about/             college.png, design-thinking.png
 │       │   └── projects/
 │       │       ├── study-planner/     banner.webp, personas, students, learners

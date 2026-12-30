@@ -123,7 +123,7 @@ const NODE_W = 140, COL = 168, PAD = 10, TOP = 64;
 const ROW_Y = [TOP + 44, TOP + 168, TOP + 292, TOP + 372]; // row centres; row 3 is the loop lane
 const H: Record<Kind, number> = { start: 52, end: 52, screen: 72, action: 72, system: 72, decision: 60, drop: 60 };
 const cx = (c: number) => PAD + c * COL + NODE_W / 2;
-const BRAND = "#e0625d", LINE = "#4d578c", MUTED = "#b3a3b8";
+const BRAND = "#b93a36", LINE = "#cfc8c5", MUTED = "#66666b";
 
 type Pt = [number, number];
 function roundedPath(pts: Pt[], r = 10) {
@@ -157,18 +157,18 @@ function NodeBox({ n, tone }: { n: Node; tone: Key }) {
     case "end": {
       const strong = n.kind === "end" || tone === "new";
       return (
-        <div style={style} className={`${base} items-center rounded-full text-center font-medium ${strong ? "bg-brand text-white" : "bg-brand-700 text-white"}`}>
+        <div style={style} className={`${base} items-center rounded-full text-center font-medium ${strong ? "bg-brand text-white" : "bg-ink-soft text-white"}`}>
           {n.text}
         </div>
       );
     }
     case "screen":
-      return <div style={style} className={`${base} rounded-xl bg-surface text-ink ring-1 ring-cream`}>{eyebrow("Screen")}{n.text}</div>;
+      return <div style={style} className={`${base} rounded-xl bg-white text-ink ring-1 ring-cream`}>{eyebrow("Screen")}{n.text}</div>;
     case "action":
       return <div style={style} className={`${base} rounded-xl bg-canvas text-ink-soft`}>{eyebrow("Student")}{n.text}</div>;
     case "system":
       return tone === "new"
-        ? <div style={style} className={`${base} rounded-xl bg-brand/10 text-rose`}>{eyebrow("Notsi", "text-rose")}{n.text}</div>
+        ? <div style={style} className={`${base} rounded-xl bg-brand/10 text-brand-800`}>{eyebrow("Notsi", "text-brand")}{n.text}</div>
         : <div style={style} className={`${base} rounded-xl bg-canvas text-ink-soft`}>{eyebrow("App")}{n.text}</div>;
     case "decision":
       return (
@@ -179,7 +179,7 @@ function NodeBox({ n, tone }: { n: Node; tone: Key }) {
       );
     case "drop":
       return (
-        <div style={style} className={`${base} items-center rounded-xl border border-dashed border-muted/60 bg-surface text-center text-muted`}>
+        <div style={style} className={`${base} items-center rounded-xl border border-dashed border-muted/60 bg-white text-center text-muted`}>
           <span className="mb-0.5 text-[10px] font-medium uppercase tracking-wide">✕ Drop-off</span>
           {n.text}
         </div>
@@ -200,12 +200,12 @@ export default function UserFlow() {
   const HEIGHT = (usesLane ? ROW_Y[3] : ROW_Y[maxRow] + 36) + 24;
 
   return (
-    <div className="rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
+    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="tablist" aria-label="User flow" className="inline-flex rounded-full bg-canvas p-1">
           {ORDER.map((k) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${tab === k ? "bg-surface text-rose shadow-sm ring-1 ring-ink/5" : "text-muted hover:text-ink"}`}>
+              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${tab === k ? "bg-white text-brand-700 shadow-sm ring-1 ring-ink/5" : "text-muted hover:text-ink"}`}>
               {FLOWS[k].label}
             </button>
           ))}
@@ -214,7 +214,7 @@ export default function UserFlow() {
           {F.stats.map((s) => (
             <div key={s.label} className="flex items-baseline gap-1.5 rounded-full bg-canvas px-3 py-1 text-xs text-muted">
               <dt className="sr-only">{s.label}</dt>
-              <dd className={`text-sm font-semibold ${tab === "new" ? "text-rose" : "text-ink"}`}>{s.value}</dd>
+              <dd className={`text-sm font-semibold ${tab === "new" ? "text-brand-700" : "text-ink"}`}>{s.value}</dd>
               <span aria-hidden="true">{s.label}</span>
             </div>
           ))}
@@ -232,9 +232,9 @@ export default function UserFlow() {
             {F.phases.map((p, i) => {
               const left = cx(p.from) - NODE_W / 2 - 8, width = (p.to - p.from) * COL + NODE_W + 16;
               return (
-                <div key={p.name} className={`absolute top-0 bottom-0 rounded-2xl ${i % 2 === 0 ? "bg-[#122048]" : ""}`} style={{ left, width }}>
+                <div key={p.name} className={`absolute top-0 bottom-0 rounded-2xl ${i % 2 === 0 ? "bg-[#fff6f1]" : ""}`} style={{ left, width }}>
                   <p className="px-3 pt-3 text-[11px] font-medium uppercase tracking-wide text-muted">
-                    <span className="mr-1.5 font-semibold text-rose">{String(i + 1).padStart(2, "0")}</span>{p.name}
+                    <span className="mr-1.5 font-semibold text-brand">{String(i + 1).padStart(2, "0")}</span>{p.name}
                   </p>
                 </div>
               );
@@ -267,7 +267,7 @@ export default function UserFlow() {
               const vertical = x0 === x1;
               const style = vertical ? { left: x0 + 6, top: (y0 + y1) / 2 - 9 } : { left: (x0 + x1) / 2, top: y0 - 22, transform: "translateX(-50%)" };
               return (
-                <span key={e.a + e.b + "l"} style={style} className="absolute whitespace-nowrap rounded-full bg-surface px-1.5 text-[10px] font-medium text-muted ring-1 ring-cream">
+                <span key={e.a + e.b + "l"} style={style} className="absolute whitespace-nowrap rounded-full bg-white px-1.5 text-[10px] font-medium text-muted ring-1 ring-cream">
                   {e.label}
                 </span>
               );
@@ -286,7 +286,7 @@ export default function UserFlow() {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
-        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded bg-surface ring-1 ring-cream" />Screen</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded bg-white ring-1 ring-cream" />Screen</span>
         <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded bg-canvas ring-1 ring-ink/5" />Student action</span>
         {tab === "new" && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 rounded bg-brand/15" />Notsi</span>}
         <span className="inline-flex items-center gap-1.5"><span className="h-3 w-5 bg-cream" style={{ clipPath: "polygon(4px 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 4px 100%, 0 50%)" }} />Decision</span>

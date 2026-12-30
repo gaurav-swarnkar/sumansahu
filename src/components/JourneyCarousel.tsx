@@ -98,7 +98,7 @@ export default function JourneyCarousel() {
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-surface">
+    <div className="relative h-full w-full overflow-hidden bg-white">
       {/* Video backdrop */}
       <video
         ref={videoRef}
@@ -117,7 +117,7 @@ export default function JourneyCarousel() {
       </video>
 
       {/* scrims for text readability over video */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-surface/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/70 to-transparent" />
 
       {/* Header: progress bars and controls inline */}
       <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-6 sm:p-8">
@@ -191,7 +191,7 @@ export default function JourneyCarousel() {
           onMouseEnter={() => setIsPlaying(false)}
           onMouseLeave={() => setIsPlaying(true)}
         >
-          <div className="w-fit space-y-3 rounded-lg bg-surface/80 px-6 py-4">
+          <div className="w-fit space-y-3 rounded-lg bg-white/80 px-6 py-4">
             <h3 className="inline-block border-b-4 border-brand pb-2 text-[clamp(24px,3vw,40px)] font-semibold leading-tight text-ink drop-shadow-lg">
               {slide.year}
             </h3>

@@ -134,7 +134,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 ref={(el) => {
                   if (el?.complete && el.naturalWidth > 0 && !bannerLoaded) setBannerLoaded(true);
                 }}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_20px_40px_rgba(2,7,23,0.35)] ${bannerLoaded ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_20px_40px_rgba(43,43,48,0.35)] ${bannerLoaded ? "opacity-100" : "opacity-0"}`}
               />
             </div>
           </div>
@@ -203,9 +203,9 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
 
       {/* Experience Modal */}
       {showExperienceModal && (
-        <div className={`${isFullscreen ? 'hidden' : 'fixed'} inset-0 bg-surface/95 backdrop-blur-sm z-50 flex flex-col`} onClick={() => !isFullscreen && setShowExperienceModal(false)}>
+        <div className={`${isFullscreen ? 'hidden' : 'fixed'} inset-0 bg-white/95 backdrop-blur-sm z-50 flex flex-col`} onClick={() => !isFullscreen && setShowExperienceModal(false)}>
           {/* Slim Header - 72px */}
-          <div className="flex items-center justify-between px-8 py-3 border-b border-ink/10 h-18 bg-surface" onClick={(e) => e.stopPropagation()}>
+          <div className="flex items-center justify-between px-8 py-3 border-b border-ink/10 h-18 bg-white" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-4">
               {/* Back Button */}
               <button
@@ -262,7 +262,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 </button>
                 {/* Theme Dropdown Menu */}
                 {showThemeMenu && (
-                  <div className="absolute right-0 mt-2 bg-surface border border-ink/10 rounded-lg shadow-lg z-50 min-w-max">
+                  <div className="absolute right-0 mt-2 bg-white border border-ink/10 rounded-lg shadow-lg z-50 min-w-max">
                     <button
                       onClick={() => {
                         setBackgroundTheme("light");
@@ -317,15 +317,15 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
           <div className="flex flex-1 overflow-hidden" onClick={(e) => e.stopPropagation()}>
             {/* Left Panel - Journey Navigation with Dot Matrix Background */}
             <div className={`${isSidePanelCollapsed ? 'w-0' : 'w-48 lg:w-72'} bg-canvas border-r border-ink/10 overflow-y-auto relative transition-all duration-300`} style={{
-              backgroundImage: `radial-gradient(circle, #2c3766 0.5px, transparent 0.5px)`,
+              backgroundImage: `radial-gradient(circle, #d4d4d8 0.5px, transparent 0.5px)`,
               backgroundSize: '20px 20px',
               backgroundPosition: '0 0'
             }}>
               {/* Overlay for better readability */}
-              <div className="absolute inset-0 bg-surface/70 pointer-events-none"></div>
+              <div className="absolute inset-0 bg-white/70 pointer-events-none"></div>
               
               {/* Before/After Tabs */}
-              <div className="flex border-b border-ink/10 sticky top-0 bg-surface/95 backdrop-blur z-10">
+              <div className="flex border-b border-ink/10 sticky top-0 bg-white/95 backdrop-blur z-10">
                 <button
                   onClick={() => {
                     setActiveTab("before");
@@ -410,10 +410,10 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
 
             {/* Right Main Content Area */}
             <div className="flex-1 overflow-auto relative transition-all duration-300" style={{
-              backgroundColor: backgroundTheme === "light" ? '#0d1a40' : '#fbeae8',
+              backgroundColor: backgroundTheme === "light" ? '#fdf0ea' : '#2b2b30',
               backgroundImage: backgroundTheme === "light" 
-                ? `radial-gradient(circle, #2c3766 0.5px, transparent 0.5px)`
-                : `radial-gradient(circle, #b3a3b8 0.5px, transparent 0.5px)`,
+                ? `radial-gradient(circle, #d4d4d8 0.5px, transparent 0.5px)`
+                : `radial-gradient(circle, #66666b 0.5px, transparent 0.5px)`,
               backgroundSize: '20px 20px',
               backgroundPosition: '0 0'
             }}>
@@ -422,7 +422,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 className="w-full h-full flex items-center justify-center transition-colors duration-300"
                 style={{
                   padding: '16px',
-                  backgroundColor: backgroundTheme === "light" ? '#1c2a58' : '#fbeae8'
+                  backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#2b2b30'
                 }}
               >
                 <iframe
@@ -434,7 +434,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                     border: 'none',
                     transition: 'width 0.3s ease',
                     borderRadius: '8px',
-                    backgroundColor: backgroundTheme === "light" ? '#122048' : '#fbeae8'
+                    backgroundColor: backgroundTheme === "light" ? '#fff6f1' : '#2b2b30'
                   }}
                   className="h-full"
                 />
@@ -467,7 +467,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
             className="flex-1 w-full h-full flex items-center justify-center transition-colors duration-300"
             style={{
               padding: '16px',
-              backgroundColor: backgroundTheme === "light" ? '#1c2a58' : '#fbeae8'
+              backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#2b2b30'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -480,7 +480,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 border: 'none',
                 transition: 'width 0.3s ease',
                 borderRadius: '8px',
-                backgroundColor: backgroundTheme === "light" ? '#122048' : '#fbeae8'
+                backgroundColor: backgroundTheme === "light" ? '#fff6f1' : '#2b2b30'
               }}
             />
           </div>
@@ -494,7 +494,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
       </div>
 
       {/* ===== ACTIONS ROW (under the banner) ===== */}
-      <div className="border-b border-ink/5 bg-surface px-4 py-3 lg:px-7">
+      <div className="border-b border-ink/5 bg-white px-4 py-3 lg:px-7">
             <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-3">
               <button onClick={() => setShowVideoModal(true)} className="px-5 py-2.5 bg-brand text-white font-semibold rounded-full transition-all duration-300 hover:bg-brand-600 flex items-center justify-center gap-2 whitespace-nowrap text-sm" aria-label="Play">
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -502,7 +502,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 </svg>
                 Watch
               </button>
-              <button onClick={() => setShowExperienceModal(true)} className="px-5 py-2.5 bg-transparent text-rose border border-brand font-semibold rounded-full transition-all duration-300 hover:bg-brand hover:text-white flex items-center justify-center gap-2 whitespace-nowrap text-sm" aria-label="Experience">
+              <button onClick={() => setShowExperienceModal(true)} className="px-5 py-2.5 bg-white text-brand border border-brand/30 font-semibold rounded-full transition-all duration-300 hover:bg-cream flex items-center justify-center gap-2 whitespace-nowrap text-sm" aria-label="Experience">
                 <span className="material-symbols-outlined text-sm">pan_tool_alt</span>
                 Experience
               </button>
