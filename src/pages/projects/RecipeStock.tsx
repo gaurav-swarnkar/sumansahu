@@ -53,18 +53,18 @@ import imgRestaurantHall from "../../assets/images/projects/recipe-stock/restaur
 /* ================================================================== */
 
 const C = {
-  brand: "#673260",
-  brand800: "#4a1024",
-  brand900: "#360a19",
-  taupe: "#857062",
-  taupeLight: "#bfa99a",
-  cream: "#f3e9dc",
-  ink: "#360a19",
-  muted: "#776560",
-  paper: "#fdfbf8",
-  tomato: "#b64a54",
-  saffron: "#d3a368",
-  basil: "#6d6b45",
+  brand: "#c23f3c",
+  brand800: "#5c2c42",
+  brand900: "#7a3a4e",
+  taupe: "#4d578c",
+  taupeLight: "#8a5a72",
+  cream: "#2c3766",
+  ink: "#fbeae8",
+  muted: "#b3a3b8",
+  paper: "#122048",
+  tomato: "#d9544f",
+  saffron: "#c6a26a",
+  basil: "#6b78b0",
 };
 
 /** Section opener, matching the other case studies: plain title + optional lead statement. */
@@ -95,12 +95,12 @@ function Body({ children }: { children: ReactNode }) {
 }
 
 function Hl({ children }: { children: ReactNode }) {
-  return <span className="text-brand">{children}</span>;
+  return <span className="text-rose">{children}</span>;
 }
 
 /** Paper receipt with perforated top and bottom edges. */
 function Receipt({ children, className = "", tone = "paper" }: { children: ReactNode; className?: string; tone?: "paper" | "dark" }) {
-  const bg = tone === "dark" ? C.ink : C.paper;
+  const bg = tone === "dark" ? C.brand800 : C.paper;
   const edge = `radial-gradient(circle at 8px 0, transparent 6px, ${bg} 6.5px)`;
   return (
     <div className={`relative ${className}`}>
@@ -125,21 +125,21 @@ function Leader({ label, value, strong = false, muted = false }: { label: ReactN
 }
 
 function Sticky({ children, tone = "yellow", rotate = 0 }: { children: ReactNode; tone?: "yellow" | "lilac" | "mint" | "peach"; rotate?: number }) {
-  const tones = { yellow: "bg-[#f5e8d6]", lilac: "bg-[#eedfe9]", mint: "bg-[#e4dacf]", peach: "bg-[#f0dcd9]" };
+  const tones = { yellow: "bg-[#3a3040]", lilac: "bg-[#3d2650]", mint: "bg-[#22316a]", peach: "bg-[#4a2040]" };
   return (
-    <div className={`${tones[tone]} p-4 text-sm leading-snug text-ink shadow-[0_6px_14px_rgba(54,10,25,0.12)]`} style={{ transform: `rotate(${rotate}deg)` }}>
+    <div className={`${tones[tone]} p-4 text-sm leading-snug text-ink shadow-[0_6px_14px_rgba(2,7,23,0.12)]`} style={{ transform: `rotate(${rotate}deg)` }}>
       {children}
     </div>
   );
 }
 
 function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-ink/10 bg-white p-6 ${className}`}>{children}</div>;
+  return <div className={`rounded-xl border border-ink/10 bg-surface p-6 ${className}`}>{children}</div>;
 }
 
 function Disclaimer() {
   return (
-    <p className="rounded-xl bg-white/70 px-4 py-3 text-sm text-ink/70 ring-1 ring-ink/5">
+    <p className="rounded-xl bg-surface/70 px-4 py-3 text-sm text-ink/70 ring-1 ring-ink/5">
       <strong>Note:</strong> The statistics in this case study are assumed and proportional for illustration. They do not represent real organisational data.
     </p>
   );
@@ -169,8 +169,8 @@ function Face({ id, size = 40, className = "" }: { id: string; size?: number; cl
 function AtAGlance() {
   return (
     <div className="grid gap-3 md:grid-cols-4 md:grid-rows-[auto_auto]">
-      <div className="rounded-xl bg-ink p-6 text-white md:col-span-2 md:row-span-2">
-        <Label><span className="text-white/50">The brief</span></Label>
+      <div className="rounded-xl bg-brand-800 p-6 text-white md:col-span-2 md:row-span-2">
+        <Label><span className="text-white/75">The brief</span></Label>
         <p className="mt-3 text-xl font-semibold leading-snug">
           Turn the stock manager's two-hour nightly count into a few minutes of checking, using data the restaurant already has: its bills.
         </p>
@@ -178,7 +178,7 @@ function AtAGlance() {
           <img src={sumansahuImage} alt="Suman Sahu" className="size-14 rounded-full border-2 border-white/30 object-cover" />
           <div>
             <p className="font-semibold">Suman Sahu</p>
-            <p className="text-sm text-white/60">Lead UX Designer · end-to-end owner of the experience</p>
+            <p className="text-sm text-white/80">Lead UX Designer · end-to-end owner of the experience</p>
           </div>
         </div>
       </div>
@@ -188,7 +188,7 @@ function AtAGlance() {
         { k: "Surfaces", v: "4", s: "Chef recipes · bill scan · verify · owner report" },
         { k: "Pilot", v: "64 outlets", s: "QSR, casual and fine dining" },
       ].map((c) => (
-        <div key={c.k} className="rounded-xl border border-ink/10 bg-white p-5">
+        <div key={c.k} className="rounded-xl border border-ink/10 bg-surface p-5">
           <Label>{c.k}</Label>
           <p className="mt-2 text-2xl font-bold text-ink">{c.v}</p>
           <p className="text-xs text-ink/70">{c.s}</p>
@@ -214,7 +214,7 @@ function NightShift() {
           <div className="grid gap-4 md:grid-cols-[180px_1fr] md:items-center">
             <img src={s.img} alt="" className="h-28 w-full rounded-lg object-cover md:h-24" />
             <div>
-              <p className="text-sm font-bold text-brand">{s.t}</p>
+              <p className="text-sm font-bold text-rose">{s.t}</p>
               <p className="text-lg font-semibold text-ink">{s.title}</p>
               <p className="text-sm leading-relaxed text-ink/70">{s.text}</p>
             </div>
@@ -249,8 +249,8 @@ function TwoReceipts() {
       <div className="space-y-2">
         <Label>After · with the stock agent</Label>
         <Receipt tone="dark" className="rotate-1 drop-shadow-xl">
-          <p className="text-center text-xs font-bold tracking-[0.2em] text-taupe-light">STOREROOM · NIGHT SHIFT</p>
-          <p className="mb-3 text-center text-[11px] text-white/60">Tue · 180 items · 1 person</p>
+          <p className="text-center text-xs font-bold tracking-[0.2em] text-ink-soft">STOREROOM · NIGHT SHIFT</p>
+          <p className="mb-3 text-center text-[11px] text-white/80">Tue · 180 items · 1 person</p>
           <div className="space-y-1.5">
             <Leader label="Estimate from 412 bills" value="auto" />
             <Leader label="Check 8 flagged items" value="11 min" />
@@ -258,10 +258,10 @@ function TwoReceipts() {
             <Leader label="Tag causes of gaps" value="4 min" />
           </div>
           <div className="my-3 border-t-2 border-dashed border-white/25" />
-          <Leader label="TOTAL" value={<span className="text-taupe-light">15 min</span>} strong />
+          <Leader label="TOTAL" value={<span className="text-ink-soft">15 min</span>} strong />
           <Leader label="Estimate accuracy" value="93%" muted />
           <Leader label="Variance explained" value="100% tagged" muted />
-          <p className="mt-4 text-center text-[11px] text-white/60">*** home by 11:40 pm ***</p>
+          <p className="mt-4 text-center text-[11px] text-white/80">*** home by 11:40 pm ***</p>
         </Receipt>
       </div>
     </div>
@@ -279,7 +279,7 @@ function KpiStrip() {
     <div className="grid grid-cols-2 divide-ink/10 border-y-2 border-ink md:grid-cols-4 md:divide-x">
       {kpis.map((k) => (
         <div key={k.l} className="p-4 md:p-5">
-          <p className="text-3xl font-bold text-brand">{k.v}</p>
+          <p className="text-3xl font-bold text-rose">{k.v}</p>
           <p className="mt-1 text-sm font-semibold text-ink">{k.l}</p>
           <p className="text-[11px] text-ink/65">{k.s}</p>
         </div>
@@ -300,7 +300,7 @@ function CoreOutcomes() {
   return (
     <div className="grid gap-6 md:grid-cols-3">
       {coreOutcomes.map((o, i) => (
-        <figure key={o.title} className="bg-white p-3 pb-5 shadow-[0_8px_20px_rgba(54,10,25,0.1)]" style={{ transform: `rotate(${[-1.2, 0.8, -0.6][i]}deg)` }}>
+        <figure key={o.title} className="bg-surface p-3 pb-5 shadow-[0_8px_20px_rgba(2,7,23,0.1)]" style={{ transform: `rotate(${[-1.2, 0.8, -0.6][i]}deg)` }}>
           {o.image ? (
             <img src={o.image} alt={o.imageAlt ?? o.title} className="aspect-[4/3] w-full object-cover" />
           ) : (
@@ -343,8 +343,8 @@ function FollowTheMoney() {
       <div className="space-y-2">
         <Label>Inside food cost</Label>
         <div className="flex h-12 overflow-hidden rounded-md text-xs font-semibold">
-          <div className="flex items-center justify-center bg-taupe text-white" style={{ width: "91%" }}>Explained by sales × recipes</div>
-          <div className="flex items-center justify-center bg-[repeating-linear-gradient(45deg,#b64a54,#b64a54_6px,#cb7278_6px,#cb7278_12px)] text-white" style={{ width: "9%" }}>9%</div>
+          <div className="flex items-center justify-center bg-taupe-light text-white" style={{ width: "91%" }}>Explained by sales × recipes</div>
+          <div className="flex items-center justify-center bg-[repeating-linear-gradient(45deg,#d9544f,#b64a54_6px,#cb7278_6px,#cb7278_12px)] text-white" style={{ width: "9%" }}>9%</div>
         </div>
         <p className="text-sm text-ink/70"><Hl>9% of food cost (≈ ₹1.2 L) couldn't be traced</Hl> to any sale. Nobody knew if it was wastage, portioning or theft.</p>
       </div>
@@ -422,9 +422,9 @@ function Okrs() {
   return (
     <div className="space-y-4">
       {okrs.map((o, i) => (
-        <div key={o.o} className="grid overflow-hidden rounded-xl border border-ink/10 bg-white md:grid-cols-[260px_1fr]">
+        <div key={o.o} className="grid overflow-hidden rounded-xl border border-ink/10 bg-surface md:grid-cols-[260px_1fr]">
           <div className="bg-brand/5 p-5">
-            <p className="text-xs font-semibold text-brand">OBJECTIVE {i + 1}</p>
+            <p className="text-xs font-semibold text-rose">OBJECTIVE {i + 1}</p>
             <p className="mt-1 text-lg font-semibold leading-snug text-ink">{o.o}</p>
           </div>
           <ul className="divide-y divide-ink/5">
@@ -451,7 +451,7 @@ function Okrs() {
 function BuyerVsUser() {
   return (
     <div className="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
-      <div className="rounded-xl border-2 border-ink/10 bg-white p-6">
+      <div className="rounded-xl border-2 border-ink/10 bg-surface p-6">
         <div className="flex items-center gap-3">
           <Face id="kavita" size={52} />
           <div>
@@ -466,7 +466,7 @@ function BuyerVsUser() {
         </ul>
       </div>
       <div className="flex flex-row items-center justify-center gap-2 md:flex-col">
-        <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-white">tension</span>
+        <span className="rounded-full bg-brand-800 px-3 py-1 text-[11px] font-semibold text-white">tension</span>
         <p className="max-w-[160px] text-center text-xs text-ink/70">If the stock manager doesn't adopt it nightly, the owner never sees the value.</p>
       </div>
       <div className="rounded-xl border-2 border-brand bg-brand/5 p-6">
@@ -489,10 +489,10 @@ function BuyerVsUser() {
 
 function EmpathyMap() {
   const q = [
-    { k: "Says", tone: "bg-[#eedfe9]", items: ["\"Give me ten minutes, I'm still counting.\"", "\"The numbers were fine when I left.\""] },
-    { k: "Thinks", tone: "bg-[#f5e8d6]", items: ["Did I count the back shelf already?", "If it doesn't match, it's on me."] },
-    { k: "Does", tone: "bg-[#e4dacf]", items: ["Counts 180 items by torchlight after service", "Rounds odd numbers to make totals look right"] },
-    { k: "Feels", tone: "bg-[#f0dcd9]", items: ["Exhausted: starts counting at 11:20 pm", "Anxious when the owner asks about variance"] },
+    { k: "Says", tone: "bg-[#3d2650]", items: ["\"Give me ten minutes, I'm still counting.\"", "\"The numbers were fine when I left.\""] },
+    { k: "Thinks", tone: "bg-[#3a3040]", items: ["Did I count the back shelf already?", "If it doesn't match, it's on me."] },
+    { k: "Does", tone: "bg-[#22316a]", items: ["Counts 180 items by torchlight after service", "Rounds odd numbers to make totals look right"] },
+    { k: "Feels", tone: "bg-[#4a2040]", items: ["Exhausted: starts counting at 11:20 pm", "Anxious when the owner asks about variance"] },
   ];
   return (
     <div className="relative grid gap-3 md:grid-cols-2">
@@ -513,7 +513,7 @@ function EmpathyMap() {
           </ul>
         </div>
       ))}
-      <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl bg-white p-3 shadow-xl md:flex">
+      <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl bg-surface p-3 shadow-xl md:flex">
         <Face id="rohan" size={88} />
         <p className="mt-2 text-sm font-bold text-ink">Rohan, 27</p>
         <p className="text-[11px] text-ink/70">Stock manager · primary user</p>
@@ -527,12 +527,12 @@ function IdBadge({ id, archetype, need, quote, color }: { id: string; archetype:
   return (
     <div className="relative pt-6">
       <div className="absolute left-1/2 top-0 h-7 w-3 -translate-x-1/2 rounded-sm" style={{ background: color }} />
-      <div className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-ink/5">
+      <div className="overflow-hidden rounded-2xl bg-surface shadow-lg ring-1 ring-ink/5">
         <div className="h-3" style={{ background: color }} />
         <div className="flex gap-4 p-5">
           <img src={p.photo} alt={p.name} className="h-24 w-20 shrink-0 rounded-md object-cover" />
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: color === C.saffron ? "#8f5f27" : color }}>{archetype}</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: color === C.saffron ? "#dcbd8c" : "#f08a85" }}>{archetype}</p>
             <p className="text-lg font-bold text-ink">{p.name}</p>
             <p className="text-xs text-ink/70">{p.role} · {p.age} · {p.place}</p>
             <p className="mt-2 text-sm text-ink/80"><span className="font-semibold">Needs:</span> {need}</p>
@@ -562,11 +562,11 @@ function JobMap() {
       <div className="grid min-w-[760px] grid-cols-8 gap-1">
         {jobMap.map((j, i) => (
           <div key={j.step} className="flex flex-col">
-            <div className="relative bg-ink py-2 pl-3 pr-4 text-white" style={{ clipPath: i === jobMap.length - 1 ? undefined : "polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)" }}>
-              <p className="text-[10px] text-white/50">0{i + 1}</p>
+            <div className="relative bg-brand-800 py-2 pl-3 pr-4 text-white" style={{ clipPath: i === jobMap.length - 1 ? undefined : "polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)" }}>
+              <p className="text-[10px] text-white/75">0{i + 1}</p>
               <p className="text-sm font-bold">{j.step}</p>
             </div>
-            <div className="flex flex-1 flex-col gap-2 border-x border-b border-ink/10 bg-white p-3">
+            <div className="flex flex-1 flex-col gap-2 border-x border-b border-ink/10 bg-surface p-3">
               <p className="text-xs font-semibold leading-snug text-ink">{j.job}</p>
               <p className="text-[11px] leading-snug text-ink/70">{j.note}</p>
               <div className="mt-auto flex gap-1 pt-2" aria-label={`Pain ${j.pain} of 3`}>
@@ -585,9 +585,9 @@ function JobMap() {
 
 const blueprintStages = ["Service ends", "Count", "Record", "Reconcile", "Reorder"];
 const blueprintRows: { lane: string; tone: string; cells: string[]; fail?: number[] }[] = [
-  { lane: "Kitchen & floor", tone: "bg-white", cells: ["Last bills printed; prep returned to walk-in", "Kitchen cleans up", "—", "Chef asked why stock is short", "Chef shouts tomorrow's needs"] },
+  { lane: "Kitchen & floor", tone: "bg-surface", cells: ["Last bills printed; prep returned to walk-in", "Kitchen cleans up", "—", "Chef asked why stock is short", "Chef shouts tomorrow's needs"] },
   { lane: "Stock manager (frontstage)", tone: "bg-brand/5", cells: ["Waits for kitchen to close", "Counts 180 items by torch", "Types counts into Excel", "Explains mismatches by guessing", "Calls suppliers from memory"], fail: [1, 3, 4] },
-  { lane: "Owner (backstage)", tone: "bg-white", cells: ["Checks the day's sales", "—", "Waits for the report", "Sees one variance figure, month end", "Approves orders blind"], fail: [3] },
+  { lane: "Owner (backstage)", tone: "bg-surface", cells: ["Checks the day's sales", "—", "Waits for the report", "Sees one variance figure, month end", "Approves orders blind"], fail: [3] },
   { lane: "Systems", tone: "bg-canvas", cells: ["POS has every bill", "No expected stock", "Spreadsheet, no link to POS", "No recipes for 69% of dishes", "No par levels"], fail: [2, 3] },
 ];
 
@@ -595,25 +595,25 @@ function ServiceBlueprint() {
   return (
     <div className="overflow-x-auto rounded-xl border border-ink/10">
       <div className="min-w-[820px]">
-        <div className="grid grid-cols-[150px_repeat(5,1fr)] bg-ink text-white">
-          <div className="p-3 text-[11px] uppercase tracking-[0.16em] text-white/50">Lane / stage</div>
+        <div className="grid grid-cols-[150px_repeat(5,1fr)] bg-brand-800 text-white">
+          <div className="p-3 text-[11px] uppercase tracking-[0.16em] text-white/75">Lane / stage</div>
           {blueprintStages.map((s, i) => (
             <div key={s} className="border-l border-white/10 p-3">
-              <p className="text-[10px] text-white/50">0{i + 1}</p>
+              <p className="text-[10px] text-white/75">0{i + 1}</p>
               <p className="text-sm font-semibold">{s}</p>
             </div>
           ))}
         </div>
         {blueprintRows.map((r, ri) => (
           <div key={r.lane}>
-            {ri === 2 && <div className="border-t-2 border-dashed border-brand/40 bg-white px-3 py-0.5 text-[10px] text-brand">line of visibility</div>}
+            {ri === 2 && <div className="border-t-2 border-dashed border-brand/40 bg-surface px-3 py-0.5 text-[10px] text-rose">line of visibility</div>}
             <div className={`grid grid-cols-[150px_repeat(5,1fr)] border-t border-ink/10 ${r.tone}`}>
               <div className="p-3 text-xs font-semibold text-ink">{r.lane}</div>
               {r.cells.map((c, i) => (
                 <div key={i} className={`relative border-l border-ink/10 p-3 text-xs leading-snug text-ink/75 ${r.fail?.includes(i) ? "pr-8" : ""}`}>
                   {c}
                   {r.fail?.includes(i) && (
-                    <span className="absolute right-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-red-500 text-[10px] text-white" title="Fail point">⚡</span>
+                    <span className="absolute right-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-brand text-[10px] text-white" title="Fail point">⚡</span>
                   )}
                 </div>
               ))}
@@ -641,8 +641,8 @@ function Hypotheses() {
             { k: "If we", v: h.ifWe },
             { k: "We'll know when", v: h.know },
           ].map((c, j) => (
-            <div key={c.k} className={`p-5 ${j === 2 ? "bg-brand text-white" : "bg-white"}`}>
-              <p className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${j === 2 ? "text-white/60" : "text-brand"}`}>H{i + 1} · {c.k}</p>
+            <div key={c.k} className={`p-5 ${j === 2 ? "bg-brand text-white" : "bg-surface"}`}>
+              <p className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${j === 2 ? "text-white" : "text-rose"}`}>H{i + 1} · {c.k}</p>
               <p className={`mt-2 text-sm leading-snug ${j === 2 ? "font-semibold" : "text-ink/85"}`}>{c.v}</p>
             </div>
           ))}
@@ -672,12 +672,12 @@ function ResearchPlan() {
         {researchPlan.map((r, i) => (
           <li key={r.title} className="relative flex-1 pr-3">
             <div className="flex items-center">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-white text-brand">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-surface text-rose">
                 <FontAwesomeIcon icon={r.icon} className="size-4" />
               </span>
               {i < researchPlan.length - 1 && <span className="h-0.5 flex-1 bg-brand/25" />}
             </div>
-            <p className="mt-3 text-[11px] font-semibold text-brand">{r.w}</p>
+            <p className="mt-3 text-[11px] font-semibold text-rose">{r.w}</p>
             <p className="text-sm font-semibold text-ink">{r.title}</p>
             <p className="text-xs leading-snug text-ink/70">{r.text}</p>
           </li>
@@ -695,11 +695,11 @@ function Headlines() {
     { big: "38%", small: "of outlets billed on paper", text: "At least one counter wrote bills by hand during rush hour." },
   ];
   return (
-    <div className="grid gap-px overflow-hidden rounded-xl border border-ink bg-ink md:grid-cols-2">
+    <div className="grid gap-px overflow-hidden rounded-xl border border-ink bg-brand-800 md:grid-cols-2">
       {items.map((h) => (
-        <div key={h.big} className="bg-white p-6">
+        <div key={h.big} className="bg-surface p-6">
           <p className="text-4xl font-bold tracking-tight text-ink">{h.big}</p>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand">{h.small}</p>
+          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-rose">{h.small}</p>
           <p className="mt-3 text-sm text-ink/70">{h.text}</p>
         </div>
       ))}
@@ -750,9 +750,9 @@ function RecipeWaffle() {
         <p className="text-5xl font-bold text-ink">31<span className="text-2xl text-ink/65"> / 100</span></p>
         <p className="text-sm text-ink/70">dishes had a recorded recipe. An estimate built on the other 69 would be confidently wrong, so recipes had to become part of the product, not a pre-requisite.</p>
         <ul className="space-y-1.5 text-sm text-ink/80">
-          <li className="flex gap-2"><FontAwesomeIcon icon={faCheck} className="mt-1 size-3 text-brand" />Draft recipes from the dish name and cuisine</li>
-          <li className="flex gap-2"><FontAwesomeIcon icon={faCheck} className="mt-1 size-3 text-brand" />Start with the 20 dishes that drive 80% of usage</li>
-          <li className="flex gap-2"><FontAwesomeIcon icon={faCheck} className="mt-1 size-3 text-brand" />Flag every estimate that rests on an unconfirmed recipe</li>
+          <li className="flex gap-2"><FontAwesomeIcon icon={faCheck} className="mt-1 size-3 text-rose" />Draft recipes from the dish name and cuisine</li>
+          <li className="flex gap-2"><FontAwesomeIcon icon={faCheck} className="mt-1 size-3 text-rose" />Start with the 20 dishes that drive 80% of usage</li>
+          <li className="flex gap-2"><FontAwesomeIcon icon={faCheck} className="mt-1 size-3 text-rose" />Flag every estimate that rests on an unconfirmed recipe</li>
         </ul>
       </div>
     </div>
@@ -771,17 +771,17 @@ const positioning = [
 function PositioningMap() {
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_260px]">
-      <div className="relative aspect-square max-h-[420px] w-full rounded-xl border border-ink/10 bg-white">
+      <div className="relative aspect-square max-h-[420px] w-full rounded-xl border border-ink/10 bg-surface">
         <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-ink/15" />
         <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-ink/15" />
         <div className="absolute right-0 top-0 h-1/2 w-1/2 bg-brand/[0.04]" />
         <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] text-ink/65">less manual effort →</span>
         <span className="absolute left-2 top-1/2 origin-left -translate-y-1/2 -rotate-90 translate-x-3 text-[10px] text-ink/65">more trustworthy →</span>
-        <span className="absolute right-3 top-3 text-[10px] font-semibold text-brand">where restaurants need to be</span>
+        <span className="absolute right-3 top-3 text-[10px] font-semibold text-rose">where restaurants need to be</span>
         {positioning.map((p) => (
           <div key={p.name} className="absolute -translate-x-1/2 translate-y-1/2" style={{ left: `${p.x}%`, bottom: `${p.y}%` }}>
             <span className={`block rounded-full ${p.us ? "size-5 bg-brand ring-4 ring-brand/25" : "size-3.5 bg-ink/50"}`} />
-            <span className={`absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-[11px] ${p.us ? "font-bold text-brand" : "text-ink/65"}`}>{p.name}</span>
+            <span className={`absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-[11px] ${p.us ? "font-bold text-rose" : "text-ink/65"}`}>{p.name}</span>
           </div>
         ))}
       </div>
@@ -808,7 +808,7 @@ const ideas = [
 
 function Prioritisation() {
   return (
-    <div className="relative aspect-[4/3] max-h-[440px] w-full rounded-xl border border-ink/10 bg-white">
+    <div className="relative aspect-[4/3] max-h-[440px] w-full rounded-xl border border-ink/10 bg-surface">
       {[
         { l: "Quick wins", c: "left-3 top-3" },
         { l: "Big bets", c: "right-3 top-3" },
@@ -824,7 +824,7 @@ function Prioritisation() {
         const shipped = d.impact >= 60;
         return (
           <div key={d.name} className="absolute -translate-x-1/2 translate-y-1/2" style={{ left: `${d.effort}%`, bottom: `${d.impact * 0.88 + 4}%` }}>
-            <span className={`block size-3.5 rounded-full ${shipped ? "bg-brand" : "border-2 border-ink/30 bg-white"}`} />
+            <span className={`block size-3.5 rounded-full ${shipped ? "bg-brand" : "border-2 border-ink/30 bg-surface"}`} />
             <span className={`absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap text-[11px] ${shipped ? "font-semibold text-ink" : "text-ink/65 line-through"}`}>{d.name}</span>
           </div>
         );
@@ -845,7 +845,7 @@ const hmwNotes = [
 
 function HmwWall() {
   return (
-    <div className="rounded-xl bg-[#e0d3c5] p-6 shadow-inner">
+    <div className="rounded-xl bg-[#1c2a58] p-6 shadow-inner">
       <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
         {hmwNotes.map((n) => (
           <Sticky key={n.q} tone={n.tone} rotate={n.r}>
@@ -873,7 +873,7 @@ function Principles() {
     <ol className="divide-y divide-ink/10 border-y-2 border-ink">
       {rules.map((r) => (
         <li key={r.n} className="grid gap-2 py-5 md:grid-cols-[80px_260px_1fr] md:items-baseline">
-          <span className="text-sm font-bold text-brand">{r.n}</span>
+          <span className="text-sm font-bold text-rose">{r.n}</span>
           <span className="text-xl font-bold text-ink">{r.t}</span>
           <span className="text-sm text-ink/70">{r.d}</span>
         </li>
@@ -894,16 +894,16 @@ function DataModel() {
       <div className="flex flex-col items-stretch gap-2 md:flex-row md:items-center">
         {nodes.map((n, i) => (
           <div key={n.t} className="flex flex-1 flex-col items-stretch gap-2 md:flex-row md:items-center">
-            <div className="flex-1 rounded-lg border-2 border-ink bg-white p-4">
+            <div className="flex-1 rounded-lg border-2 border-ink bg-surface p-4">
               <div className="flex items-center gap-2">
-                <FontAwesomeIcon icon={n.icon} className="size-4 text-brand" />
+                <FontAwesomeIcon icon={n.icon} className="size-4 text-rose" />
                 <p className="font-bold text-ink">{n.t}</p>
               </div>
               <p className="mt-1 text-xs text-ink/70">{n.s}</p>
               <p className="mt-2 rounded bg-canvas px-2 py-1 text-[11px] text-ink/70">{n.ex}</p>
             </div>
             {i < nodes.length - 1 && (
-              <span className="self-center text-xs font-bold text-brand md:px-1">
+              <span className="self-center text-xs font-bold text-rose md:px-1">
                 <span className="hidden md:inline">1:n →</span>
                 <span className="md:hidden">↓ 1:n</span>
               </span>
@@ -912,23 +912,23 @@ function DataModel() {
         ))}
       </div>
       <Receipt tone="dark">
-        <Label><span className="text-white/50">The stock equation, per ingredient</span></Label>
+        <Label><span className="text-white/75">The stock equation, per ingredient</span></Label>
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-base md:text-lg">
           {[
             { t: "Opening stock", c: "text-white" },
-            { t: "+", c: "text-white/60" },
+            { t: "+", c: "text-white/80" },
             { t: "Deliveries", c: "text-white" },
-            { t: "−", c: "text-white/60" },
-            { t: "Σ (dishes sold × recipe)", c: "text-taupe-light" },
-            { t: "−", c: "text-white/60" },
+            { t: "−", c: "text-white/80" },
+            { t: "Σ (dishes sold × recipe)", c: "text-ink-soft" },
+            { t: "−", c: "text-white/80" },
             { t: "Logged waste", c: "text-white" },
-            { t: "=", c: "text-white/60" },
-            { t: "Expected closing", c: "rounded bg-white px-2 text-ink" },
+            { t: "=", c: "text-white/80" },
+            { t: "Expected closing", c: "rounded bg-surface px-2 text-ink" },
           ].map((x, i) => (
             <span key={i} className={`font-bold ${x.c}`}>{x.t}</span>
           ))}
         </div>
-        <p className="mt-4 text-xs text-white/60">Expected closing vs a verified count gives the variance, and every gap gets a cause.</p>
+        <p className="mt-4 text-xs text-white/80">Expected closing vs a verified count gives the variance, and every gap gets a cause.</p>
       </Receipt>
     </div>
   );
@@ -943,11 +943,11 @@ function FlagLogic() {
   ];
   return (
     <div className="space-y-2">
-      <div className="mx-auto w-fit rounded-full bg-ink px-4 py-1.5 text-xs font-semibold text-white">For each of 180 items</div>
+      <div className="mx-auto w-fit rounded-full bg-brand-800 px-4 py-1.5 text-xs font-semibold text-white">For each of 180 items</div>
       {rules.map((r, i) => (
         <div key={r.q} className="grid items-center gap-2 md:grid-cols-[1fr_auto_1fr]">
-          <div className="rounded-lg border border-ink/15 bg-white px-4 py-3 text-sm font-medium text-ink">
-            <span className="mr-2 text-xs text-brand">Q{i + 1}</span>{r.q}
+          <div className="rounded-lg border border-ink/15 bg-surface px-4 py-3 text-sm font-medium text-ink">
+            <span className="mr-2 text-xs text-rose">Q{i + 1}</span>{r.q}
           </div>
           <span className="justify-self-center text-[11px] font-bold text-red-500">{r.no ? "NO →" : "YES →"}</span>
           <div className="rounded-lg border-2 border-dashed border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">{r.no ?? r.yes}</div>
@@ -962,7 +962,7 @@ function FlagLogic() {
 
 function MiniPhone({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto w-[150px] rounded-[18px] border-[5px] border-ink bg-white p-2">
+    <div className="mx-auto w-[150px] rounded-[18px] border-[5px] border-ink bg-surface p-2">
       <div className="h-[240px] space-y-1.5 overflow-hidden">{children}</div>
     </div>
   );
@@ -1008,7 +1008,7 @@ function Iterations() {
         <>
           <p className="text-[8px] font-bold text-ink">Verify 8 of 180</p>
           {["Used faster than usual", "Recipe not confirmed", "Low for tomorrow"].map((r) => (
-            <div key={r} className="rounded border border-amber-300 bg-white px-1.5 py-1">
+            <div key={r} className="rounded border border-amber-300 bg-surface px-1.5 py-1">
               <span className="block h-1.5 w-10 rounded bg-ink/30" />
               <span className="text-[7px] text-amber-700">{r}</span>
             </div>
@@ -1027,7 +1027,7 @@ function Iterations() {
         <div key={x.tag} className="space-y-3">
           <MiniPhone>{x.screen}</MiniPhone>
           <div className="text-center">
-            <p className="text-xs font-bold text-brand">{x.tag}</p>
+            <p className="text-xs font-bold text-rose">{x.tag}</p>
             <p className={`text-sm font-semibold ${i === 2 ? "text-emerald-600" : "text-ink"}`}>{x.verdict}</p>
             <p className="mt-1 text-xs text-ink/70">{x.learn}</p>
           </div>
@@ -1047,7 +1047,7 @@ function Decisions() {
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {d.map((x) => (
-        <div key={x.chose} className="rounded-xl border border-ink/10 bg-white p-5">
+        <div key={x.chose} className="rounded-xl border border-ink/10 bg-surface p-5">
           <p className="flex items-start gap-2 font-semibold text-ink"><FontAwesomeIcon icon={faCircleCheck} className="mt-1 size-4 shrink-0 text-emerald-500" />{x.chose}</p>
           <p className="mt-1 flex items-start gap-2 text-sm text-ink/65 line-through"><FontAwesomeIcon icon={faXmark} className="mt-1 size-3.5 shrink-0" />{x.over}</p>
           <p className="mt-3 border-t border-dashed border-ink/15 pt-3 text-sm text-ink/70">{x.why}</p>
@@ -1063,7 +1063,7 @@ function Decisions() {
 
 function Phone({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto w-[220px] rounded-[28px] bg-ink p-2 shadow-2xl">
+    <div className="mx-auto w-[220px] rounded-[28px] bg-brand-800 p-2 shadow-2xl">
       <div className="h-[400px] overflow-hidden rounded-[22px] bg-canvas">{children}</div>
     </div>
   );
@@ -1075,7 +1075,7 @@ function ScreenRecipe() {
       <div className="space-y-2 p-3">
         <p className="text-[10px] text-ink/65">Kitchen · 5 dishes to review</p>
         <p className="text-sm font-bold text-ink">Paneer butter masala</p>
-        <span className="inline-flex items-center gap-1 rounded-full bg-cream px-2 py-0.5 text-[9px] font-semibold text-brand"><FontAwesomeIcon icon={faWandMagicSparkles} className="size-2.5" /> AI draft</span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-cream px-2 py-0.5 text-[9px] font-semibold text-rose"><FontAwesomeIcon icon={faWandMagicSparkles} className="size-2.5" /> AI draft</span>
         {[
           ["Paneer", "120 g", true],
           ["Butter", "15 g", false],
@@ -1083,7 +1083,7 @@ function ScreenRecipe() {
           ["Cream", "20 ml", false],
           ["Spice mix", "6 g", false],
         ].map(([a, b, active]) => (
-          <div key={String(a)} className="flex items-center justify-between rounded-lg bg-white px-2.5 py-2 text-[11px] shadow-sm">
+          <div key={String(a)} className="flex items-center justify-between rounded-lg bg-surface px-2.5 py-2 text-[11px] shadow-sm">
             <span className="text-ink/80">{a}</span>
             <span className={`rounded px-1.5 font-semibold ${active ? "bg-brand text-white" : "text-ink"}`}>{b}</span>
           </div>
@@ -1100,9 +1100,9 @@ function ScreenRecipe() {
 function ScreenScan() {
   return (
     <Phone>
-      <div className="relative h-full bg-ink">
+      <div className="relative h-full bg-brand-800">
         <p className="pt-4 text-center text-[10px] font-semibold text-white/80">Batch scan · 23 bills</p>
-        <div className="absolute inset-x-5 top-10 rounded-lg bg-white p-2.5 shadow-lg">
+        <div className="absolute inset-x-5 top-10 rounded-lg bg-surface p-2.5 shadow-lg">
           <p className="text-center text-[8px] font-bold text-ink">SPICE ROUTE · COUNTER 2</p>
           {["Veg biryani × 2", "Paneer tikka × 1", "Butter naan × 4", "Lassi × 2", "Raita × 2"].map((t, i) => (
             <div key={t} className={`mt-1 flex justify-between rounded px-1 py-0.5 text-[8px] ${i === 1 ? "bg-amber-100 ring-1 ring-amber-400" : ""}`}>
@@ -1112,7 +1112,7 @@ function ScreenScan() {
           ))}
         </div>
         <div className="absolute inset-x-3 top-8 h-[150px] rounded-xl border-2 border-dashed border-taupe-light" />
-        <div className="absolute inset-x-0 bottom-0 space-y-1.5 rounded-t-2xl bg-white p-3">
+        <div className="absolute inset-x-0 bottom-0 space-y-1.5 rounded-t-2xl bg-surface p-3">
           <p className="text-[10px] font-semibold text-ink">22 read · 1 line needs a tap</p>
           <div className="h-1.5 rounded-full bg-cream"><div className="h-full w-[95%] rounded-full bg-brand" /></div>
           <div className="rounded-lg bg-brand py-2 text-center text-[10px] font-semibold text-white">Add to tonight's stock</div>
@@ -1134,7 +1134,7 @@ function ScreenVerify() {
           { i: "Tomato", e: "6.5 kg", w: "Recipe not confirmed", s: "check" },
           { i: "Paneer", e: "3.2 kg", w: "Counted 3.0 · spill tagged", s: "done" },
         ].map((x) => (
-          <div key={x.i} className={`rounded-lg bg-white p-2 shadow-sm ${x.s === "check" ? "ring-1 ring-amber-300" : ""}`}>
+          <div key={x.i} className={`rounded-lg bg-surface p-2 shadow-sm ${x.s === "check" ? "ring-1 ring-amber-300" : ""}`}>
             <div className="flex justify-between text-[11px]"><span className="font-semibold text-ink">{x.i}</span><span className="text-ink/70">{x.e}</span></div>
             <p className={`text-[9px] ${x.s === "check" ? "text-amber-700" : "text-emerald-600"}`}>{x.w}</p>
           </div>
@@ -1148,7 +1148,7 @@ function ScreenVerify() {
 
 function ScreenOwner() {
   return (
-    <div className="mx-auto w-full max-w-[340px] rounded-xl border border-ink/10 bg-white p-4 shadow-2xl">
+    <div className="mx-auto w-full max-w-[340px] rounded-xl border border-ink/10 bg-surface p-4 shadow-2xl">
       <div className="flex items-center justify-between">
         <p className="text-sm font-bold text-ink">Variance this week</p>
         <span className="text-[11px] text-ink/65">Koramangala</span>
@@ -1184,14 +1184,14 @@ function Walkthrough() {
     <div className="space-y-16">
       {walkthrough.map((w, i) => (
         <div key={w.title} className={`grid items-center gap-8 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-          <div className="rounded-2xl bg-gradient-to-br from-cream/70 via-white to-white p-6">{w.screen}</div>
+          <div className="rounded-2xl bg-gradient-to-br from-cream/70 via-surface to-surface p-6">{w.screen}</div>
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Step {i + 1} · {w.kicker}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose">Step {i + 1} · {w.kicker}</p>
             <h3 className="text-2xl font-bold leading-tight text-ink">{w.title}</h3>
             <Body>{w.text}</Body>
             <ul className="space-y-1.5 pt-1">
               {w.points.map((p) => (
-                <li key={p} className="flex gap-2 text-sm text-ink/80"><FontAwesomeIcon icon={faCheck} className="mt-1 size-3 text-brand" />{p}</li>
+                <li key={p} className="flex gap-2 text-sm text-ink/80"><FontAwesomeIcon icon={faCheck} className="mt-1 size-3 text-rose" />{p}</li>
               ))}
             </ul>
           </div>
@@ -1203,8 +1203,8 @@ function Walkthrough() {
 
 function NotABlameTool() {
   return (
-    <div className="grid gap-6 rounded-2xl bg-ink p-6 text-white md:grid-cols-[auto_1fr] md:p-8">
-      <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-taupe-light"><FontAwesomeIcon icon={faShieldHalved} className="size-7" /></span>
+    <div className="grid gap-6 rounded-2xl bg-brand-800 p-6 text-white md:grid-cols-[auto_1fr] md:p-8">
+      <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-ink-soft"><FontAwesomeIcon icon={faShieldHalved} className="size-7" /></span>
       <div className="space-y-4">
         <h3 className="text-2xl font-bold">Designed not to point fingers</h3>
         <p className="text-white/75">Stock numbers decide who gets blamed. Early concepts that showed "who counted what" made managers round numbers to protect themselves, which made the data worse.</p>
@@ -1215,7 +1215,7 @@ function NotABlameTool() {
             { t: "Owners see patterns", d: "Reports show trends by dish and cause, not by person." },
           ].map((x) => (
             <div key={x.t} className="rounded-xl bg-white/5 p-4">
-              <p className="font-semibold text-taupe-light">{x.t}</p>
+              <p className="font-semibold text-ink-soft">{x.t}</p>
               <p className="mt-1 text-sm text-white/70">{x.d}</p>
             </div>
           ))}
@@ -1238,11 +1238,11 @@ const edgeCases = [
 function EdgeAccordion() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="divide-y divide-ink/10 rounded-xl border border-ink/10 bg-white">
+    <div className="divide-y divide-ink/10 rounded-xl border border-ink/10 bg-surface">
       {edgeCases.map((e, i) => (
         <div key={e.t}>
           <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center gap-3 px-5 py-4 text-left" aria-expanded={open === i}>
-            <FontAwesomeIcon icon={e.icon} className="size-4 text-brand" />
+            <FontAwesomeIcon icon={e.icon} className="size-4 text-rose" />
             <span className="flex-1 font-semibold text-ink">{e.t}</span>
             <FontAwesomeIcon icon={faChevronDown} className={`size-3.5 text-ink/65 transition-transform ${open === i ? "rotate-180" : ""}`} />
           </button>
@@ -1272,9 +1272,9 @@ const findingsTable = [
 ];
 
 function FindingsTable() {
-  const tone = (s: string) => (s === "P0" ? "bg-red-500 text-white" : s === "P1" ? "bg-amber-400 text-ink" : "bg-ink/10 text-ink/70");
+  const tone = (s: string) => (s === "P0" ? "bg-brand text-white" : s === "P1" ? "bg-amber-400 text-night" : "bg-ink/10 text-ink/70");
   return (
-    <div className="overflow-x-auto rounded-xl border border-ink/10 bg-white">
+    <div className="overflow-x-auto rounded-xl border border-ink/10 bg-surface">
       <table className="w-full min-w-[620px] text-sm">
         <thead>
           <tr className="border-b border-ink/10 text-left">
@@ -1329,7 +1329,7 @@ function LearningCurve() {
             <text x={x(i)} y={H - 10} fontSize="10" fill={C.muted} textAnchor="middle">W{i + 1}</text>
           </g>
         ))}
-        <text x={x(9)} y={y(93) - 12} fontSize="12" fill={C.brand800} textAnchor="end" fontWeight="700">93%</text>
+        <text x={x(9)} y={y(93) - 12} fontSize="12" fill="#f08a85" textAnchor="end" fontWeight="700">93%</text>
       </svg>
     </Panel>
   );
@@ -1348,7 +1348,7 @@ function AdoptionFunnel() {
     <div className="space-y-2">
       {funnel.map((f, i) => (
         <div key={f.s} className="flex items-center gap-3">
-          <div className="flex h-11 items-center justify-between rounded-md px-4 text-sm font-semibold text-white" style={{ width: `${(f.n / 64) * 100}%`, background: [C.brand900, C.brand800, C.brand, C.taupe, "#8d7665"][i], minWidth: 180 }}>
+          <div className="flex h-11 items-center justify-between rounded-md px-4 text-sm font-semibold text-white" style={{ width: `${(f.n / 64) * 100}%`, background: [C.brand900, C.brand800, C.brand, C.taupe, "#39447a"][i], minWidth: 180 }}>
             <span className="truncate">{f.s}</span>
             <span className="">{f.n}</span>
           </div>
@@ -1367,14 +1367,14 @@ function ChatQuotes() {
     { id: "imran", text: "It wrote the recipe for me, I just fixed the grams. Weekend portions I'll fix.", time: "9:10 am" },
   ];
   return (
-    <div className="mx-auto max-w-md rounded-2xl bg-[#f3e9dc] p-4 shadow-inner">
+    <div className="mx-auto max-w-md rounded-2xl bg-[#2c3766] p-4 shadow-inner">
       <p className="mb-3 text-center text-[10px] text-ink/65">Outlet ops group · pilot week 6</p>
       <div className="space-y-3">
         {msgs.map((m, i) => (
           <div key={i} className={`flex items-end gap-2 ${m.id === "kavita" ? "flex-row-reverse" : ""}`}>
             <Face id={m.id} size={30} />
-            <div className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm shadow-sm ${m.id === "kavita" ? "rounded-br-sm bg-[#e4dacf]" : "rounded-bl-sm bg-white"}`}>
-              <p className="text-[11px] font-semibold text-brand">{people[m.id].name.split(" ")[0]}</p>
+            <div className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm shadow-sm ${m.id === "kavita" ? "rounded-br-sm bg-[#22316a]" : "rounded-bl-sm bg-surface"}`}>
+              <p className="text-[11px] font-semibold text-rose">{people[m.id].name.split(" ")[0]}</p>
               <p className="text-ink/85">{m.text}</p>
               <p className="text-right text-[10px] text-ink/65">{m.time}</p>
             </div>
@@ -1394,7 +1394,7 @@ const experiments = [
 
 function ExperimentLog() {
   return (
-    <div className="overflow-x-auto rounded-xl border border-ink/10 bg-white">
+    <div className="overflow-x-auto rounded-xl border border-ink/10 bg-surface">
       <table className="w-full min-w-[640px] text-sm">
         <thead>
           <tr className="border-b border-ink/10 text-left">
@@ -1429,8 +1429,8 @@ function ExperimentLog() {
 function Roadmap() {
   const cols = [
     { k: "Now", tone: "border-brand bg-brand/5", items: [{ i: faCartShopping, t: "Suggested orders sent to suppliers" }, { i: faCarrot, t: "Expiry tracking with use-first nudges" }] },
-    { k: "Next", tone: "border-taupe bg-white", items: [{ i: faBoxesStacked, t: "Central kitchen → outlet transfers" }, { i: faCamera, t: "Photo-based spot checks of shelves" }] },
-    { k: "Later", tone: "border-ink/20 bg-white", items: [{ i: faArrowTrendUp, t: "Demand forecasting for par levels" }, { i: faScaleBalanced, t: "Smart-scale integration for high-value items" }] },
+    { k: "Next", tone: "border-taupe bg-surface", items: [{ i: faBoxesStacked, t: "Central kitchen → outlet transfers" }, { i: faCamera, t: "Photo-based spot checks of shelves" }] },
+    { k: "Later", tone: "border-ink/20 bg-surface", items: [{ i: faArrowTrendUp, t: "Demand forecasting for par levels" }, { i: faScaleBalanced, t: "Smart-scale integration for high-value items" }] },
   ];
   return (
     <div className="grid gap-4 md:grid-cols-3">
@@ -1439,8 +1439,8 @@ function Roadmap() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink/70">{c.k}</p>
           <ul className="mt-3 space-y-3">
             {c.items.map((x) => (
-              <li key={x.t} className="flex gap-3 rounded-lg bg-white p-3 text-sm text-ink/80 shadow-sm">
-                <FontAwesomeIcon icon={x.i} className="mt-0.5 size-4 shrink-0 text-brand" />
+              <li key={x.t} className="flex gap-3 rounded-lg bg-surface p-3 text-sm text-ink/80 shadow-sm">
+                <FontAwesomeIcon icon={x.i} className="mt-0.5 size-4 shrink-0 text-rose" />
                 {x.t}
               </li>
             ))}
@@ -1599,7 +1599,7 @@ export default function RecipeStockCaseStudy() {
                 { o: "Margin protected", v: "9% → 4% variance", ok: true },
                 { o: "Nightly habit", v: "72% of outlets", ok: true },
               ].map((s) => (
-                <Leader key={s.o} label={<span className="flex items-center gap-2"><FontAwesomeIcon icon={faCircleCheck} className="size-4 text-emerald-500" />{s.o}</span>} value={<span className="font-bold text-brand">{s.v}</span>} />
+                <Leader key={s.o} label={<span className="flex items-center gap-2"><FontAwesomeIcon icon={faCircleCheck} className="size-4 text-emerald-500" />{s.o}</span>} value={<span className="font-bold text-rose">{s.v}</span>} />
               ))}
             </div>
             <div className="space-y-4">
@@ -1623,7 +1623,7 @@ export default function RecipeStockCaseStudy() {
               { t: "Paper isn't an edge case.", d: "For a third of outlets, paper bills were the business. Designing them in widened the market." },
             ].map((l, i) => (
               <li key={l.t} className="grid gap-2 md:grid-cols-[60px_1fr]">
-                <span className="text-4xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_#673260]">{i + 1}</span>
+                <span className="text-4xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_#e0625d]">{i + 1}</span>
                 <div>
                   <p className="text-xl font-bold text-ink">{l.t}</p>
                   <p className="mt-1 text-ink/70">{l.d}</p>

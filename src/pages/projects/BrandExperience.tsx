@@ -73,7 +73,7 @@ export default function BrandExperienceCaseStudy() {
         <section id="challenge" className="space-y-8 scroll-mt-8 mt-[120px]">
           <SectionTitle>The Challenge</SectionTitle>
           <Lead>
-            Most brand sites look fine and say little. <span className="text-brand">They blend in, slow down and go stale.</span>
+            Most brand sites look fine and say little. <span className="text-rose">They blend in, slow down and go stale.</span>
           </Lead>
           <FeatureCards
             cols={2}
@@ -90,7 +90,7 @@ export default function BrandExperienceCaseStudy() {
         <section id="approach" className="space-y-8 scroll-mt-8 mt-[120px]">
           <SectionTitle>Approach</SectionTitle>
           <Lead>
-            Start with the story, design a system, then <span className="text-brand">let motion and detail make it memorable.</span>
+            Start with the story, design a system, then <span className="text-rose">let motion and detail make it memorable.</span>
           </Lead>
 
           <SubTitle note="The same six steps, scaled to the size of the project.">Process</SubTitle>
@@ -124,7 +124,7 @@ export default function BrandExperienceCaseStudy() {
               <Card key={s.title} className="space-y-4 !p-4">
                 <ImageSlot label={`Add a screenshot of a ${s.kind.toLowerCase()} project`} />
                 <div className="px-2 pb-2">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-brand">{s.kind}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-rose">{s.kind}</p>
                   <h3 className="mt-1 text-lg font-semibold text-ink">{s.title}</h3>
                   <p className="mt-1 text-sm text-ink/70">{s.text}</p>
                 </div>
@@ -137,7 +137,7 @@ export default function BrandExperienceCaseStudy() {
         <section id="impact" className="space-y-8 scroll-mt-8 mt-[120px]">
           <SectionTitle>Conclusion</SectionTitle>
           <Lead>
-            A good brand experience is <span className="text-brand">recognisable in a second and easy to keep alive</span> for years.
+            A good brand experience is <span className="text-rose">recognisable in a second and easy to keep alive</span> for years.
           </Lead>
           <div className="grid gap-4 md:grid-cols-3">
             {[
@@ -146,7 +146,7 @@ export default function BrandExperienceCaseStudy() {
               { t: "Built to last", d: "A system of sections and styles keeps new pages on-brand as the site grows." },
             ].map((x) => (
               <Card key={x.t} className="space-y-2">
-                <FontAwesomeIcon icon={faHeart} className="size-4 text-brand" />
+                <FontAwesomeIcon icon={faHeart} className="size-4 text-rose" />
                 <h3 className="text-lg font-semibold text-ink">{x.t}</h3>
                 <p className="text-sm text-ink/70">{x.d}</p>
               </Card>

@@ -25,14 +25,14 @@ import { Body, Card, FeatureCards, ImageSlot, Lead, RoleCard, SectionTitle, SubT
  */
 
 const palette = [
-  { name: "brand-900", hex: "#360a19" },
-  { name: "brand-800", hex: "#4a1024" },
-  { name: "brand-600", hex: "#56204a" },
-  { name: "brand", hex: "#673260" },
-  { name: "taupe", hex: "#857062" },
-  { name: "cream", hex: "#f3e9dc" },
-  { name: "ink", hex: "#360a19" },
-  { name: "taupe-light", hex: "#cdbfb1" },
+  { name: "night", hex: "#040d2d" },
+  { name: "brand-800", hex: "#5c2c42" },
+  { name: "surface", hex: "#0d1a40" },
+  { name: "brand", hex: "#c23f3c" },
+  { name: "taupe", hex: "#7c84b5" },
+  { name: "taupe-light", hex: "#3e4a78" },
+  { name: "ink", hex: "#fbeae8" },
+  { name: "rose", hex: "#f08a85" },
 ];
 
 const typeScale = [
@@ -106,7 +106,7 @@ export default function DesignSystemsCaseStudy() {
         <section id="challenge" className="space-y-8 scroll-mt-8 mt-[120px]">
           <SectionTitle>The Challenge</SectionTitle>
           <Lead>
-            Without a system, a growing product slowly becomes <span className="text-brand">several products that happen to share a logo.</span>
+            Without a system, a growing product slowly becomes <span className="text-rose">several products that happen to share a logo.</span>
           </Lead>
           <FeatureCards
             cols={2}
@@ -124,13 +124,13 @@ export default function DesignSystemsCaseStudy() {
         <section id="foundations" className="space-y-8 scroll-mt-8 mt-[120px]">
           <SectionTitle>Foundations</SectionTitle>
           <Lead>
-            Everything starts with <span className="text-brand">tokens</span>: named decisions for colour, type, space and depth.
+            Everything starts with <span className="text-rose">tokens</span>: named decisions for colour, type, space and depth.
           </Lead>
 
           <SubTitle note="Each colour is a token used by name, never by hex value.">Colour</SubTitle>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {palette.map((c) => (
-              <div key={c.name} className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-ink/5">
+              <div key={c.name} className="overflow-hidden rounded-xl bg-surface shadow-sm ring-1 ring-ink/5">
                 <div className="h-16" style={{ background: c.hex }} />
                 <div className="p-3">
                   <p className="text-sm font-semibold text-ink">{c.name}</p>
@@ -144,7 +144,7 @@ export default function DesignSystemsCaseStudy() {
           <Card className="divide-y divide-ink/5 !p-0">
             {typeScale.map((t) => (
               <div key={t.token} className="flex items-baseline gap-4 px-6 py-4">
-                <span className="w-24 shrink-0 text-xs font-semibold text-brand">{t.token}</span>
+                <span className="w-24 shrink-0 text-xs font-semibold text-rose">{t.token}</span>
                 <span className="flex-1 truncate text-ink" style={{ fontSize: Math.min(t.size, 36), fontWeight: t.weight }}>
                   Design once, use everywhere
                 </span>
@@ -169,7 +169,7 @@ export default function DesignSystemsCaseStudy() {
         <section id="components" className="space-y-8 scroll-mt-8 mt-[120px]">
           <SectionTitle>Components</SectionTitle>
           <Lead>
-            Components are built from tokens, with <span className="text-brand">every state designed</span>, not just the default.
+            Components are built from tokens, with <span className="text-rose">every state designed</span>, not just the default.
           </Lead>
 
           <SubTitle note="One component, every state it can be in.">Example: button states</SubTitle>
@@ -195,7 +195,7 @@ export default function DesignSystemsCaseStudy() {
         <section id="governance" className="space-y-8 scroll-mt-8 mt-[120px]">
           <SectionTitle>Adoption & Governance</SectionTitle>
           <Lead>
-            A system only works if teams use it. <span className="text-brand">Governance is designed as carefully as the components.</span>
+            A system only works if teams use it. <span className="text-rose">Governance is designed as carefully as the components.</span>
           </Lead>
           <FeatureCards
             cols={2}
@@ -212,7 +212,7 @@ export default function DesignSystemsCaseStudy() {
         <section id="impact" className="space-y-8 scroll-mt-8 mt-[120px]">
           <SectionTitle>Conclusion</SectionTitle>
           <Lead>
-            The best design systems are <span className="text-brand">invisible to users and indispensable to teams.</span>
+            The best design systems are <span className="text-rose">invisible to users and indispensable to teams.</span>
           </Lead>
           <div className="grid gap-4 md:grid-cols-3">
             {[
@@ -221,7 +221,7 @@ export default function DesignSystemsCaseStudy() {
               { t: "Room to grow", d: "New products and rebrands extend the system instead of replacing it." },
             ].map((x) => (
               <Card key={x.t} className="space-y-2">
-                <FontAwesomeIcon icon={faCircleCheck} className="size-4 text-brand" />
+                <FontAwesomeIcon icon={faCircleCheck} className="size-4 text-rose" />
                 <h3 className="text-lg font-semibold text-ink">{x.t}</h3>
                 <p className="text-sm text-ink/70">{x.d}</p>
               </Card>

@@ -49,7 +49,7 @@ const MOOD_H = 170; // experience row height (px)
 const yFor = (mood: number) => 34 + (1 - mood / 4) * (MOOD_H - 80); // y of the curve (face centre) for a mood
 const COL_W = 196, GAP = 8, SPAN_W = 6 * COL_W + 5 * GAP; // fixed block widths; the map scrolls sideways
 const cx = (i: number) => i * (COL_W + GAP) + COL_W / 2; // stage centre, px from the left of the experience block
-const TONE = { new: "#673260", old: "#776560" }; // theme: brand, muted
+const TONE = { new: "#e0625d", old: "#b3a3b8" }; // theme: brand, muted
 
 // Smooth path through stage centres (px)
 function curve(moods: number[]) {
@@ -67,7 +67,7 @@ function Face({ mood, color }: { mood: number; color: string }) {
   const mouth = mood >= 2.8 ? "M7 13 Q11 16.5 15 13" : mood >= 1.6 ? "M7.5 14 H14.5" : "M7 15.5 Q11 12 15 15.5";
   return (
     <svg viewBox="0 0 22 22" className="size-6" aria-hidden="true">
-      <circle cx="11" cy="11" r="10" fill="#fff" stroke={color} strokeWidth="1.5" />
+      <circle cx="11" cy="11" r="10" fill="#0d1a40" stroke={color} strokeWidth="1.5" />
       <circle cx="8" cy="9" r="1.1" fill={color} />
       <circle cx="14" cy="9" r="1.1" fill={color} />
       <path d={mouth} fill="none" stroke={color} strokeWidth="1.4" strokeLinecap="round" />
@@ -85,7 +85,7 @@ export default function JourneyMap() {
   const other = JOURNEYS[tab === "new" ? "old" : "new"];
   const color = TONE[tab];
 
-  const label = "sticky left-0 z-10 bg-white py-2 pr-3 text-[11px] font-medium uppercase tracking-wide text-muted shadow-[-24px_0_0_0_#fff,0_8px_0_0_#fff,-24px_8px_0_0_#fff,10px_0_12px_-10px_rgba(54,10,25,0.12)]";
+  const label = "sticky left-0 z-10 bg-surface py-2 pr-3 text-[11px] font-medium uppercase tracking-wide text-muted shadow-[-24px_0_0_0_#0d1a40,0_8px_0_0_#0d1a40,-24px_8px_0_0_#0d1a40,10px_0_12px_-10px_rgba(2,7,23,0.12)]";
   const block = "h-full rounded-xl bg-canvas px-4 py-3.5 text-[13px] leading-relaxed text-ink-soft";
   const row = (name: string, children: ReactNode) => (
     <>
@@ -95,18 +95,18 @@ export default function JourneyMap() {
   );
 
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
+    <div className="rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="tablist" aria-label="Journey" className="inline-flex rounded-full bg-canvas p-1">
           {ORDER.map((k) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${tab === k ? "bg-white text-brand-700 shadow-sm ring-1 ring-ink/5" : "text-muted hover:text-ink"}`}>
+              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${tab === k ? "bg-surface text-rose shadow-sm ring-1 ring-ink/5" : "text-muted hover:text-ink"}`}>
               {JOURNEYS[k].label}
             </button>
           ))}
         </div>
         <label className="inline-flex cursor-pointer select-none items-center gap-2 text-sm text-ink-soft">
-          <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 cursor-pointer accent-[#673260]" />
+          <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 cursor-pointer accent-[#e0625d]" />
           Compare with the {other.label.toLowerCase()}
         </label>
       </div>
@@ -123,7 +123,7 @@ export default function JourneyMap() {
           {STAGES.map((s, i) => (
             <div key={s} className="flex h-12 items-center gap-2 bg-cream/60 pl-6 pr-4 text-sm font-medium text-ink"
               style={{ clipPath: i < 5 ? "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%)" : "polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%)", ...(i === 0 ? { clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)", borderRadius: "12px 0 0 12px", paddingLeft: 16 } : {}), ...(i === 5 ? { borderRadius: "0 12px 12px 0" } : {}) }}>
-              <span className="text-[11px] font-semibold text-brand">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[11px] font-semibold text-rose">{String(i + 1).padStart(2, "0")}</span>
               {s}
             </div>
           ))}
@@ -148,7 +148,7 @@ export default function JourneyMap() {
                 return (
                   <div key={i} className="absolute size-6 -translate-x-1/2 -translate-y-1/2" style={{ left: cx(i), top: yFor(c.mood) }}>
                     <Face mood={c.mood} color={color} />
-                    <span className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/80 px-2 text-[12px] font-medium text-ink ${above ? "bottom-full mb-1.5" : "top-full mt-1.5"}`}>{c.feeling}</span>
+                    <span className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-surface/80 px-2 text-[12px] font-medium text-ink ${above ? "bottom-full mb-1.5" : "top-full mt-1.5"}`}>{c.feeling}</span>
                   </div>
                 );
               })}
@@ -164,7 +164,7 @@ export default function JourneyMap() {
           {row("KPIs", <>
             {J.cols.map((c, i) => {
               const measured = /\d/.test(c.kpi);
-              return <div key={i} className={`${block} ${measured ? "font-semibold text-brand-700" : "text-muted"}`}>{c.kpi}</div>;
+              return <div key={i} className={`${block} ${measured ? "font-semibold text-rose" : "text-muted"}`}>{c.kpi}</div>;
             })}
           </>)}
         </div>
@@ -174,7 +174,7 @@ export default function JourneyMap() {
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5"><span className="w-5 border-t-2" style={{ borderColor: color }} />{J.label}</span>
         {compare && <span className="inline-flex items-center gap-1.5"><span className="w-5 border-t-2 border-dashed" style={{ borderColor: TONE[tab === "new" ? "old" : "new"] }} />{other.label}</span>}
-        <span>KPIs in purple are measured (session length, Day-7 retention). Drag the map or use the bar to see every stage.</span>
+        <span>KPIs in red are measured (session length, Day-7 retention). Drag the map or use the bar to see every stage.</span>
       </div>
     </div>
   );

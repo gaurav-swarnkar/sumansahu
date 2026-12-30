@@ -49,10 +49,10 @@ function WorkExperienceSection() {
                 <span className="mt-2 w-px flex-1 bg-ink/10" />
               )}
             </div>
-            <div className="flex-1 space-y-3 rounded-lg bg-white/90 p-6 backdrop-blur-sm shadow-sm">
+            <div className="flex-1 space-y-3 rounded-lg bg-surface/90 p-6 backdrop-blur-sm shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-semibold text-ink">
-                  {exp.role} · <span className="text-brand">{exp.company}</span>
+                  {exp.role} · <span className="text-rose">{exp.company}</span>
                 </h3>
                 <span className="text-xs font-medium text-ink/65">
                   {exp.duration}
@@ -65,7 +65,7 @@ function WorkExperienceSection() {
               <ul className="space-y-2 pt-1">
                 {exp.points.map((point) => (
                   <li key={point} className="flex gap-3 text-sm text-ink/70">
-                    <span className="mt-0.5 text-brand">→</span>
+                    <span className="mt-0.5 text-rose">→</span>
                     <span>{point}</span>
                   </li>
                 ))}
@@ -86,18 +86,18 @@ function EducationSection() {
         {education.map((edu) => (
           <div
             key={edu.id}
-            className="rounded-[28px] overflow-hidden bg-[#f3e9dc] shadow-sm"
+            className="rounded-[28px] overflow-hidden bg-[#2c3766] shadow-sm"
           >
             {/* Image Container */}
             {edu.image && (
-              <div className="relative h-[500px] w-full overflow-hidden bg-[#f3e9dc]">
+              <div className="relative h-[500px] w-full overflow-hidden bg-[#2c3766]">
                 <img
                   src={edu.image}
                   alt={edu.degree}
                   className="h-full w-full object-cover"
                 />
                 {/* Color overlay for consistency */}
-                <div className="absolute inset-0 bg-[#f3e9dc] opacity-10 mix-blend-multiply" />
+                <div className="absolute inset-0 bg-[#2c3766] opacity-10 mix-blend-multiply" />
               </div>
             )}
 
@@ -105,14 +105,14 @@ function EducationSection() {
             <div className="space-y-6 px-10 pb-12 pt-8">
               {/* Date with accent line */}
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#5d3f47]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#e3c3c8]">
                   {edu.duration}
                 </p>
-                <div className="w-6 h-0.5 bg-[#673260]" />
+                <div className="w-6 h-0.5 bg-[#e0625d]" />
               </div>
 
               {/* Degree Title - Using Poppins (consistent with design) */}
-              <h3 className="text-xl font-bold leading-tight text-[#360a19]">
+              <h3 className="text-xl font-bold leading-tight text-[#fbeae8]">
                 {edu.degree}
               </h3>
 
@@ -120,15 +120,15 @@ function EducationSection() {
               <div className="flex items-center gap-2">
                 <FontAwesomeIcon 
                   icon={edu.institution === "Self-directed" ? faPen : faUniversity} 
-                  className="w-3.5 h-3.5 text-[#673260]" 
+                  className="w-3.5 h-3.5 text-[#e0625d]" 
                 />
-                <p className="text-sm font-medium text-[#673260]">
+                <p className="text-sm font-medium text-[#e0625d]">
                   {edu.institution}
                 </p>
               </div>
 
               {/* Description */}
-              <p className="text-base leading-relaxed text-[#5d3f47]">
+              <p className="text-base leading-relaxed text-[#e3c3c8]">
                 {edu.description}
               </p>
             </div>
@@ -146,7 +146,7 @@ function AchievementsSection() {
       
       {/* Award Description Card */}
       <div className="absolute inset-0 flex items-end justify-start p-8 sm:p-12">
-        <div className="w-fit space-y-3 rounded-lg bg-white/80 px-6 py-4">
+        <div className="w-fit space-y-3 rounded-lg bg-surface/80 px-6 py-4">
           <h3 className="inline-block border-b-4 border-brand pb-2 text-[clamp(24px,3vw,40px)] font-semibold leading-tight text-ink drop-shadow-lg">
             Service Award
           </h3>
@@ -195,7 +195,7 @@ export default function AboutPage() {
   const split = useSplitVariants();
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-white">
+    <section className="relative min-h-screen w-full overflow-hidden bg-night">
       {/* ambient blobs */}
 
       <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[minmax(360px,32%)_1fr]">
@@ -206,7 +206,7 @@ export default function AboutPage() {
               <button
                 onClick={() => window.history.back()}
                 aria-label="Go back"
-                className="group flex size-12 shrink-0 items-center justify-center rounded-full bg-cream text-brand transition-colors hover:bg-brand-600 hover:text-white"
+                className="group flex size-12 shrink-0 items-center justify-center rounded-full bg-cream text-rose transition-colors hover:bg-brand-600 hover:text-white"
               >
                 <ArrowForward className="size-5 rotate-180 transition-transform duration-300 group-hover:rotate-135" />
               </button>
@@ -266,7 +266,7 @@ export default function AboutPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="absolute inset-0 flex flex-col overflow-y-auto bg-white px-4 py-12 lg:px-16 lg:py-20"
+                className="absolute inset-0 flex flex-col overflow-y-auto bg-surface px-4 py-12 lg:px-16 lg:py-20"
               >
                 <SectionContent sectionId={activeSection} />
               </motion.div>

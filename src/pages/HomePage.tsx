@@ -58,7 +58,7 @@ function AnimatedTitle() {
     return (
       <>
         {text.slice(0, start)}
-        <span className="text-brand font-semibold">{highlight}</span>
+        <span className="text-rose font-semibold">{highlight}</span>
         {text.slice(start + highlight.length)}
       </>
     );
@@ -98,8 +98,8 @@ function CtaButton({
   
   const variantClasses = {
     primary: "bg-brand text-white hover:bg-brand-600",
-    secondary: "bg-white text-brand border-2 border-brand hover:bg-brand hover:text-white",
-    tertiary: "bg-transparent text-brand border-2 border-brand hover:bg-brand hover:text-white",
+    secondary: "bg-surface text-rose border-2 border-brand hover:bg-brand hover:text-white",
+    tertiary: "bg-transparent text-rose border-2 border-brand hover:bg-brand hover:text-white",
   };
   
   return (
@@ -123,7 +123,7 @@ export default function HomePage() {
   const handleNavigation = (path: string) => navigate(path);
 
   return (
-    <section className="relative w-full h-screen flex flex-col overflow-hidden bg-white">
+    <section className="relative w-full h-screen flex flex-col overflow-hidden bg-night">
       
       {/* floating dots on the light side (desktop) */}
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[60%] lg:block">
@@ -162,9 +162,9 @@ export default function HomePage() {
 
         {/* right image panel */}
         <motion.div variants={split.right}
-          className="relative h-full w-full bg-brand"
+          className="relative h-full w-full midnight-wash"
         >
-          <div className="absolute right-0 top-0 h-full w-full bg-brand" />
+          <div className="absolute right-0 top-0 h-full w-full midnight-wash" />
           <PurplePanelAmbient />
           <div className="absolute right-[21%] top-[7%] h-[86%] w-[80%] border-4 border-white" />
           <HeroPortrait className="absolute bottom-0 right-[24%] h-[100%] w-auto object-contain drop-shadow-2xl" />
@@ -242,7 +242,7 @@ export default function HomePage() {
                       result.push(
                         <span
                           key={result.length}
-                          className={currentSpanHighlighted ? "text-brand font-semibold" : ""}
+                          className={currentSpanHighlighted ? "text-rose font-semibold" : ""}
                         >
                           {currentSpanText}
                         </span>
@@ -259,7 +259,7 @@ export default function HomePage() {
                   result.push(
                     <span
                       key={result.length}
-                      className={currentSpanHighlighted ? "text-brand font-semibold" : ""}
+                      className={currentSpanHighlighted ? "text-rose font-semibold" : ""}
                     >
                       {currentSpanText}
                     </span>
@@ -295,7 +295,7 @@ export default function HomePage() {
       </div>
 
       {/* Bottom Navigation Menu - Mobile Only */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 w-full px-4 py-4 bg-white border-t border-ink/10 flex flex-col gap-3">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 w-full px-4 py-4 bg-surface border-t border-ink/10 flex flex-col gap-3">
         <div className="flex gap-3">
           <button
             onClick={() => handleNavigation("/projects")}
@@ -305,7 +305,7 @@ export default function HomePage() {
           </button>
           <button
             onClick={() => handleNavigation("/about")}
-            className="flex-1 h-[52px] bg-white text-brand font-semibold text-sm border-2 border-brand rounded-full transition-all hover:bg-brand hover:text-white active:scale-95"
+            className="flex-1 h-[52px] bg-surface text-rose font-semibold text-sm border-2 border-brand rounded-full transition-all hover:bg-brand hover:text-white active:scale-95"
           >
             My Journey
           </button>
@@ -313,13 +313,13 @@ export default function HomePage() {
         <div className="hidden flex gap-3">
           <button
             onClick={() => handleNavigation("/about")}
-            className="flex-1 h-[52px] bg-white text-brand font-semibold text-sm border-2 border-brand rounded-full transition-all hover:bg-brand hover:text-white active:scale-95"
+            className="flex-1 h-[52px] bg-surface text-rose font-semibold text-sm border-2 border-brand rounded-full transition-all hover:bg-brand hover:text-white active:scale-95"
           >
             Experience
           </button>
           <button
             onClick={() => window.open("https://sumansahu.in", "_blank")}
-            className="flex-1 h-[52px] bg-white text-brand font-semibold text-sm border-2 border-brand rounded-full transition-all hover:bg-brand hover:text-white active:scale-95"
+            className="flex-1 h-[52px] bg-surface text-rose font-semibold text-sm border-2 border-brand rounded-full transition-all hover:bg-brand hover:text-white active:scale-95"
           >
             Watch
           </button>

@@ -11,8 +11,8 @@ import { useState } from "react";
  */
 
 type Hub = "drop" | "balanced" | "long";
-const C: Record<Hub, string> = { drop: "#b64a54", balanced: "#a8722f", long: "#6d6b45" };
-const SHARED_ALL = "#673260";
+const C: Record<Hub, string> = { drop: "#d9544f", balanced: "#a8803f", long: "#6b78b0" };
+const SHARED_ALL = "#e0625d";
 const W = 1200, H = 800, Y0 = 55; // visible canvas: y from Y0 to Y0 + H
 
 const HUBS: { id: Hub; x: number; y: number; title: string[]; sub: string }[] = [
@@ -107,7 +107,7 @@ export default function SegmentMindMap() {
   const L = leaf != null ? LEAVES[leaf] : null;
 
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
+    <div className="rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-ink/70">
           {focus ? (
@@ -119,7 +119,7 @@ export default function SegmentMindMap() {
         <div className="flex flex-wrap gap-2" role="group" aria-label="Highlight an outcome">
           {HUBS.map((h) => (
             <button key={h.id} onClick={() => pick(h.id)} aria-pressed={focus === h.id}
-              className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${focus === h.id ? "bg-ink text-white" : "bg-ink/5 text-ink/70 hover:bg-ink/10"}`}>
+              className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${focus === h.id ? "bg-brand-800 text-white" : "bg-ink/5 text-ink/70 hover:bg-ink/10"}`}>
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: C[h.id] }} />
               {h.title.join(" ")}
             </button>
@@ -174,10 +174,10 @@ export default function SegmentMindMap() {
               <g key={i} opacity={on(p.groups) ? 1 : 0.12} style={{ ...fade, cursor: "help" }}
                 onPointerEnter={() => setLeaf(i)} onPointerLeave={() => setLeaf((v) => (v === i ? null : v))} onClick={() => setLeaf(i)}>
                 <path d={connector(p, q, 9, 3, 1.1)} fill={color} opacity={hot ? 1 : 0.75} />
-                <circle cx={q.x} cy={q.y} r={hot ? DOT + 2 : DOT} fill={color} stroke="#fff" strokeWidth={2} />
+                <circle cx={q.x} cy={q.y} r={hot ? DOT + 2 : DOT} fill={color} stroke="#0d1a40" strokeWidth={2} />
                 <circle cx={q.x} cy={q.y} r={26} fill="transparent" />
                 <text textAnchor={anchor} className={`text-[15px] ${hot ? "fill-ink font-semibold" : "fill-ink/75 font-medium"}`}
-                  style={{ paintOrder: "stroke", stroke: "#fff", strokeWidth: 4, strokeLinejoin: "round" }}>
+                  style={{ paintOrder: "stroke", stroke: "#0d1a40", strokeWidth: 4, strokeLinejoin: "round" }}>
                   {l.label.map((t, j) => <tspan key={j} x={tx} y={ty + j * lh}>{t}</tspan>)}
                 </text>
                 <title>{`${l.note} (${l.source})`}</title>

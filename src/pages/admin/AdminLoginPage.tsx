@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
         </div>
 
         {/* Login Form */}
-        <div className="bg-white rounded-2xl shadow-2xl p-8 backdrop-blur-sm border border-brand/10">
+        <div className="bg-surface rounded-2xl shadow-2xl p-8 backdrop-blur-sm border border-brand/10">
           <form onSubmit={handleLogin} className="space-y-6">
             {/* Username Field */}
             <div className="space-y-2">
@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
               <div className="relative">
                 <FontAwesomeIcon 
                   icon={faUser} 
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 text-brand/60"
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2 text-rose/60"
                 />
                 <input
                   type="text"
@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
               <div className="relative">
                 <FontAwesomeIcon 
                   icon={faLock} 
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 text-brand/60"
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2 text-rose/60"
                 />
                 <input
                   type="password"

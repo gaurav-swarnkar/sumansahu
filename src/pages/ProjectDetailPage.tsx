@@ -175,7 +175,7 @@ export default function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <section className="relative min-h-screen w-full overflow-hidden bg-white flex items-center justify-center">
+      <section className="relative min-h-screen w-full overflow-hidden bg-night flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-ink mb-4">Project Not Found</h1>
           <button
@@ -191,7 +191,7 @@ export default function ProjectDetailPage() {
 
 
   return (
-    <section className="relative min-h-screen w-full overflow-x-clip bg-white">
+    <section className="relative min-h-screen w-full overflow-x-clip bg-night">
 
       <div
         className="relative z-10 min-h-screen w-full lg:flex"
@@ -208,14 +208,14 @@ export default function ProjectDetailPage() {
             onClick={() => setIsMenuHeld(true)}
             onFocus={(e) => e.target.matches(":focus-visible") && setIsMenuHeld(true)}
             onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(":hover") && setIsMenuHeld(false)}
-            className="absolute inset-0 max-h-screen overflow-hidden bg-white shadow-[12px_0_24px_rgba(0,0,0,0.08)]"
+            className="absolute inset-0 max-h-screen overflow-hidden bg-night shadow-[12px_0_24px_rgba(0,0,0,0.08)]"
           >
 
             {/* Back button: same place whether the menu is open or closed */}
             <button
               onClick={() => navigate("/projects")}
               aria-label="Back to projects"
-              className="group absolute left-1.5 top-8 z-10 flex items-center gap-3 text-sm font-semibold text-brand"
+              className="group absolute left-1.5 top-8 z-10 flex items-center gap-3 text-sm font-semibold text-rose"
             >
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-cream transition-colors group-hover:bg-brand-600 group-hover:text-white">
                 <ArrowForward className="size-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-0.5" />
@@ -258,7 +258,7 @@ export default function ProjectDetailPage() {
             {/* Closed: one dot per section (a picture of the menu; hovering opens the real one) */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-y-0 left-0 w-12 bg-white/95 pt-24 transition-opacity ${
+              className={`pointer-events-none absolute inset-y-0 left-0 w-12 bg-surface/95 pt-24 transition-opacity ${
                 isMenuOpen ? "opacity-0 duration-200" : "opacity-100 delay-200 duration-400"
               }`}
             >
@@ -278,9 +278,9 @@ export default function ProjectDetailPage() {
         <motion.div variants={split.right} 
           ref={contentPanelRef}
           onScroll={handleScroll}
-          className={`relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-white ${
+          className={`relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-night ${
             // tablets: a swipe also lands on one slide at a time
-            isPresentation ? "lg:pointer-coarse:snap-y lg:pointer-coarse:snap-mandatory" : "on-white"
+            isPresentation ? "lg:pointer-coarse:snap-y lg:pointer-coarse:snap-mandatory" : "on-dark"
           }`}
         >
           <PageReadyContext.Provider value={ready}>
@@ -305,13 +305,13 @@ export default function ProjectDetailPage() {
               </nav>
             }
             stickyTabs={
-              <div ref={tabsRef} className="hide-scrollbar flex gap-1 overflow-x-auto border-b border-ink/10 bg-white/95 px-3 shadow-sm backdrop-blur">
+              <div ref={tabsRef} className="hide-scrollbar flex gap-1 overflow-x-auto border-b border-ink/10 bg-surface/95 px-3 shadow-sm backdrop-blur">
                 {project.contents.map((c, i) => (
                   <button
                     key={c.id}
                     data-tab={i}
                     onClick={() => scrollToSection(i)}
-                    className={`relative shrink-0 whitespace-nowrap px-3 py-3.5 text-sm font-semibold transition-colors ${i === activeContent ? "text-brand" : "text-ink/70"}`}
+                    className={`relative shrink-0 whitespace-nowrap px-3 py-3.5 text-sm font-semibold transition-colors ${i === activeContent ? "text-rose" : "text-ink/70"}`}
                   >
                     {c.label}
                     {i === activeContent && <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-brand" />}

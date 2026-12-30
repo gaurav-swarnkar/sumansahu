@@ -64,7 +64,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-canvas via-brand/5 to-canvas">
       {/* Header */}
-      <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-brand/10 shadow-sm">
+      <div className="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-brand/10 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-ink">Workshop Analytics</h1>
@@ -73,7 +73,7 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={handleExport}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand/10 text-brand font-medium hover:bg-brand/20 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand/10 text-rose font-medium hover:bg-brand/20 transition-colors"
             >
               <FontAwesomeIcon icon={faDownload} /> Export CSV
             </button>
@@ -92,11 +92,11 @@ export default function AdminDashboardPage() {
         {/* KPI Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {/* Total Visitors */}
-          <div className="bg-white rounded-xl shadow-sm p-6 border border-brand/10 hover:shadow-md transition-shadow">
+          <div className="bg-surface rounded-xl shadow-sm p-6 border border-brand/10 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-ink/70">Total Visitors</h3>
               <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
-                <FontAwesomeIcon icon={faUsers} className="text-brand" />
+                <FontAwesomeIcon icon={faUsers} className="text-rose" />
               </div>
             </div>
             <p className="text-3xl font-bold text-ink">{analytics.totalVisitors}</p>
@@ -104,11 +104,11 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Unique Sources */}
-          <div className="bg-white rounded-xl shadow-sm p-6 border border-brand/10 hover:shadow-md transition-shadow">
+          <div className="bg-surface rounded-xl shadow-sm p-6 border border-brand/10 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-ink/70">Traffic Sources</h3>
               <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
-                <FontAwesomeIcon icon={faLink} className="text-brand" />
+                <FontAwesomeIcon icon={faLink} className="text-rose" />
               </div>
             </div>
             <p className="text-3xl font-bold text-ink">{Object.keys(analytics.sourceBreakdown).length}</p>
@@ -116,11 +116,11 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Versions Tracked */}
-          <div className="bg-white rounded-xl shadow-sm p-6 border border-brand/10 hover:shadow-md transition-shadow">
+          <div className="bg-surface rounded-xl shadow-sm p-6 border border-brand/10 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-ink/70">Versions Tracked</h3>
               <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
-                <FontAwesomeIcon icon={faTag} className="text-brand" />
+                <FontAwesomeIcon icon={faTag} className="text-rose" />
               </div>
             </div>
             <p className="text-3xl font-bold text-ink">{Object.keys(analytics.versionBreakdown).length}</p>
@@ -128,11 +128,11 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Last Updated */}
-          <div className="bg-white rounded-xl shadow-sm p-6 border border-brand/10 hover:shadow-md transition-shadow">
+          <div className="bg-surface rounded-xl shadow-sm p-6 border border-brand/10 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-sm font-semibold text-ink/70">Last Updated</h3>
               <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
-                <FontAwesomeIcon icon={faCalendar} className="text-brand" />
+                <FontAwesomeIcon icon={faCalendar} className="text-rose" />
               </div>
             </div>
             <p className="text-lg font-bold text-ink">{new Date().toLocaleTimeString()}</p>
@@ -143,9 +143,9 @@ export default function AdminDashboardPage() {
         {/* Analytics Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Top Traffic Sources */}
-          <div className="bg-white rounded-xl shadow-sm p-6 border border-brand/10">
+          <div className="bg-surface rounded-xl shadow-sm p-6 border border-brand/10">
             <div className="flex items-center gap-2 mb-6">
-              <FontAwesomeIcon icon={faLink} className="text-brand" />
+              <FontAwesomeIcon icon={faLink} className="text-rose" />
               <h2 className="text-lg font-bold text-ink">Top Traffic Sources</h2>
             </div>
             
@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
                         <p className="text-xs text-ink/65">{item.count} visitor{item.count !== 1 ? 's' : ''}</p>
                       </div>
                     </div>
-                    <div className="bg-brand/20 text-brand font-bold px-3 py-1 rounded-full text-sm">
+                    <div className="bg-brand/20 text-rose font-bold px-3 py-1 rounded-full text-sm">
                       {((item.count / analytics.totalVisitors) * 100).toFixed(1)}%
                     </div>
                   </div>
@@ -176,9 +176,9 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Top Versions */}
-          <div className="bg-white rounded-xl shadow-sm p-6 border border-brand/10">
+          <div className="bg-surface rounded-xl shadow-sm p-6 border border-brand/10">
             <div className="flex items-center gap-2 mb-6">
-              <FontAwesomeIcon icon={faTag} className="text-brand" />
+              <FontAwesomeIcon icon={faTag} className="text-rose" />
               <h2 className="text-lg font-bold text-ink">Version Distribution</h2>
             </div>
             
@@ -195,7 +195,7 @@ export default function AdminDashboardPage() {
                         <p className="text-xs text-ink/65">{item.count} visitor{item.count !== 1 ? 's' : ''}</p>
                       </div>
                     </div>
-                    <div className="bg-brand/20 text-brand font-bold px-3 py-1 rounded-full text-sm">
+                    <div className="bg-brand/20 text-rose font-bold px-3 py-1 rounded-full text-sm">
                       {((item.count / analytics.totalVisitors) * 100).toFixed(1)}%
                     </div>
                   </div>
@@ -210,9 +210,9 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent Events */}
-        <div className="bg-white rounded-xl shadow-sm p-6 border border-brand/10 mt-8">
+        <div className="bg-surface rounded-xl shadow-sm p-6 border border-brand/10 mt-8">
           <h2 className="text-lg font-bold text-ink mb-6 flex items-center gap-2">
-            <FontAwesomeIcon icon={faChartBar} className="text-brand" />
+            <FontAwesomeIcon icon={faChartBar} className="text-rose" />
             Recent Visitors
           </h2>
           
@@ -232,7 +232,7 @@ export default function AdminDashboardPage() {
                     <tr key={idx} className="border-b border-brand/5 hover:bg-brand/5 transition-colors">
                       <td className="py-3 px-4 text-sm text-ink">{new Date(event.timestamp).toLocaleTimeString()}</td>
                       <td className="py-3 px-4 text-sm">
-                        <span className="bg-brand/10 text-brand px-3 py-1 rounded-full text-xs font-semibold">
+                        <span className="bg-brand/10 text-rose px-3 py-1 rounded-full text-xs font-semibold">
                           {event.source}
                         </span>
                       </td>

@@ -97,7 +97,7 @@ export default function ConnectButton({
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3 }}
-                className="absolute -bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white text-taupe px-3 py-1.5 rounded-full text-xs font-medium shadow-lg border border-taupe/20"
+                className="absolute -bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap bg-surface text-taupe px-3 py-1.5 rounded-full text-xs font-medium shadow-lg border border-taupe/20"
               >
                 Let's Connect
               </motion.div>
@@ -108,7 +108,7 @@ export default function ConnectButton({
         {/* Button */}
         <button
           onClick={() => setIsDrawerOpen(true)}
-          className="relative flex items-center justify-center size-12 sm:size-[54px] rounded-full bg-white text-brand border-2 border-brand hover:bg-brand hover:text-white transition-colors duration-300"
+          className="relative flex items-center justify-center size-12 sm:size-[54px] rounded-full bg-surface text-rose border-2 border-brand hover:bg-brand hover:text-white transition-colors duration-300"
           title="Start a chat"
         >
           <FontAwesomeIcon icon={faComment} className="text-lg sm:text-xl" />
@@ -123,7 +123,7 @@ export default function ConnectButton({
           style={{ top: '16px' }}
           title="Contact"
         >
-          <FontAwesomeIcon icon={faComment} className="text-brand text-lg" />
+          <FontAwesomeIcon icon={faComment} className="text-rose text-lg" />
         </button>
       )}
 
@@ -147,7 +147,7 @@ export default function ConnectButton({
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: 400, opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              className="fixed inset-0 z-50 h-screen w-full sm:max-w-[420px] sm:right-0 sm:left-auto overflow-y-auto bg-white shadow-2xl flex flex-col"
+              className="fixed inset-0 z-50 h-screen w-full sm:max-w-[420px] sm:right-0 sm:left-auto overflow-y-auto bg-surface shadow-2xl flex flex-col"
             >
               {/* Close Button */}
               <button
@@ -194,7 +194,7 @@ export default function ConnectButton({
                       href="https://www.linkedin.com/in/suman-sahu/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex size-12 items-center justify-center rounded-full bg-white/30 backdrop-blur-sm transition-all hover:bg-white/50"
+                      className="flex size-12 items-center justify-center rounded-full bg-white/30 backdrop-blur-sm transition-all hover:bg-surface/50"
                       title="LinkedIn"
                     >
                       <FontAwesomeIcon icon={faLinkedin} style={{ fontSize: '20px' }} className="text-white" />
@@ -203,7 +203,7 @@ export default function ConnectButton({
                       href="https://www.behance.net/sumansahu2"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex size-12 items-center justify-center rounded-full bg-white/30 backdrop-blur-sm transition-all hover:bg-white/50"
+                      className="flex size-12 items-center justify-center rounded-full bg-white/30 backdrop-blur-sm transition-all hover:bg-surface/50"
                       title="Behance"
                     >
                       <FontAwesomeIcon icon={faBehance} style={{ fontSize: '20px' }} className="text-white" />
@@ -212,7 +212,7 @@ export default function ConnectButton({
                       href="https://medium.com/@2013sumansahu"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex size-12 items-center justify-center rounded-full bg-white/30 backdrop-blur-sm transition-all hover:bg-white/50"
+                      className="flex size-12 items-center justify-center rounded-full bg-white/30 backdrop-blur-sm transition-all hover:bg-surface/50"
                       title="Medium"
                     >
                       <FontAwesomeIcon icon={faMedium} style={{ fontSize: '20px' }} className="text-white" />
@@ -255,7 +255,7 @@ export default function ConnectButton({
                         <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/10 transition-all group-hover:bg-brand/20">
                           <FontAwesomeIcon
                             icon={faEnvelope}
-                            className="size-5 text-brand"
+                            className="size-5 text-rose"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -279,7 +279,7 @@ export default function ConnectButton({
                             <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/10 transition-all group-hover:bg-brand/20">
                               <FontAwesomeIcon
                                 icon={faPhone}
-                                className="size-5 text-brand/50"
+                                className="size-5 text-rose/50"
                               />
                             </div>
                             <div className="flex-1 min-w-0">
@@ -297,7 +297,7 @@ export default function ConnectButton({
                             <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/10 transition-all group-hover:bg-brand/20">
                               <FontAwesomeIcon
                                 icon={faPhone}
-                                className="size-5 text-brand"
+                                className="size-5 text-rose"
                               />
                             </div>
                             <div className="flex-1 min-w-0">
@@ -309,7 +309,7 @@ export default function ConnectButton({
                           </a>
                         )}
                         {!/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) && (
-                          <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-ink text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                          <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-brand-800 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                             Can't make a call from desktop
                           </div>
                         )}
@@ -326,7 +326,7 @@ export default function ConnectButton({
                         className="group flex items-center gap-4 rounded-lg bg-brand/5 px-5 py-4 transition-all hover:bg-brand/10"
                       >
                         <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/10 transition-all group-hover:bg-brand/20">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" className="size-5 text-brand fill-current">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" className="size-5 text-rose fill-current">
                             <path d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/>
                           </svg>
                         </div>
@@ -349,7 +349,7 @@ export default function ConnectButton({
                         <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/10 transition-all group-hover:bg-brand/20">
                           <FontAwesomeIcon
                             icon={faPaperPlane}
-                            className="size-5 text-brand"
+                            className="size-5 text-rose"
                           />
                         </div>
                         <div className="flex-1 min-w-0 text-left">
@@ -380,7 +380,7 @@ export default function ConnectButton({
                           onChange={(e) =>
                             setFormData({ ...formData, name: e.target.value })
                           }
-                          className="w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-sm text-ink placeholder-ink/40 transition-all focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                          className="w-full rounded-lg border border-ink/20 bg-surface px-4 py-3 text-sm text-ink placeholder-ink/40 transition-all focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                           placeholder="Enter your name"
                         />
                       </div>
@@ -396,7 +396,7 @@ export default function ConnectButton({
                           onChange={(e) =>
                             setFormData({ ...formData, email: e.target.value })
                           }
-                          className="w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-sm text-ink placeholder-ink/40 transition-all focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                          className="w-full rounded-lg border border-ink/20 bg-surface px-4 py-3 text-sm text-ink placeholder-ink/40 transition-all focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                           placeholder="you@example.com"
                         />
                       </div>
@@ -412,7 +412,7 @@ export default function ConnectButton({
                           onChange={(e) =>
                             setFormData({ ...formData, phone: e.target.value })
                           }
-                          className="w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-sm text-ink placeholder-ink/40 transition-all focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                          className="w-full rounded-lg border border-ink/20 bg-surface px-4 py-3 text-sm text-ink placeholder-ink/40 transition-all focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                           placeholder="+91-XXXXXXXXXX"
                         />
                       </div>
@@ -428,7 +428,7 @@ export default function ConnectButton({
                           onChange={(e) =>
                             setFormData({ ...formData, message: e.target.value })
                           }
-                          className="w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-sm text-ink placeholder-ink/40 resize-none transition-all focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                          className="w-full rounded-lg border border-ink/20 bg-surface px-4 py-3 text-sm text-ink placeholder-ink/40 resize-none transition-all focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                           placeholder="Tell me about your project..."
                         />
                       </div>
@@ -443,9 +443,9 @@ export default function ConnectButton({
                         <button
                           type="button"
                           onClick={() => setShowForm(false)}
-                          className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-ink transition-all hover:text-brand"
+                          className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-ink transition-all hover:text-rose"
                         >
-                          <ArrowForward className="size-4 text-ink rotate-180 transition-all hover:text-brand" />
+                          <ArrowForward className="size-4 text-ink rotate-180 transition-all hover:text-rose" />
                           Back
                         </button>
                       </div>

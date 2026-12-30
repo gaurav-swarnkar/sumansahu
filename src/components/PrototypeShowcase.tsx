@@ -23,7 +23,7 @@ function Tabs({ tabs, active, onPick, label, dark = false }: { tabs: ShowcaseTab
           aria-selected={i === active}
           onClick={() => onPick(i)}
           className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-            i === active ? (dark ? "bg-white text-ink" : "bg-ink text-white shadow-sm") : dark ? "text-white/70 hover:text-white" : "text-ink/70 hover:text-ink"
+            i === active ? (dark ? "bg-surface text-ink" : "bg-brand-800 text-white shadow-sm") : dark ? "text-white/70 hover:text-white" : "text-ink/70 hover:text-ink"
           }`}
         >
           {t.label}
@@ -97,7 +97,7 @@ export default function PrototypeShowcase({ tabs, title = "Interactive prototype
             role="dialog"
             aria-modal="true"
             aria-label={`${title} — full screen`}
-            className="fixed inset-0 z-[1000] flex flex-col items-center bg-[#2a0712]/90 backdrop-blur-sm"
+            className="fixed inset-0 z-[1000] flex flex-col items-center bg-[#040d2d]/90 backdrop-blur-sm"
             onClick={(e) => e.target === e.currentTarget && setFull(false)}
           >
             <div className="flex w-full items-center justify-between gap-3 px-4 py-4 sm:px-6" style={{ maxWidth: fitWidth ? fitWidth + 32 : undefined }}>
@@ -113,7 +113,7 @@ export default function PrototypeShowcase({ tabs, title = "Interactive prototype
                 <button
                   onClick={() => setFull(false)}
                   aria-label="Close full screen"
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-transform hover:scale-[1.03]"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-surface px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-transform hover:scale-[1.03]"
                 >
                   <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                     <path d="M2 2l8 8M10 2l-8 8" />

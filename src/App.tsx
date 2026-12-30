@@ -94,5 +94,5 @@ export default function App() {
     if (!isAdmin) trackVisitor();
   }, []);
 
-  return <div className="min-h-screen w-full bg-white">{isAdmin ? <AdminRoutes /> : <SiteRoutes />}</div>;
+  return <div className="min-h-screen w-full bg-night">{isAdmin ? <AdminRoutes /> : <SiteRoutes />}</div>;
 }

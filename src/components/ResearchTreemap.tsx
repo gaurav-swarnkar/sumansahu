@@ -17,7 +17,7 @@ type Outcome = { name: string; summary: string; color: string; accent: string; f
 
 const OUTCOMES: Outcome[] = [
   {
-    name: "Planning vs. execution gap", color: "#e3cddd", accent: "#673260",
+    name: "Planning vs. execution gap", color: "#3d2650", accent: "#f08a85",
     summary: "Aspirations don't match the time students really have, so plans fail again and again.",
     findings: [
       { label: "Plans don't fit around school and activities", n: 11 },
@@ -27,7 +27,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Absence of self-correction", color: "#f0dcd9", accent: "#8a3f4b",
+    name: "Absence of self-correction", color: "#4a2040", accent: "#f5a5a0",
     summary: "One missed session cascades into abandoning the whole plan.",
     findings: [
       { label: "One missed session derails the week", n: 10 },
@@ -36,7 +36,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Need for transparency", color: "#f3e3cf", accent: "#754d1f",
+    name: "Need for transparency", color: "#3a3040", accent: "#e6cda5",
     summary: "Students want the reasoning behind a plan, not a rigid prescription.",
     findings: [
       { label: "Want the 'why' behind each suggestion", n: 8 },
@@ -45,7 +45,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Activity vs. learning confusion", color: "#e4dacf", accent: "#57562f",
+    name: "Activity vs. learning confusion", color: "#22316a", accent: "#b9c2ea",
     summary: "Success is measured in ticks and minutes, not in what was learned.",
     findings: [
       { label: "Track time and ticks, not learning", n: 7 },
@@ -54,7 +54,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Forward-looking guidance", color: "#ece4dc", accent: "#6b594c",
+    name: "Forward-looking guidance", color: "#1c2a58", accent: "#d5cfe0",
     summary: "Students need to know what's next, not only what's been done.",
     findings: [
       { label: "Don't know what to study next", n: 7 },
@@ -151,8 +151,8 @@ export default function ResearchTreemap() {
   const act = active && OUTCOMES[active.g].findings[active.f];
 
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
-      <div ref={box} className="relative w-full overflow-hidden rounded-2xl bg-white" style={{ height }} onMouseLeave={() => setActive(null)}>
+    <div className="rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
+      <div ref={box} className="relative w-full overflow-hidden rounded-2xl bg-surface" style={{ height }} onMouseLeave={() => setActive(null)}>
         {sections.map((S, g) => {
           const o = OUTCOMES[g], max = Math.max(...o.findings.map((f) => f.n));
           const head = S.h > HEAD + 40 ? HEAD : 0;

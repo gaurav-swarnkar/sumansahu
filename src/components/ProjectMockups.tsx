@@ -8,7 +8,7 @@ import type { Project } from "../data/projects";
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl bg-white p-3 text-ink shadow-[0_12px_32px_rgba(54,10,25,0.35)] ${className}`}>
+    <div className={`rounded-2xl bg-surface p-3 text-ink shadow-[0_12px_32px_rgba(2,7,23,0.35)] ${className}`}>
       {children}
     </div>
   );
@@ -45,7 +45,7 @@ function StudyPlannerMockup({ detailed = false }: { detailed?: boolean }) {
             <p className="text-[10px] font-medium text-muted">Today</p>
             <p className="text-sm font-semibold leading-tight">Mon, 12 Nov</p>
           </div>
-          <span className="flex items-center gap-1 rounded-full bg-cream px-2 py-1 text-[9px] font-semibold text-brand">
+          <span className="flex items-center gap-1 rounded-full bg-cream px-2 py-1 text-[9px] font-semibold text-rose">
             <Sparkle className="size-2.5" /> AI plan
           </span>
         </div>
@@ -63,8 +63,8 @@ function StudyPlannerMockup({ detailed = false }: { detailed?: boolean }) {
       <Card className="w-[96px] shrink-0 text-center">
         <div className="relative mx-auto size-14">
           <svg viewBox="0 0 36 36" className="size-full -rotate-90">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#f3e9dc" strokeWidth="4" />
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#673260" strokeWidth="4" strokeDasharray="94.2" strokeDashoffset="26" strokeLinecap="round" />
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#2c3766" strokeWidth="4" />
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#e0625d" strokeWidth="4" strokeDasharray="94.2" strokeDashoffset="26" strokeLinecap="round" />
           </svg>
           <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold">72%</span>
         </div>
@@ -112,9 +112,9 @@ function TruckFillMockup({ detailed = false }: { detailed?: boolean }) {
             />
           ))}
         </div>
-        <div className="flex h-12 w-9 flex-col justify-between rounded-r-lg rounded-tl-lg bg-ink/80 p-1">
-          <span className="h-3 rounded-sm bg-white/70" />
-          <span className="mx-auto size-2 rounded-full bg-white/50" />
+        <div className="flex h-12 w-9 flex-col justify-between rounded-r-lg rounded-tl-lg bg-night/80 p-1">
+          <span className="h-3 rounded-sm bg-surface/70" />
+          <span className="mx-auto size-2 rounded-full bg-surface/50" />
         </div>
       </div>
 
@@ -134,7 +134,7 @@ function TruckFillMockup({ detailed = false }: { detailed?: boolean }) {
       )}
 
       <div className="mt-3 flex items-start gap-2 rounded-xl bg-cream/60 p-2">
-        <Sparkle className="mt-0.5 size-3 shrink-0 text-brand" />
+        <Sparkle className="mt-0.5 size-3 shrink-0 text-rose" />
         <p className="text-[10px] leading-snug text-ink-soft">
           Agent rearranged 4 pallets for better weight balance. 18 of 20 slots used, so one trip saved.
         </p>
@@ -163,7 +163,7 @@ function RecipeStockMockup({ detailed = false }: { detailed?: boolean }) {
           <p className="text-[10px] font-medium text-muted">Recipe</p>
           <p className="text-sm font-semibold leading-tight">Paneer Tikka · 4 servings</p>
         </div>
-        <span className="flex items-center gap-1 rounded-full bg-cream px-2 py-1 text-[9px] font-semibold text-brand">
+        <span className="flex items-center gap-1 rounded-full bg-cream px-2 py-1 text-[9px] font-semibold text-rose">
           <Sparkle className="size-2.5" /> Auto-mapped
         </span>
       </div>
@@ -171,7 +171,7 @@ function RecipeStockMockup({ detailed = false }: { detailed?: boolean }) {
         {rows.map((r) => (
           <li key={r.ingredient} className="flex items-center gap-1.5 rounded-lg bg-canvas px-2 py-1.5">
             <span className="min-w-0 flex-1 truncate text-[10px] font-medium">{r.ingredient}</span>
-            <svg viewBox="0 0 16 16" className="size-3 shrink-0 text-brand" fill="none" aria-hidden="true">
+            <svg viewBox="0 0 16 16" className="size-3 shrink-0 text-rose" fill="none" aria-hidden="true">
               <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span className="min-w-0 flex-1 truncate text-[10px] text-ink-soft">{r.stock}</span>
@@ -185,7 +185,7 @@ function RecipeStockMockup({ detailed = false }: { detailed?: boolean }) {
       <button
         type="button"
         tabIndex={-1}
-        className="mt-3 w-full rounded-lg bg-ink py-1.5 text-[10px] font-semibold text-white"
+        className="mt-3 w-full rounded-lg bg-brand-800 py-1.5 text-[10px] font-semibold text-white"
       >
         Update stock in one click
       </button>
@@ -202,7 +202,7 @@ function BrandWebsiteMockup({ detailed = false }: { detailed?: boolean }) {
           {["bg-red-400", "bg-amber-400", "bg-emerald-400"].map((c) => (
             <span key={c} className={`size-2 rounded-full ${c}`} />
           ))}
-          <span className="ml-2 h-3 flex-1 rounded-full bg-white" />
+          <span className="ml-2 h-3 flex-1 rounded-full bg-surface" />
         </div>
         <div className="space-y-2.5 p-3">
           <div className="flex items-center justify-between">
@@ -244,11 +244,11 @@ function DesignSystemMockup({ detailed = false }: { detailed?: boolean }) {
       <Card>
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold">Components</p>
-          <span className="rounded-full bg-cream px-2 py-0.5 text-[9px] font-semibold text-brand">v3.2</span>
+          <span className="rounded-full bg-cream px-2 py-0.5 text-[9px] font-semibold text-rose">v3.2</span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <span className="rounded-lg bg-brand px-3 py-1.5 text-[10px] font-semibold text-white">Primary</span>
-          <span className="rounded-lg border border-brand px-3 py-1.5 text-[10px] font-semibold text-brand">Secondary</span>
+          <span className="rounded-lg border border-brand px-3 py-1.5 text-[10px] font-semibold text-rose">Secondary</span>
           <span className="rounded-lg bg-canvas px-3 py-1.5 text-[10px] font-semibold text-ink/70">Ghost</span>
         </div>
         <div className="mt-3 flex items-center gap-2 rounded-lg border border-ink/10 px-2 py-1.5">
@@ -256,14 +256,14 @@ function DesignSystemMockup({ detailed = false }: { detailed?: boolean }) {
           <span className="size-3 rounded-full border-2 border-brand" />
         </div>
         <div className="mt-3 flex items-center gap-2">
-          <span className="relative h-4 w-7 rounded-full bg-brand"><span className="absolute right-0.5 top-0.5 size-3 rounded-full bg-white" /></span>
+          <span className="relative h-4 w-7 rounded-full bg-brand"><span className="absolute right-0.5 top-0.5 size-3 rounded-full bg-surface" /></span>
           <span className="flex size-4 items-center justify-center rounded bg-brand text-[9px] text-white">✓</span>
           <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-semibold text-emerald-700">Success</span>
           <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-semibold text-amber-700">Pending</span>
         </div>
       </Card>
       <Card className="grid grid-cols-5 gap-1.5">
-        {["#360a19", "#4a1024", "#56204a", "#673260", "#f3e9dc"].map((c) => (
+        {["#5c2c42", "#874a57", "#c23f3c", "#f08a85", "#3e4a78"].map((c) => (
           <div key={c} className="space-y-1">
             <span className="block h-7 rounded-md" style={{ background: c }} />
             <span className="block h-1 rounded bg-ink/10" />
@@ -275,7 +275,7 @@ function DesignSystemMockup({ detailed = false }: { detailed?: boolean }) {
           {[24, 18, 14, 12].map((sz) => (
             <div key={sz} className="flex items-baseline gap-2">
               <span className="w-8 text-[9px] text-muted">{sz}px</span>
-              <span className="h-2 rounded bg-ink/70" style={{ width: sz * 5 }} />
+              <span className="h-2 rounded bg-night/70" style={{ width: sz * 5 }} />
             </div>
           ))}
         </Card>

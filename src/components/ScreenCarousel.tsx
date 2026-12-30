@@ -19,7 +19,7 @@ function Arrow({ dir, onClick, disabled, className = "" }: { dir: "prev" | "next
       onClick={onClick}
       disabled={disabled}
       aria-label={dir === "prev" ? "Previous slide" : "Next slide"}
-      className={`flex size-10 items-center justify-center rounded-full bg-white text-brand shadow-md ring-1 ring-ink/5 transition hover:bg-cream disabled:opacity-30 ${className}`}
+      className={`flex size-10 items-center justify-center rounded-full bg-brand text-white shadow-md ring-1 ring-ink/5 transition hover:bg-brand-600 disabled:opacity-30 ${className}`}
     >
       <FontAwesomeIcon icon={dir === "prev" ? faChevronLeft : faChevronRight} className="size-4" />
     </button>
@@ -50,8 +50,8 @@ export default function ScreenCarousel({ slides, size = "screen" }: { slides: Sl
             <div key={i} className="relative w-full shrink-0 snap-center">
               {s.html ? <PrototypeFrame page={s.html} title={s.title} /> : <ProjectImage src={s.src} alt={s.title} size={size} />}
               {/* Explanation block */}
-              <div className={size === "ui" ? "mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:p-5" : "mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-sm sm:bg-white/90 sm:p-5 sm:shadow-lg sm:backdrop-blur-md"}>
-                <p className="text-xs font-semibold text-brand">
+              <div className={size === "ui" ? "mt-3 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-ink/5 sm:p-5" : "mt-3 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-ink/5 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-sm sm:bg-surface/90 sm:p-5 sm:shadow-lg sm:backdrop-blur-md"}>
+                <p className="text-xs font-semibold text-rose">
                   {String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
                 </p>
                 <h3 className="mt-1 text-lg font-semibold text-ink">{s.title}</h3>

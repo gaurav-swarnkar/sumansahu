@@ -5,85 +5,90 @@
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
-  /* ---- Portfolio palette ----
-   * Plum #673260 leads, taupe #857062 and cream #F3E9DC support it, burgundy
-   * #360A19 is the darkest tone (text, dark panels). Page backgrounds are white;
-   * canvas is a light cream for tiles inside white cards. */
-  --color-brand: #673260;
-  --color-brand-600: #56204a;
-  --color-brand-700: #4f1638;
-  --color-brand-800: #4a1024;
-  --color-brand-900: #360a19;
-  --color-taupe: #857062;
-  --color-taupe-light: #cdbfb1;
-  --color-cream: #f3e9dc;
-  --color-canvas: #fbf7f1;
-  --color-ink: #360a19;
-  --color-ink-soft: #5d3f47;
-  --color-muted: #776560;
+  /* ---- Portfolio palette: Midnight Blush ----
+   * A dark theme. Deep indigo is the page (night) with lighter steps for cards
+   * (surface), tiles (canvas) and chips (cream). Corset red fills buttons
+   * (brand), blush red is for text and icons (rose), twilight is brand-700/800,
+   * dusk blue is taupe / taupe-light. ink is the light body text. */
+  --color-brand: #c23f3c;
+  --color-brand-600: #a83231;
+  --color-brand-700: #7a3a4e;
+  --color-brand-800: #5c2c42;
+  --color-brand-900: #0b1638;
+  --color-taupe: #7c84b5;
+  --color-taupe-light: #3e4a78;
+  --color-cream: #1c2a58;
+  --color-rose: #f08a85;
+  --color-night: #040d2d;
+  --color-surface: #0d1a40;
+  --color-canvas: #122048;
+  --color-ink: #fbeae8;
+  --color-ink-soft: #e3c3c8;
+  --color-muted: #b3a3b8;
 
-  /* Tailwind's own ramps, retuned so charts, tags and states sit in the same family:
-   * purple = plum, green / emerald = taupe-light, yellow / amber = sand, red = berry */
-  --color-purple-50: #faf4f8;
-  --color-purple-100: #f3e4ef;
-  --color-purple-200: #e3cddd;
-  --color-purple-300: #cfa8c4;
-  --color-purple-400: #b27fa5;
-  --color-purple-500: #8a4a7c;
-  --color-purple-600: #673260;
-  --color-purple-700: #56204a;
-  --color-green-50: #f5f3ec;
-  --color-green-100: #e9e6d9;
-  --color-green-200: #d3cfb8;
-  --color-green-300: #b5b192;
-  --color-green-400: #8f8c66;
-  --color-green-500: #6d6b45;
-  --color-green-600: #57562f;
-  --color-green-700: #474626;
-  --color-green-800: #38371e;
-  --color-emerald-50: #f5f3ec;
-  --color-emerald-100: #e9e6d9;
-  --color-emerald-200: #d3cfb8;
-  --color-emerald-300: #b5b192;
-  --color-emerald-400: #8f8c66;
-  --color-emerald-500: #6d6b45;
-  --color-emerald-600: #57562f;
-  --color-emerald-700: #474626;
-  --color-emerald-800: #38371e;
-  --color-yellow-50: #fbf5ec;
-  --color-yellow-100: #f5e8d6;
-  --color-yellow-200: #ecd4b4;
-  --color-yellow-300: #e0bc8c;
-  --color-yellow-400: #d3a368;
-  --color-yellow-500: #b9833f;
-  --color-yellow-600: #8f5f27;
-  --color-yellow-700: #754d1f;
-  --color-yellow-800: #5e3e1a;
-  --color-amber-50: #fbf5ec;
-  --color-amber-100: #f5e8d6;
-  --color-amber-200: #ecd4b4;
-  --color-amber-300: #e0bc8c;
-  --color-amber-400: #d3a368;
-  --color-amber-500: #b9833f;
-  --color-amber-600: #8f5f27;
-  --color-amber-700: #754d1f;
-  --color-amber-800: #5e3e1a;
-  --color-red-50: #fbf0f0;
-  --color-red-100: #f5dfdf;
-  --color-red-200: #eac2c3;
-  --color-red-300: #dc9da0;
-  --color-red-400: #cb7278;
-  --color-red-500: #b64a54;
-  --color-red-600: #9c3945;
-  --color-red-700: #802f39;
-  --color-red-800: #69272f;
-  --color-blue-100: #ece4dc;
-  --color-blue-600: #6b594c;
-  --color-slate-50: #fbf7f1;
-  --color-slate-200: #e6dcd1;
-  --color-slate-400: #9a897c;
-  --color-slate-500: #776560;
-  --color-slate-700: #5d3f47;
+  /* Tailwind's own ramps, retuned and turned around for the dark theme (50 is the
+   * darkest tint, 800 the lightest text): green / emerald = dusk blue (good),
+   * red = corset red (bad), yellow / amber = gold, purple = twilight to blush */
+  --color-purple-50: #1c1a45;
+  --color-purple-100: #2c2250;
+  --color-purple-200: #4a2f58;
+  --color-purple-300: #7a4a66;
+  --color-purple-400: #a86478;
+  --color-purple-500: #c97f8f;
+  --color-purple-600: #f08a85;
+  --color-purple-700: #f5a5a0;
+  --color-green-50: #131f4a;
+  --color-green-100: #1c2b5c;
+  --color-green-200: #2c3c74;
+  --color-green-300: #4c5a94;
+  --color-green-400: #6b78b0;
+  --color-green-500: #8a96cc;
+  --color-green-600: #a3aede;
+  --color-green-700: #b9c2ea;
+  --color-green-800: #d0d6f3;
+  --color-emerald-50: #131f4a;
+  --color-emerald-100: #1c2b5c;
+  --color-emerald-200: #2c3c74;
+  --color-emerald-300: #4c5a94;
+  --color-emerald-400: #6b78b0;
+  --color-emerald-500: #8a96cc;
+  --color-emerald-600: #a3aede;
+  --color-emerald-700: #b9c2ea;
+  --color-emerald-800: #d0d6f3;
+  --color-yellow-50: #231f3a;
+  --color-yellow-100: #3a3040;
+  --color-yellow-200: #5c4a48;
+  --color-yellow-300: #8c7150;
+  --color-yellow-400: #c6a26a;
+  --color-yellow-500: #d0ae78;
+  --color-yellow-600: #dcbd8c;
+  --color-yellow-700: #e6cda5;
+  --color-yellow-800: #efdcbf;
+  --color-amber-50: #231f3a;
+  --color-amber-100: #3a3040;
+  --color-amber-200: #5c4a48;
+  --color-amber-300: #8c7150;
+  --color-amber-400: #c6a26a;
+  --color-amber-500: #d0ae78;
+  --color-amber-600: #dcbd8c;
+  --color-amber-700: #e6cda5;
+  --color-amber-800: #efdcbf;
+  --color-red-50: #2a1436;
+  --color-red-100: #40193a;
+  --color-red-200: #6b2a42;
+  --color-red-300: #a03f4a;
+  --color-red-400: #d65f5c;
+  --color-red-500: #d9544f;
+  --color-red-600: #f08a85;
+  --color-red-700: #f5a5a0;
+  --color-red-800: #f9c3bf;
+  --color-blue-100: #1c2b5c;
+  --color-blue-600: #a3aede;
+  --color-slate-50: #122048;
+  --color-slate-200: #2c3766;
+  --color-slate-400: #8d93b8;
+  --color-slate-500: #a5a9c8;
+  --color-slate-700: #d5cfe0;
 
   --breakpoint-xs: 375px;
 
@@ -126,10 +131,24 @@
   font: 500 max(calc(14 * var(--m)), calc(18 * var(--u))) / 1.3333 var(--font-lt-text);
 }
 
-/* White cards on the white page need an edge to stay readable as cards */
-.on-white :is(.bg-white, .bg-white\/90, .bg-white\/70):is(.rounded-lg, .rounded-xl, .rounded-2xl) {
-  outline: 1px solid rgb(133 112 98 / 0.28);
+/* Watercolour wash: indigo at the top running into twilight and blush red */
+@utility midnight-wash {
+  background-color: #1a1b45;
+  background-image:
+    radial-gradient(75% 55% at 100% 100%, rgb(214 95 92 / 0.95) 0%, transparent 75%),
+    radial-gradient(70% 50% at 0% 85%, rgb(135 74 87 / 0.9) 0%, transparent 75%),
+    linear-gradient(170deg, #071238 0%, #1f1d48 45%, #6a3552 100%);
+}
+
+/* Cards sit one step above the dark page and get a fine edge */
+.on-dark .bg-surface:is(.rounded-lg, .rounded-xl, .rounded-2xl) {
+  outline: 1px solid rgb(240 138 133 / 0.16);
   outline-offset: -1px;
+}
+
+/* Headings carry the red foreground, body text stays light for reading */
+:is(h1, h2, h3).text-ink {
+  color: var(--color-rose);
 }
 
 html,
@@ -140,6 +159,8 @@ body,
 
 body {
   margin: 0;
+  background: var(--color-night);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   background: var(--color-canvas);
   color: var(--color-ink);

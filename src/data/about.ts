@@ -35,7 +35,7 @@ export const journeyTimeline: JourneyStage[] = [
     year: "Jan – Jun 2019",
     description:
       "Sharpened a creative lens, learning to tune design solutions around specific user needs.",
-    gradient: "bg-gradient-to-br from-brand-700 via-[#4a1024] to-[#360a19]",
+    gradient: "bg-gradient-to-br from-brand-700 via-[#5c2c42] to-[#040d2d]",
     icon: faPalette,
   },
   {
@@ -43,7 +43,7 @@ export const journeyTimeline: JourneyStage[] = [
     year: "Aug 2019 – Mar 2021",
     description:
       "UI Designer at Greenbook Labs, Bhilai — first go-to-market work on a performance-tracking platform and an ad-network SaaS product.",
-    gradient: "bg-gradient-to-br from-brand-800 to-[#2a0712]",
+    gradient: "bg-gradient-to-br from-brand-800 to-[#040d2d]",
     icon: faBullseye,
   },
   {

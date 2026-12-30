@@ -29,12 +29,12 @@ export function Body({ children }: { children: ReactNode }) {
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5 ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl bg-surface p-6 shadow-sm ring-1 ring-ink/5 ${className}`}>{children}</div>;
 }
 
 export function IconChip({ icon }: { icon: IconDefinition }) {
   return (
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-rose">
       <FontAwesomeIcon icon={icon} className="size-5" />
     </span>
   );
@@ -63,7 +63,7 @@ export function RoleCard({ title, meta, text }: { title: string; meta: string; t
           <img src={sumansahuImage} alt="Suman Sahu" className="h-full w-full object-cover" />
         </div>
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">{title}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose">{title}</p>
           <h3 className="text-2xl font-bold text-ink">Suman Sahu</h3>
           <p className="text-sm text-ink/70">{meta}</p>
         </div>
@@ -89,12 +89,12 @@ export function ProcessSteps({ steps }: { steps: { icon: IconDefinition; title: 
   return (
     <ol className="relative grid gap-4 md:grid-cols-3 lg:grid-cols-6">
       {steps.map((s, i) => (
-        <li key={s.title} className="rounded-2xl p-4 bg-white shadow-sm ring-1 ring-ink/5">
+        <li key={s.title} className="rounded-2xl p-4 bg-surface shadow-sm ring-1 ring-ink/5">
           <div className="flex items-center gap-2">
             <span className="flex size-9 items-center justify-center rounded-full bg-brand text-white">
               <FontAwesomeIcon icon={s.icon} className="size-4" />
             </span>
-            <span className="text-xs font-semibold text-brand">0{i + 1}</span>
+            <span className="text-xs font-semibold text-rose">0{i + 1}</span>
           </div>
           <p className="mt-3 font-semibold text-ink">{s.title}</p>
           <p className="mt-1 text-xs leading-relaxed text-ink/70">{s.text}</p>
