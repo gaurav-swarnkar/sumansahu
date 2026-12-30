@@ -105,6 +105,21 @@
   --color-lt-press: #c23e2b;
 }
 
+/* Bright version of the home page (lib/theme.ts): the same names, light values */
+.theme-light {
+  --color-brand-900: #5c1f3a;
+  --color-taupe: #6a6f9a;
+  --color-taupe-light: #e3bfb4;
+  --color-cream: #fbe9e1;
+  --color-rose: #b93a36;
+  --color-night: #fff6f1;
+  --color-surface: #ffffff;
+  --color-canvas: #fff6f1;
+  --color-ink: #1b1140;
+  --color-ink-soft: #1b1140;
+  --color-muted: #6b6080;
+}
+
 /* LetsTransport type styles. Sizes are the Figma pixels times --u (set in
  * TruckFill.tsx), which follows the screen, with a readable minimum. */
 @utility lt-headline {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { DeskScene } from "./desk-scene/desk-scene";
 import stillImage from "../assets/images/home/desk-scene-still.png";
+import stillImageLight from "../assets/images/home/desk-scene-still-light.png";
 
 const ALT = "3D scene of Suman working at a desk beside a planning board, with a potted plant and a dog wagging its tail";
 
@@ -14,7 +15,9 @@ const ACTION =
  * The two buttons do the same for keyboard and screen reader users, and show only on focus.
  * The parent decides the size, so `className` must give it a height.
  */
-export default function HeroScene({ className = "" }: { className?: string }) {
+type Props = { className?: string; theme?: "dark" | "light" };
+
+export default function HeroScene({ className = "", theme = "dark" }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const scene = useRef<DeskScene | null>(null);
   const [ready, setReady] = useState(false);
@@ -31,7 +34,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       started = true;
       import("./desk-scene/desk-scene")
         .then(({ mountDeskScene }) => {
-          if (!gone) scene.current = mountDeskScene(container, { onReady: () => setReady(true), onError: () => setReady(false) });
+          if (!gone) scene.current = mountDeskScene(container, { theme, onReady: () => setReady(true), onError: () => setReady(false) });
         })
         .catch(() => setReady(false));
     });
@@ -43,12 +46,12 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       scene.current?.();
       scene.current = null;
     };
-  }, []);
+  }, [theme]);
 
   return (
     <div className={`relative ${className}`}>
       <img
-        src={stillImage}
+        src={theme === "light" ? stillImageLight : stillImage}
         alt={ALT}
         className={`pointer-events-none absolute inset-0 size-full object-contain transition-opacity duration-300 ${ready ? "opacity-0" : ""}`}
       />

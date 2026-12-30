@@ -9,6 +9,8 @@ import modelUrl from './desk-scene.glb?url';
 import { createReactions, type Reactions } from './desk-scene-reactions';
 
 export interface DeskSceneOptions {
+  /** The page background the scene sits on. Default: dark. */
+  theme?: 'dark' | 'light';
   /** Called after the first frame is drawn. Hide the fallback image here. */
   onReady?: () => void;
   /** Called if WebGL or the model is unavailable. Keep the fallback image. */
@@ -38,6 +40,7 @@ const ELEVATION = (10.5 * Math.PI) / 180;
  * Returns a function that stops it and frees everything it created.
  */
 export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions = {}): DeskScene {
+  const light = options.theme === 'light';
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -68,9 +71,9 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
   camera.position.copy(TARGET).addScaledVector(view, -DISTANCE);
   camera.lookAt(TARGET);
 
-  addLights(scene);
+  addLights(scene, light);
 
-  const floor = new Mesh(new PlaneGeometry(9, 9), new ShadowMaterial({ opacity: 0.38, color: 0x02061c }));
+  const floor = new Mesh(new PlaneGeometry(9, 9), new ShadowMaterial(light ? { opacity: 0.2, color: 0x7a3f5c } : { opacity: 0.38, color: 0x02061c }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
@@ -166,6 +169,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
         camera,
         container,
         screenRight: new Vector3(Math.cos(AZIMUTH), 0, Math.sin(AZIMUTH)),
+        light,
         canAnimate: () => !reducedMotion.matches,
       });
       resize();
@@ -200,9 +204,10 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
   });
 }
 
-function addLights(scene: Scene) {
-  scene.add(new AmbientLight(0xe2c8e6, 1.25));
-  scene.add(new HemisphereLight(0xfff0ee, 0x9a6a9c, 0.85));
+function addLights(scene: Scene, light: boolean) {
+  // On a bright page the fill is cleaner and stronger, and the violet edge light is softer.
+  scene.add(new AmbientLight(light ? 0xfff1ea : 0xe2c8e6, light ? 1.32 : 1.25));
+  scene.add(new HemisphereLight(0xfff0ee, light ? 0xd9a7a0 : 0x9a6a9c, light ? 0.92 : 0.85));
 
   const right = new Vector3(Math.cos(AZIMUTH), 0, Math.sin(AZIMUTH));
   const away = new Vector3(Math.sin(AZIMUTH), 0, -Math.cos(AZIMUTH));
@@ -226,7 +231,7 @@ function addLights(scene: Scene) {
   key.shadow.bias = -0.0004;
 
   directional(0xead6ff, 0.75, at(-3, -1.2, 1.8), fromBlender(0, 0.3, 0.7));
-  directional(0xa487ff, 1.3, at(-1.2, 2.6, 2.8), fromBlender(-0.2, 0.3, 0.8));
+  directional(light ? 0xd9c8ff : 0xa487ff, light ? 0.8 : 1.3, at(-1.2, 2.6, 2.8), fromBlender(-0.2, 0.3, 0.8));
 
   // Warm pool of light under the lamp on the board.
   const lamp = new SpotLight(0xffa050, 1.9, 1.9, 0.95, 1, 1.6);

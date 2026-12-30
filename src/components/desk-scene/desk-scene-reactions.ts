@@ -29,9 +29,9 @@ export interface Reactions {
 }
 
 export function createReactions(options: {
-  model: Group; clip: AnimationClip; camera: Camera; container: HTMLElement; screenRight: Vector3; canAnimate: () => boolean;
+  model: Group; clip: AnimationClip; camera: Camera; container: HTMLElement; screenRight: Vector3; light: boolean; canAnimate: () => boolean;
 }): Reactions {
-  const { model, clip, camera, container, screenRight, canAnimate } = options;
+  const { model, clip, camera, container, screenRight, light, canAnimate } = options;
   model.updateMatrixWorld(true);
 
   // ---- find the parts
@@ -160,10 +160,11 @@ export function createReactions(options: {
   bubble.setAttribute('role', 'status');
   bubble.style.cssText =
     'position:absolute;left:0;top:0;opacity:0;transform-origin:14% 118%;transition:opacity .18s ease,scale .32s cubic-bezier(.3,1.6,.5,1);' +
-    'scale:.4;padding:.5em .85em;border-radius:1.1em;background:#fff;color:#1b1140;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 6px 18px rgba(2,6,28,.35);';
+    'scale:.4;padding:.5em .85em;border-radius:1.1em;font-weight:600;line-height:1.2;white-space:nowrap;' +
+    `background:${light ? '#5b34a8' : '#fff'};color:${light ? '#fff' : '#1b1140'};box-shadow:${light ? '0 4px 20px rgba(122,63,92,.28)' : '0 6px 18px rgba(2,6,28,.35)'};`;
   const words = document.createElement('span');
   const tail = document.createElement('span');
-  tail.style.cssText = 'position:absolute;left:1em;bottom:-.42em;width:.95em;height:.95em;background:#fff;border-radius:0 0 .25em 0;transform:skewX(28deg) rotate(45deg);z-index:-1;';
+  tail.style.cssText = 'position:absolute;left:1em;bottom:-.42em;width:.95em;height:.95em;background:inherit;border-radius:0 0 .25em 0;transform:skewX(28deg) rotate(45deg);z-index:-1;';
   bubble.append(words, tail);
   bubble.style.isolation = 'isolate';
   layer.appendChild(bubble);
@@ -213,7 +214,7 @@ export function createReactions(options: {
     const at = dogHead.getWorldPosition(new Vector3());
     at.y += 0.13;
     const p = toScreen(at);
-    z.style.cssText = `position:absolute;left:${p.x.toFixed(1)}px;top:${(p.y - size).toFixed(1)}px;font-size:${size.toFixed(1)}px;font-weight:700;line-height:1;color:#ffd9c7;text-shadow:0 2px 8px rgba(2,6,28,.6);opacity:0;`;
+    z.style.cssText = `position:absolute;left:${p.x.toFixed(1)}px;top:${(p.y - size).toFixed(1)}px;font-size:${size.toFixed(1)}px;font-weight:700;line-height:1;color:${light ? '#6b3fb5' : '#ffd9c7'};text-shadow:${light ? 'none' : '0 2px 8px rgba(2,6,28,.6)'};opacity:0;`;
     layer.appendChild(z);
     const rise = unit() * 0.2;
     if (still) {
