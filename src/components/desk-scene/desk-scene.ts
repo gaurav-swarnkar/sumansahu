@@ -59,6 +59,8 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
   canvas.setAttribute('aria-hidden', 'true');
   // Listens for clicks and taps only, so touch and wheel scrolling work as usual.
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;';
+  // Hidden until the first picture is drawn, so an empty canvas never flashes.
+  canvas.style.visibility = 'hidden';
   container.appendChild(canvas);
 
   const scene = new Scene();
@@ -90,8 +92,9 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
-    // Clamp long gaps so the motion never jumps after a stall.
-    const delta = Math.min((now - last) / 1000, 0.1);
+    // Clamp long gaps so the motion never jumps after a stall, and never step back:
+    // the first frame's timestamp can be a little older than `last`.
+    const delta = Math.min(Math.max((now - last) / 1000, 0), 0.1);
     last = now;
     reactions?.update(delta);
     draw();
@@ -175,6 +178,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
       });
       resize();
       draw();
+      canvas.style.visibility = '';
       updatePlayback();
       options.onReady?.();
     },
@@ -235,11 +239,21 @@ function addLights(scene: Scene, light: boolean) {
   directional(light ? 0xfff0e6 : 0xa487ff, light ? 0.8 : 1.3, at(-1.2, 2.6, 2.8), fromBlender(-0.2, 0.3, 0.8));
 
   // Warm pool of light under the lamp on the board.
-  const lamp = new SpotLight(0xffa050, 1.9, 1.9, 0.95, 1, 1.6);
+  const lamp = new SpotLight(0xffa050, light ? 0.8 : 1.9, 1.9, 0.95, 1, 1.6);
   lamp.position.copy(fromBlender(0.86, 0.5, 1.78));
   lamp.target.position.copy(fromBlender(1.12, 0.5, 1.25));
   scene.add(lamp, lamp.target);
 }
+
+/** Bright theme: the board and the laptop screen get light colours of their own. */
+const BRIGHT = ([
+  [0x9a78b4, 0xe4e4e3], // board
+  [0xdcc9e4, 0xffffff], // paper on the board
+  [0x8b6bb8, 0x77757a], // drawing on the paper
+  [0x5a48b0, 0xfbf8f5], // laptop screen
+  [0xc3aeeb, 0xd9d3cd], // screen: card and text lines
+  [0x8d74d6, 0xef8478], // screen: top bar and picture
+] as const).map(([from, to]) => [new Color(from), new Color(to)] as const);
 
 /**
  * Bright theme: purples become neutral greys and the jeans become a muted denim.
@@ -256,6 +270,11 @@ function toneDownBlues(root: Group) {
     done.add(colors);
     for (let i = 0; i < colors.count; i += 1) {
       color.setRGB(colors.getX(i), colors.getY(i), colors.getZ(i), LinearSRGBColorSpace);
+      const swap = BRIGHT.find(([from]) => Math.abs(from.r - color.r) + Math.abs(from.g - color.g) + Math.abs(from.b - color.b) < 0.012);
+      if (swap) {
+        colors.setXYZ(i, swap[1].r, swap[1].g, swap[1].b);
+        continue;
+      }
       color.getHSL(hsl, SRGBColorSpace);
       const hue = hsl.h * 360;
       if (hue < 200 || hue > 318 || hsl.s < 0.06) continue;

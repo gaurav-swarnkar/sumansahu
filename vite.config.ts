@@ -20,6 +20,8 @@ export default defineConfig(({ mode }) => {
           entryFileNames: 'assets/js/[name].js',
           chunkFileNames: 'assets/js/[name].[hash].js',
           assetFileNames: (assetInfo) => {
+            // the hash makes browsers load a changed picture of the home page scene
+            if (/^desk-scene-still.*\.webp$/.test(assetInfo.name)) return 'assets/images/[name].[hash].[ext]'
             const info = assetInfo.name.split('.')
             const ext = info[info.length - 1]
             if (/png|jpe?g|gif|tiff|bmp|ico/i.test(ext)) {

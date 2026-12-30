@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { DeskScene } from "./desk-scene/desk-scene";
-import stillImage from "../assets/images/home/desk-scene-still.png";
-import stillImageLight from "../assets/images/home/desk-scene-still-light.png";
+import stillImage from "../assets/images/home/desk-scene-still.webp";
+import stillImageLight from "../assets/images/home/desk-scene-still-light.webp";
 
 const ALT = "3D scene of Suman working at a desk beside a planning board, with a potted plant and a dog wagging its tail";
 
@@ -53,6 +53,7 @@ export default function HeroScene({ className = "", theme = "dark" }: Props) {
       <img
         src={theme === "light" ? stillImageLight : stillImage}
         alt={ALT}
+        data-no-skeleton
         className={`pointer-events-none absolute inset-0 size-full object-contain transition-opacity duration-300 ${ready ? "opacity-0" : ""}`}
       />
       <div ref={box} className="absolute inset-0 overflow-hidden" />

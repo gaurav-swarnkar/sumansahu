@@ -1,18 +1,25 @@
 import {
-  AnimationAction, AnimationClip, AnimationMixer, Bone, Box3, BoxGeometry, Camera, Group, KeyframeTrack, LoopOnce, LoopRepeat,
-  Matrix4, Mesh, MeshBasicMaterial, Object3D, Quaternion, Raycaster, SkinnedMesh, SphereGeometry, Vector2, Vector3,
+  AnimationAction, AnimationClip, AnimationMixer, Bone, Box3, BoxGeometry, Camera, Group, KeyframeTrack, CatmullRomCurve3, LoopOnce, LoopRepeat,
+  Matrix4, Mesh, MeshBasicMaterial, Object3D, Quaternion, Raycaster, SkinnedMesh, SphereGeometry, TubeGeometry, Vector2, Vector3,
 } from 'three';
 
 /** Where each part sits on the exported timeline, in seconds. Matches hi.py. */
 const FPS = 24;
-const LOOP = 19;
-const SEATED = { start: 480 / FPS, length: 4.6, fadeIn: 0.4, fadeOut: 0.3, bubbleAt: 0.75, bubbleFor: 2.7 };
-const STANDING = { start: 610 / FPS, length: 3.6, fadeIn: 0.55, fadeOut: 0.6, bubbleAt: 0.4, bubbleFor: 2.6 };
+/** One round of work. She does two: the first trip is for the pink note, the second to write on the paper. */
+const ROUND = 19;
+const LOOP = ROUND * 2;
+const SEATED = { start: 936 / FPS, length: 4.6, fadeIn: 0.4, fadeOut: 0.3, bubbleAt: 0.75, bubbleFor: 2.7 };
+const STANDING = { start: 1066 / FPS, length: 3.6, fadeIn: 0.55, fadeOut: 0.6, bubbleAt: 0.4, bubbleFor: 2.6 };
 /** Parts of the loop where each greeting can start. Between them she is sitting down or getting up. */
-const isSeated = (t: number) => t < 5.65 || t > 17.2;
-const isStanding = (t: number) => t > 6.9 && t < 16;
-/** While the pink note is in her hand it has to follow the hand. */
+const isSeated = (t: number) => t % ROUND < 5.65 || t % ROUND > 17.2;
+const isStanding = (t: number) => t % ROUND > 6.9 && t % ROUND < 16;
+/** While the pink note or the pen is in her hand it has to follow the hand. */
 const holdsNote = (t: number) => t > 10.05 && t < 12.25;
+const holdsPen = (t: number) => t > ROUND + 6.8 && t < ROUND + 16.2;
+/** The handwriting: when it is written, and when the paper is cleared for the next time. */
+const WRITE_START = ROUND + 10.05;
+const WRITE_END = ROUND + 12.35;
+const CLEAR_START = ROUND + 1;
 const DOG_SECONDS = 5.2;
 
 type Greeting = typeof SEATED;
@@ -58,12 +65,13 @@ export function createReactions(options: {
   const hand = bone(woman, 'handR');
   const dogHead = bone(dog, 'head');
   const note = node('Mesh_Note');
+  const pen = node('Mesh_Pen');
 
   // ---- split the exported timeline: her loop, everything around her, and the two greetings
   const personNodes = new Set<string>(woman.skeleton.bones.map((b) => b.name));
   const clipNode = (track: KeyframeTrack) => track.name.slice(0, track.name.lastIndexOf('.'));
   const isBody = (track: KeyframeTrack) => personNodes.has(clipNode(track)) || /Woman/.test(clipNode(track));
-  const isPerson = (track: KeyframeTrack) => isBody(track) || /CTRL_|Note/.test(clipNode(track));
+  const isPerson = (track: KeyframeTrack) => isBody(track) || /CTRL_|Note|Pen/.test(clipNode(track));
   const sample = (track: KeyframeTrack, time: number): number[] =>
     Array.from((track as unknown as { createInterpolant(): { evaluate(t: number): ArrayLike<number> } }).createInterpolant().evaluate(time));
   const make = (track: KeyframeTrack, times: number[], values: number[]): KeyframeTrack => {
@@ -81,26 +89,26 @@ export function createReactions(options: {
     }
     return make(track, times, values);
   };
-  const loopPart = (track: KeyframeTrack) => {
+  const loopPart = (length: number) => (track: KeyframeTrack) => {
     const size = track.getValueSize();
     const times: number[] = [];
     const values: number[] = [];
     track.times.forEach((time, i) => {
-      if (time >= LOOP - 1e-4) return;
+      if (time >= length - 1e-4) return;
       times.push(time);
       values.push(...Array.from(track.values.slice(i * size, (i + 1) * size)));
     });
-    times.push(LOOP);
-    values.push(...sample(track, LOOP));
+    times.push(length);
+    values.push(...sample(track, length));
     return make(track, times, values);
   };
   const personTracks = clip.tracks.filter(isPerson);
-  const lifeTracks = personTracks.map(loopPart);
+  const lifeTracks = personTracks.map(loopPart(LOOP));
   const seatedTracks = personTracks.map((t) => cut(t, SEATED.start, SEATED.length));
   const standingTracks = personTracks.map((t) => (isBody(t) ? cut(t, STANDING.start, STANDING.length) : t));
 
   const mixer = new AnimationMixer(model);
-  const around = mixer.clipAction(new AnimationClip('around', LOOP, clip.tracks.filter((t) => !isPerson(t)).map(loopPart)));
+  const around = mixer.clipAction(new AnimationClip('around', ROUND, clip.tracks.filter((t) => !isPerson(t)).map(loopPart(ROUND))));
   const life = mixer.clipAction(new AnimationClip('life', LOOP, lifeTracks));
   around.setLoop(LoopRepeat, Infinity).play();
   life.setLoop(LoopRepeat, Infinity).play();
@@ -109,7 +117,7 @@ export function createReactions(options: {
   // ---- greeting
   let pending = false;
   let greeting: { kind: Greeting; action: AnimationAction; clip: AnimationClip; clock: number } | null = null;
-  let noteInHand: Matrix4 | null = null;
+  let held: { object: Object3D; offset: Matrix4 } | null = null;
 
   const startGreeting = (kind: Greeting) => {
     const now = life.time;
@@ -117,7 +125,8 @@ export function createReactions(options: {
     // She stays where she is: keep her place on the floor, and hold everything the greeting does not move.
     const place = hips.getWorldPosition(new Vector3());
     const tracks = (kind === SEATED ? seatedTracks : standingTracks).map((track, i) => {
-      const moves = kind === SEATED ? !/Note/.test(track.name) : isBody(track);
+      const grips = holdsPen(now) && /^fing[AB]R/.test(clipNode(track));
+      const moves = kind === SEATED ? !/Note|Pen/.test(track.name) : isBody(track) && !grips;
       if (!moves) return make(track, [0], sample(lifeTracks[i], now));
       if (kind === STANDING && clipNode(track) === hips.name && track.name.endsWith('.position')) {
         const start = new Vector3().fromArray(track.values, 0).applyMatrix4(hips.parent!.matrixWorld);
@@ -131,8 +140,8 @@ export function createReactions(options: {
     action.setLoop(LoopOnce, 1);
     action.clampWhenFinished = true;
     action.setEffectiveWeight(0).play();
-    noteInHand = kind === STANDING && holdsNote(now)
-      ? hand.matrixWorld.clone().invert().multiply(note.matrixWorld) : null;
+    const object = kind !== STANDING ? null : holdsNote(now) ? note : holdsPen(now) ? pen : null;
+    held = object && { object, offset: hand.matrixWorld.clone().invert().multiply(object.matrixWorld) };
     life.paused = true;
     greeting = { kind, action, clip: greetClip, clock: 0 };
     pending = false;
@@ -144,9 +153,40 @@ export function createReactions(options: {
     mixer.uncacheAction(greeting.clip);
     mixer.uncacheClip(greeting.clip);
     greeting = null;
-    noteInHand = null;
+    held = null;
     life.paused = false;
     life.setEffectiveWeight(1);
+  };
+
+  // ---- handwriting on the paper: a thin line that grows behind the pen tip. Same curve as ink() in anim.py.
+  const inkPoints: Vector3[] = [];
+  for (let i = 0; i <= 220; i += 1) {
+    const k = i / 220;
+    const a = Math.PI * 2 * 9 * k;
+    const u = -0.118 + 0.225 * k - 0.0105 * Math.sin(a);
+    const v = -0.172 + (0.0125 + 0.004 * Math.sin(a * 0.37 + 1)) * Math.cos(a);
+    inkPoints.push(new Vector3(1.0838, 1.36 + v, -(0.09 - u)));
+  }
+  const inkGeometry = new TubeGeometry(new CatmullRomCurve3(inkPoints), 440, 0.0021, 4);
+  const inkMaterial = new MeshBasicMaterial({ color: 0xc23f3c, transparent: true });
+  const ink = new Mesh(inkGeometry, inkMaterial);
+  ink.visible = false;
+  model.add(ink);
+  let written = false;
+  const updateInk = () => {
+    const t = life.time;
+    const progress = Math.min(1, (t - WRITE_START) / (WRITE_END - WRITE_START));
+    if (progress > 0) {
+      written = true;
+      inkGeometry.setDrawRange(0, Math.floor(progress * 440) * 24);
+      inkMaterial.opacity = 1;
+      ink.visible = true;
+    } else {
+      // It stays through her next round, then fades before she writes again.
+      if (written) inkGeometry.setDrawRange(0, Infinity);
+      inkMaterial.opacity = 1 - smooth((t - CLEAR_START) / 1.5);
+      ink.visible = written && inkMaterial.opacity > 0.01;
+    }
   };
 
   // ---- overlay for the bubble and the zzz
@@ -308,10 +348,12 @@ export function createReactions(options: {
       }
       mixer.update(delta);
       model.updateMatrixWorld(true);
-      if (noteInHand) {
-        const local = note.parent!.matrixWorld.clone().invert().multiply(hand.matrixWorld).multiply(noteInHand);
-        local.decompose(note.position, note.quaternion, note.scale);
+      if (held) {
+        const { object, offset } = held;
+        object.parent!.matrixWorld.clone().invert().multiply(hand.matrixWorld).multiply(offset)
+          .decompose(object.position, object.quaternion, object.scale);
       }
+      updateInk();
       nodDog(delta);
       if (bubbleLeft > 0) {
         bubbleLeft -= delta;

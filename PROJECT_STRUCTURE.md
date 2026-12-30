@@ -68,7 +68,7 @@ sumansahu/
 │   └── assets/                ALL IMAGES AND VIDEOS
 │       ├── images/
 │       │   ├── common/            Used on several pages (suman-sahu.png profile photo)
-│       │   ├── home/              desk-scene-still.png and -light.png (shown while the 3D scene loads)
+│       │   ├── home/              desk-scene-still.webp and -light.webp (shown while the 3D scene loads)
 │       │   ├── about/             college.png, design-thinking.png
 │       │   └── projects/
 │       │       ├── study-planner/     banner.webp, personas, students, learners
