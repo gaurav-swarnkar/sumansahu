@@ -228,7 +228,7 @@ function BrandWebsiteMockup({ detailed = false }: { detailed?: boolean }) {
             ))}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-semibold">Aa · Poppins</p>
+            <p className="text-[11px] font-semibold">Aa · Cabinet Grotesk</p>
             <p className="text-[9px] text-muted">Brand palette and type</p>
           </div>
         </Card>

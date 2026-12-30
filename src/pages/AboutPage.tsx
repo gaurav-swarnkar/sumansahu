@@ -111,7 +111,7 @@ function EducationSection() {
                 <div className="w-6 h-0.5 bg-[#b93a36]" />
               </div>
 
-              {/* Degree Title - Using Poppins (consistent with design) */}
+              {/* Degree Title */}
               <h3 className="text-xl font-bold leading-tight text-[#2b2b30]">
                 {edu.degree}
               </h3>

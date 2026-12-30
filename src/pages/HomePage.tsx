@@ -47,8 +47,8 @@ function ConnectPill({ onClick }: { onClick: () => void }) {
 
 function Headline({ className = "" }: { className?: string }) {
   return (
-    <h1 className={`font-semibold text-ink ${className}`}>
-      Designing Intelligent <span className="text-rose">Product Experiences</span>
+    <h1 className={`font-normal text-ink ${className}`}>
+      Designing Intelligent <span className="block font-bold">Product Experiences</span>
     </h1>
   );
 }
@@ -98,7 +98,7 @@ export default function HomePage() {
       {/* DESKTOP: copy on the left, 3D scene on the right */}
       <div className="relative z-10 hidden h-full w-full grid-cols-[1.08fr_1fr] lg:grid">
         <motion.div variants={split.left} className="relative flex flex-col justify-center pl-[74px]">
-          <Headline className="max-w-[900px] text-[clamp(24px,4vw,70px)] leading-tight" />
+          <Headline className="max-w-[900px] text-[clamp(24px,4.5vw,78px)] leading-[1.15] tracking-tight" />
           <div className="mt-10 flex items-center gap-10">
             <PrimaryCta label="Project Stories" onClick={() => navigate("/projects")} className="h-16 w-[224px] text-[20px]" />
             <TertiaryCta label="My Journey" onClick={() => navigate("/about")} className="h-16 text-[20px]" />
@@ -116,7 +116,7 @@ export default function HomePage() {
       {/* MOBILE: headline and 3D scene stacked, actions fixed at the bottom */}
       <div className="relative z-10 flex h-full w-full flex-col lg:hidden">
         <motion.div variants={split.left} className="shrink-0 px-4 pb-4 pt-[52px]">
-          <Headline className="mt-[5vh] text-center text-[clamp(28px,9vw,44px)] leading-snug" />
+          <Headline className="mt-[5vh] text-center text-[clamp(28px,9.6vw,48px)] leading-[1.15] tracking-tight" />
         </motion.div>
         <motion.div variants={split.right} className="relative flex min-h-0 w-full flex-1 items-center justify-center pb-24">
           <HeroScene className="h-full w-full" />

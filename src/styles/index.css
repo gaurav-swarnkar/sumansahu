@@ -1,9 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@1&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600&family=Geist:wght@400;500&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  /* Cabinet Grotesk (Fontshare): one variable file with every weight from thin to black */
+  --font-sans: 'Cabinet Grotesk', ui-sans-serif, system-ui, sans-serif;
+  /* It draws lighter than most fonts, so small text needs a little more weight */
+  --font-weight-medium: 570;
+  --font-weight-semibold: 690;
+  --font-weight-bold: 770;
 
   /* ---- Portfolio palette: bright ----
    * Warm cream pages (page) with white cards (surface). Dark grey is the text
@@ -144,6 +149,7 @@ body {
   background: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 480;
   -webkit-font-smoothing: antialiased;
 }
 

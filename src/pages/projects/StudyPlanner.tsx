@@ -108,93 +108,93 @@ function SwotDiagram() {
         
         {/* Quadrant Headers */}
         <g>
-          <text x="70" y="40" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="Poppins">STRENGTHS</text>
+          <text x="70" y="40" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="Cabinet Grotesk">STRENGTHS</text>
         </g>
         
         <g>
-          <text x="680" y="40" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="Poppins">WEAKNESSES</text>
+          <text x="680" y="40" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="Cabinet Grotesk">WEAKNESSES</text>
         </g>
         
         <g>
-          <text x="70" y="470" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="Poppins">OPPORTUNITIES</text>
+          <text x="70" y="470" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="Cabinet Grotesk">OPPORTUNITIES</text>
         </g>
         
         <g>
-          <text x="680" y="470" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="Poppins">THREATS</text>
+          <text x="680" y="470" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="Cabinet Grotesk">THREATS</text>
         </g>
         
         {/* Center Circle - Purple with white text */}
         <circle cx="450" cy="250" r="60" fill="#b93a36" stroke="none" />
-        <text x="450" y="245" fontSize="20" fontWeight="bold" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">SWOT</text>
-        <text x="450" y="265" fontSize="13" fontWeight="600" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">Analysis</text>
+        <text x="450" y="245" fontSize="20" fontWeight="bold" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">SWOT</text>
+        <text x="450" y="265" fontSize="13" fontWeight="600" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">Analysis</text>
         
         {/* STRENGTHS - Stroke Circles (Top Left) - Should Have 7-10 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(7, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="220" cy="120" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="220" y="120" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">7</text>
+          <text x="220" y="120" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">7</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(8, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="340" cy="100" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="340" y="100" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">8</text>
+          <text x="340" y="100" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">8</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(9, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="180" cy="200" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="180" y="200" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">9</text>
+          <text x="180" y="200" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">9</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(10, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="310" cy="185" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="310" y="185" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">10</text>
+          <text x="310" y="185" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">10</text>
         </g>
         
         {/* WEAKNESSES - Stroke Circles (Top Right) - Must Have 1-4 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(1, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="680" cy="120" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="680" y="120" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">1</text>
+          <text x="680" y="120" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">1</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(2, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="560" cy="100" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="560" y="100" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">2</text>
+          <text x="560" y="100" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">2</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(3, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="720" cy="200" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="720" y="200" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">3</text>
+          <text x="720" y="200" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">3</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(4, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="590" cy="185" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="590" y="185" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">4</text>
+          <text x="590" y="185" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">4</text>
         </g>
         
         {/* OPPORTUNITIES - Stroke Circles (Bottom Left) - Should Have 11-13 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(11, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="220" cy="380" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="220" y="380" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">11</text>
+          <text x="220" y="380" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">11</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(12, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="340" cy="400" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="340" y="400" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">12</text>
+          <text x="340" y="400" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">12</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(13, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="180" cy="300" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="180" y="300" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">13</text>
+          <text x="180" y="300" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">13</text>
         </g>
         
         {/* THREATS - Stroke Circles (Bottom Right) - Must Have 5-6 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(5, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="680" cy="380" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="680" y="380" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">5</text>
+          <text x="680" y="380" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">5</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(6, e)} onMouseLeave={() => setHoveredBubble(null)}>
           <circle cx="560" cy="400" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="560" y="400" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">6</text>
+          <text x="560" y="400" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="Cabinet Grotesk">6</text>
         </g>
       </svg>
       
