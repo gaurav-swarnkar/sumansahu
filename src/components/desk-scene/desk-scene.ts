@@ -73,7 +73,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
 
   addLights(scene, light);
 
-  const floor = new Mesh(new PlaneGeometry(9, 9), new ShadowMaterial(light ? { opacity: 0.2, color: 0x7a3f5c } : { opacity: 0.38, color: 0x02061c }));
+  const floor = new Mesh(new PlaneGeometry(9, 9), new ShadowMaterial(light ? { opacity: 0.2, color: 0x5a4a44 } : { opacity: 0.38, color: 0x02061c }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
@@ -161,6 +161,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
         return;
       }
       model = gltf.scene;
+      if (light) toneDownBlues(model);
       prepareMaterials(model);
       scene.add(model);
       reactions = createReactions({
@@ -207,7 +208,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
 function addLights(scene: Scene, light: boolean) {
   // On a bright page the fill is cleaner and stronger, and the violet edge light is softer.
   scene.add(new AmbientLight(light ? 0xfff1ea : 0xe2c8e6, light ? 1.32 : 1.25));
-  scene.add(new HemisphereLight(0xfff0ee, light ? 0xd9a7a0 : 0x9a6a9c, light ? 0.92 : 0.85));
+  scene.add(new HemisphereLight(0xfff0ee, light ? 0xd8bdb0 : 0x9a6a9c, light ? 0.92 : 0.85));
 
   const right = new Vector3(Math.cos(AZIMUTH), 0, Math.sin(AZIMUTH));
   const away = new Vector3(Math.sin(AZIMUTH), 0, -Math.cos(AZIMUTH));
@@ -230,14 +231,46 @@ function addLights(scene: Scene, light: boolean) {
   key.shadow.normalBias = 0.018;
   key.shadow.bias = -0.0004;
 
-  directional(0xead6ff, 0.75, at(-3, -1.2, 1.8), fromBlender(0, 0.3, 0.7));
-  directional(light ? 0xd9c8ff : 0xa487ff, light ? 0.8 : 1.3, at(-1.2, 2.6, 2.8), fromBlender(-0.2, 0.3, 0.8));
+  directional(light ? 0xfff4ec : 0xead6ff, 0.75, at(-3, -1.2, 1.8), fromBlender(0, 0.3, 0.7));
+  directional(light ? 0xfff0e6 : 0xa487ff, light ? 0.8 : 1.3, at(-1.2, 2.6, 2.8), fromBlender(-0.2, 0.3, 0.8));
 
   // Warm pool of light under the lamp on the board.
   const lamp = new SpotLight(0xffa050, 1.9, 1.9, 0.95, 1, 1.6);
   lamp.position.copy(fromBlender(0.86, 0.5, 1.78));
   lamp.target.position.copy(fromBlender(1.12, 0.5, 1.25));
   scene.add(lamp, lamp.target);
+}
+
+/**
+ * Bright theme: purples become neutral greys and the jeans become a muted denim.
+ * Colours are stored per vertex, so they are changed once, when the model loads.
+ */
+function toneDownBlues(root: Group) {
+  const color = new Color();
+  const hsl = { h: 0, s: 0, l: 0 };
+  const done = new Set<unknown>();
+  root.traverse((object) => {
+    const mesh = object as Mesh;
+    const colors = mesh.isMesh ? mesh.geometry.getAttribute('color') : undefined;
+    if (!colors || done.has(colors)) return;
+    done.add(colors);
+    for (let i = 0; i < colors.count; i += 1) {
+      color.setRGB(colors.getX(i), colors.getY(i), colors.getZ(i), LinearSRGBColorSpace);
+      color.getHSL(hsl, SRGBColorSpace);
+      const hue = hsl.h * 360;
+      if (hue < 200 || hue > 318 || hsl.s < 0.06) continue;
+      const denim = hue < 236 && /Woman/.test(mesh.name);
+      if (denim) {
+        color.setHSL(215 / 360, hsl.s * 0.3, hsl.l * 0.72, SRGBColorSpace);
+      } else {
+        // Mid purples go to dark grey; the pale lavenders stay light.
+        const pale = Math.min(1, Math.max(0, (hsl.l - 0.55) / 0.25));
+        color.setHSL(240 / 360, 0.035, hsl.l * (0.56 + 0.44 * pale), SRGBColorSpace);
+      }
+      colors.setXYZ(i, color.r, color.g, color.b);
+    }
+    colors.needsUpdate = true;
+  });
 }
 
 /** Colours are stored per vertex, so each part needs only one small material. */

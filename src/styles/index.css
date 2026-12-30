@@ -107,17 +107,18 @@
 
 /* Bright version of the home page (lib/theme.ts): the same names, light values */
 .theme-light {
-  --color-brand-900: #5c1f3a;
-  --color-taupe: #6a6f9a;
+  --color-brand-800: #2b2b30;
+  --color-brand-900: #6e2323;
+  --color-taupe: #6f6f75;
   --color-taupe-light: #e3bfb4;
   --color-cream: #fbe9e1;
   --color-rose: #b93a36;
   --color-night: #fff6f1;
   --color-surface: #ffffff;
   --color-canvas: #fff6f1;
-  --color-ink: #1b1140;
-  --color-ink-soft: #1b1140;
-  --color-muted: #6b6080;
+  --color-ink: #2b2b30;
+  --color-ink-soft: #2b2b30;
+  --color-muted: #66666b;
 }
 
 /* LetsTransport type styles. Sizes are the Figma pixels times --u (set in
