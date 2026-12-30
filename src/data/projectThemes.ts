@@ -1,30 +1,27 @@
 /**
- * Hue-shifted backgrounds per project: darker at the top-left where the white
- * text sits, opening up into a softer hue towards the bottom for the graphics.
+ * Backgrounds per project, all mixed from the portfolio palette (Deep Plum,
+ * Pistachio Mist, Blush Cream): darker at the top-left where the white text
+ * sits, opening up into a softer tone towards the bottom for the graphics.
  */
 export const projectBackgrounds: Record<string, string> = {
   "study-planner": [
-    "radial-gradient(70% 55% at 100% 100%, rgba(30,58,138,0.4) 0%, transparent 60%)",
-    "radial-gradient(80% 60% at 0% 100%, rgba(15,30,100,0.5) 0%, transparent 65%)",
-    "linear-gradient(160deg, #0f1b3c 0%, #1a3a7a 45%, #2a5fbf 100%)",
+    "radial-gradient(75% 60% at 100% 100%, rgba(188,209,199,0.38) 0%, transparent 62%)",
+    "linear-gradient(160deg, #281230 0%, #4b2756 45%, #6d4179 100%)",
   ].join(", "),
   "truck-fill": [
-    "linear-gradient(0deg, rgba(194,62,43,0.9) 0%, rgba(224,78,57,0.35) 18%, transparent 38%)",
-    "linear-gradient(180deg, #101820 0%, #101820 100%)",
+    "radial-gradient(80% 50% at 50% 100%, rgba(232,222,222,0.32) 0%, transparent 70%)",
+    "linear-gradient(170deg, #1f0d26 0%, #351a3e 50%, #5c3268 100%)",
   ].join(", "),
   "recipe-stock": [
-    "radial-gradient(75% 55% at 100% 100%, rgba(255,170,90,0.3) 0%, transparent 60%)",
-    "radial-gradient(70% 55% at 0% 100%, rgba(255,80,170,0.38) 0%, transparent 65%)",
-    "linear-gradient(160deg, #24025e 0%, #5a0fa0 50%, #a3307f 100%)",
+    "radial-gradient(75% 60% at 100% 100%, rgba(188,209,199,0.5) 0%, transparent 65%)",
+    "linear-gradient(160deg, #1f352c 0%, #2e5646 50%, #4f7f6c 100%)",
   ].join(", "),
   "brand-experience": [
-    "radial-gradient(75% 55% at 100% 100%, rgba(240,255,100,0.25) 0%, transparent 60%)",
-    "radial-gradient(70% 55% at 0% 100%, rgba(255,120,120,0.35) 0%, transparent 65%)",
-    "linear-gradient(160deg, #1f0547 0%, #4a12b8 50%, #7a3cf0 100%)",
+    "radial-gradient(80% 60% at 100% 100%, rgba(232,222,222,0.5) 0%, transparent 65%)",
+    "linear-gradient(160deg, #3f2049 0%, #5c3268 50%, #8d6598 100%)",
   ].join(", "),
   "design-systems": [
-    "radial-gradient(75% 55% at 100% 100%, rgba(110,231,183,0.28) 0%, transparent 60%)",
-    "radial-gradient(70% 55% at 0% 100%, rgba(99,102,241,0.4) 0%, transparent 65%)",
-    "linear-gradient(160deg, #130433 0%, #321089 50%, #2a4bc4 100%)",
+    "radial-gradient(70% 55% at 0% 100%, rgba(92,50,104,0.55) 0%, transparent 65%)",
+    "linear-gradient(150deg, #281230 0%, #43294d 42%, #45705f 100%)",
   ].join(", "),
 };

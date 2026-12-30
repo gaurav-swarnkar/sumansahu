@@ -19,7 +19,7 @@ function Arrow({ dir, onClick, disabled, className = "" }: { dir: "prev" | "next
       onClick={onClick}
       disabled={disabled}
       aria-label={dir === "prev" ? "Previous slide" : "Next slide"}
-      className={`flex size-10 items-center justify-center rounded-full bg-white text-brand shadow-md ring-1 ring-ink/5 transition hover:bg-lilac-100 disabled:opacity-30 ${className}`}
+      className={`flex size-10 items-center justify-center rounded-full bg-white text-brand shadow-md ring-1 ring-ink/5 transition hover:bg-blush disabled:opacity-30 ${className}`}
     >
       <FontAwesomeIcon icon={dir === "prev" ? faChevronLeft : faChevronRight} className="size-4" />
     </button>

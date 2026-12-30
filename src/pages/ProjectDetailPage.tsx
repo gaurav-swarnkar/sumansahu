@@ -192,9 +192,9 @@ export default function ProjectDetailPage() {
 
   return (
     <section className="relative min-h-screen w-full overflow-x-clip bg-canvas">
-      {/* warm + lime glows */}
-      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-[#fffcf4] blur-[110px]" />
-      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
+      {/* blush + pistachio glows */}
+      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-blush blur-[110px]" />
+      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-pistachio opacity-60 blur-[70px]" />
 
       <div
         className="relative z-10 min-h-screen w-full lg:flex"
@@ -213,8 +213,8 @@ export default function ProjectDetailPage() {
             onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(":hover") && setIsMenuHeld(false)}
             className="absolute inset-0 max-h-screen overflow-hidden bg-canvas shadow-[12px_0_24px_rgba(0,0,0,0.08)]"
           >
-            {/* warm + lime glows */}
-            <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
+            {/* blush + pistachio glows */}
+            <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-pistachio opacity-60 blur-[70px]" />
 
             {/* Back button: same place whether the menu is open or closed */}
             <button
@@ -222,7 +222,7 @@ export default function ProjectDetailPage() {
               aria-label="Back to projects"
               className="group absolute left-1.5 top-8 z-10 flex items-center gap-3 text-sm font-semibold text-brand"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-lilac-100 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-blush transition-colors group-hover:bg-brand-600 group-hover:text-white">
                 <ArrowForward className="size-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-0.5" />
               </span>
               <span className={`whitespace-nowrap transition-opacity duration-300 ${isMenuOpen ? "opacity-100" : "opacity-0"}`}>Back to projects</span>
@@ -234,7 +234,7 @@ export default function ProjectDetailPage() {
                 isMenuOpen ? "opacity-100 delay-100 duration-400" : "pointer-events-none opacity-0 duration-200"
               }`}
             >
-              <p className="mb-6 truncate text-xs font-medium text-ink/50">{project.word}</p>
+              <p className="mb-6 truncate text-xs font-medium text-ink/65">{project.word}</p>
 
               {/* Content Menu */}
               <nav className="flex flex-col gap-[clamp(12px,2.2vh,24px)]">
@@ -248,7 +248,7 @@ export default function ProjectDetailPage() {
                       className={`flex max-w-full items-center gap-3 whitespace-nowrap font-semibold leading-tight transition-all duration-300 ${
                         index === activeContent
                           ? "text-[clamp(16px,1.15vw,20px)] text-ink"
-                          : "text-[clamp(14px,1vw,17px)] text-ink/50 group-hover:text-ink"
+                          : "text-[clamp(14px,1vw,17px)] text-ink/65 group-hover:text-ink"
                       }`}
                     >
                       {/* always one line: long labels truncate rather than wrap */}
@@ -283,7 +283,7 @@ export default function ProjectDetailPage() {
         <motion.div variants={split.right} 
           ref={contentPanelRef}
           onScroll={handleScroll}
-          className={`relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-gray-100/50 ${
+          className={`relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-canvas ${
             // tablets: a swipe also lands on one slide at a time
             isPresentation ? "lg:pointer-coarse:snap-y lg:pointer-coarse:snap-mandatory" : ""
           }`}
@@ -316,7 +316,7 @@ export default function ProjectDetailPage() {
                     key={c.id}
                     data-tab={i}
                     onClick={() => scrollToSection(i)}
-                    className={`relative shrink-0 whitespace-nowrap px-3 py-3.5 text-sm font-semibold transition-colors ${i === activeContent ? "text-brand" : "text-ink/55"}`}
+                    className={`relative shrink-0 whitespace-nowrap px-3 py-3.5 text-sm font-semibold transition-colors ${i === activeContent ? "text-brand" : "text-ink/70"}`}
                   >
                     {c.label}
                     {i === activeContent && <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-brand" />}

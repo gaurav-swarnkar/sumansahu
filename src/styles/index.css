@@ -5,18 +5,84 @@
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #18033b;
-  --color-ink-soft: #4b4259;
-  --color-muted: #7d7192;
-  --color-canvas: #f8f1ff;
-  --color-brand: #7322ff;
-  --color-brand-600: #6505e7;
-  --color-brand-700: #5a009f;
-  --color-brand-800: #4c04a9;
-  --color-brand-900: #3f0390;
-  --color-lilac: #884bdb;
-  --color-lilac-100: #e1cbff;
-  --color-lime: #f0ff64;
+  /* ---- Portfolio palette ----
+   * Deep Plum #5C3268 leads, Pistachio Mist #BCD1C7 is the accent and
+   * Blush Cream #E8DEDE is the surface. Everything below is a shade of these. */
+  --color-brand: #5c3268;
+  --color-brand-600: #4b2756;
+  --color-brand-700: #3f2049;
+  --color-brand-800: #351a3e;
+  --color-brand-900: #281230;
+  --color-plum-soft: #835d90;
+  --color-pistachio: #bcd1c7;
+  --color-blush: #e8dede;
+  --color-canvas: #f9f3f2;
+  --color-ink: #2b1532;
+  --color-ink-soft: #56435d;
+  --color-muted: #75647b;
+
+  /* Tailwind's own ramps, retuned so charts, tags and states sit in the same family:
+   * purple = plum, green / emerald = pistachio, yellow / amber = sand, red = berry */
+  --color-purple-50: #f7f1f6;
+  --color-purple-100: #ece0ee;
+  --color-purple-200: #d9c4dd;
+  --color-purple-300: #c2a3c9;
+  --color-purple-400: #a682b0;
+  --color-purple-500: #7a4c88;
+  --color-purple-600: #5c3268;
+  --color-purple-700: #4b2756;
+  --color-green-50: #eff5f2;
+  --color-green-100: #dce8e1;
+  --color-green-200: #bcd1c7;
+  --color-green-300: #9dbcae;
+  --color-green-400: #7ba491;
+  --color-green-500: #4f8570;
+  --color-green-600: #3a6b58;
+  --color-green-700: #2e5646;
+  --color-green-800: #254538;
+  --color-emerald-50: #eff5f2;
+  --color-emerald-100: #dce8e1;
+  --color-emerald-200: #bcd1c7;
+  --color-emerald-300: #9dbcae;
+  --color-emerald-400: #7ba491;
+  --color-emerald-500: #4f8570;
+  --color-emerald-600: #3a6b58;
+  --color-emerald-700: #2e5646;
+  --color-emerald-800: #254538;
+  --color-yellow-50: #fbf5ec;
+  --color-yellow-100: #f5e8d6;
+  --color-yellow-200: #ecd4b4;
+  --color-yellow-300: #e0bc8c;
+  --color-yellow-400: #d3a368;
+  --color-yellow-500: #b9833f;
+  --color-yellow-600: #8f5f27;
+  --color-yellow-700: #754d1f;
+  --color-yellow-800: #5e3e1a;
+  --color-amber-50: #fbf5ec;
+  --color-amber-100: #f5e8d6;
+  --color-amber-200: #ecd4b4;
+  --color-amber-300: #e0bc8c;
+  --color-amber-400: #d3a368;
+  --color-amber-500: #b9833f;
+  --color-amber-600: #8f5f27;
+  --color-amber-700: #754d1f;
+  --color-amber-800: #5e3e1a;
+  --color-red-50: #fbf0f0;
+  --color-red-100: #f5dfdf;
+  --color-red-200: #eac2c3;
+  --color-red-300: #dc9da0;
+  --color-red-400: #cb7278;
+  --color-red-500: #b64a54;
+  --color-red-600: #9c3945;
+  --color-red-700: #802f39;
+  --color-red-800: #69272f;
+  --color-blue-100: #dcdae6;
+  --color-blue-600: #4d4570;
+  --color-slate-50: #f8f5f6;
+  --color-slate-200: #e5dde1;
+  --color-slate-400: #998a98;
+  --color-slate-500: #75647b;
+  --color-slate-700: #4d3f51;
 
   --breakpoint-xs: 375px;
 
@@ -84,7 +150,7 @@ body {
 /* Show scrollbars on content panel (right side) */
 .overflow-y-auto {
   scrollbar-width: thin;
-  scrollbar-color: rgba(115, 34, 255, 0.4) transparent;
+  scrollbar-color: rgba(92, 50, 104, 0.4) transparent;
 }
 .overflow-y-auto::-webkit-scrollbar {
   display: block;
@@ -94,13 +160,13 @@ body {
   background: transparent;
 }
 .overflow-y-auto::-webkit-scrollbar-thumb {
-  background-color: rgba(115, 34, 255, 0.4);
+  background-color: rgba(92, 50, 104, 0.4);
   border-radius: 4px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 .overflow-y-auto::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(115, 34, 255, 0.6);
+  background-color: rgba(92, 50, 104, 0.6);
 }
 
 /* Show scrollbars on mobile devices */
@@ -144,7 +210,7 @@ body {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
   *::-webkit-scrollbar-thumb {
-    background: rgba(115, 34, 255, 0.5);
+    background: rgba(92, 50, 104, 0.5);
     border-radius: 2px;
     border: none;
     opacity: 0;
@@ -156,14 +222,14 @@ body {
   }
   
   *::-webkit-scrollbar-thumb:hover {
-    background: rgba(115, 34, 255, 0.7);
+    background: rgba(92, 50, 104, 0.7);
   }
   
   /* For Firefox scrollbar */
   .overflow-y-auto,
   .overflow-x-auto {
     scrollbar-width: thin;
-    scrollbar-color: rgba(115, 34, 255, 0.5) transparent;
+    scrollbar-color: rgba(92, 50, 104, 0.5) transparent;
   }
 }
 
@@ -252,7 +318,7 @@ body {
 
 /* Same shimmer for light backgrounds (project images) */
 .skeleton-shimmer-light {
-  background: linear-gradient(100deg, rgba(24, 3, 59, 0.04) 20%, rgba(24, 3, 59, 0.1) 40%, rgba(24, 3, 59, 0.04) 60%);
+  background: linear-gradient(100deg, rgba(43, 21, 50, 0.04) 20%, rgba(43, 21, 50, 0.1) 40%, rgba(43, 21, 50, 0.04) 60%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.6s ease-in-out infinite;
 }
@@ -262,7 +328,7 @@ body {
 
 /* Site-wide image/video skeleton (added and removed by src/lib/mediaSkeleton.ts) */
 .media-skeleton {
-  background-color: rgba(120, 110, 150, 0.1);
+  background-color: rgba(92, 50, 104, 0.1);
   background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0) 60%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.6s ease-in-out infinite;

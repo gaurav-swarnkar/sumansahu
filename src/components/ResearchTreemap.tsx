@@ -17,7 +17,7 @@ type Outcome = { name: string; summary: string; color: string; accent: string; f
 
 const OUTCOMES: Outcome[] = [
   {
-    name: "Planning vs. execution gap", color: "#dccbff", accent: "#5b2bc4",
+    name: "Planning vs. execution gap", color: "#dfcfe3", accent: "#5c3268",
     summary: "Aspirations don't match the time students really have, so plans fail again and again.",
     findings: [
       { label: "Plans don't fit around school and activities", n: 11 },
@@ -27,7 +27,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Absence of self-correction", color: "#fbd3e4", accent: "#ad2f68",
+    name: "Absence of self-correction", color: "#f0dada", accent: "#8a3f4b",
     summary: "One missed session cascades into abandoning the whole plan.",
     findings: [
       { label: "One missed session derails the week", n: 10 },
@@ -36,7 +36,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Need for transparency", color: "#ffdcbf", accent: "#a85410",
+    name: "Need for transparency", color: "#f3e3cf", accent: "#754d1f",
     summary: "Students want the reasoning behind a plan, not a rigid prescription.",
     findings: [
       { label: "Want the 'why' behind each suggestion", n: 8 },
@@ -45,7 +45,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Activity vs. learning confusion", color: "#cdeedd", accent: "#1d7550",
+    name: "Activity vs. learning confusion", color: "#cfdfd7", accent: "#2e5646",
     summary: "Success is measured in ticks and minutes, not in what was learned.",
     findings: [
       { label: "Track time and ticks, not learning", n: 7 },
@@ -54,7 +54,7 @@ const OUTCOMES: Outcome[] = [
     ],
   },
   {
-    name: "Forward-looking guidance", color: "#d3e5fa", accent: "#285f9e",
+    name: "Forward-looking guidance", color: "#dcdae6", accent: "#4d4570",
     summary: "Students need to know what's next, not only what's been done.",
     findings: [
       { label: "Don't know what to study next", n: 7 },

@@ -48,7 +48,7 @@ export default function HScroll({ children, label, step = 400, id }: { children:
     el.scrollTo({ left: ((e.clientX - r.left) / r.width) * el.scrollWidth - el.clientWidth / 2, behavior: "smooth" });
   };
   const go = (dir: number) => scroller.current?.scrollBy({ left: dir * step, behavior: "smooth" });
-  const btn = "grid size-8 shrink-0 place-items-center rounded-full bg-canvas text-brand-700 transition-colors hover:bg-lilac-100 disabled:opacity-35";
+  const btn = "grid size-8 shrink-0 place-items-center rounded-full bg-canvas text-brand-700 transition-colors hover:bg-blush disabled:opacity-35";
 
   return (
     <>

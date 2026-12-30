@@ -25,14 +25,14 @@ import { Body, Card, FeatureCards, ImageSlot, Lead, RoleCard, SectionTitle, SubT
  */
 
 const palette = [
-  { name: "brand-900", hex: "#3f0390" },
-  { name: "brand-800", hex: "#4c04a9" },
-  { name: "brand-600", hex: "#6505e7" },
-  { name: "brand", hex: "#7322ff" },
-  { name: "lilac", hex: "#884bdb" },
-  { name: "lilac-100", hex: "#e1cbff" },
-  { name: "ink", hex: "#18033b" },
-  { name: "lime", hex: "#f0ff64" },
+  { name: "brand-900", hex: "#281230" },
+  { name: "brand-800", hex: "#351a3e" },
+  { name: "brand-600", hex: "#4b2756" },
+  { name: "brand", hex: "#5c3268" },
+  { name: "plum-soft", hex: "#835d90" },
+  { name: "blush", hex: "#e8dede" },
+  { name: "ink", hex: "#2b1532" },
+  { name: "pistachio", hex: "#bcd1c7" },
 ];
 
 const typeScale = [
@@ -50,7 +50,7 @@ function ButtonStates() {
     { s: "Default", cls: "bg-brand text-white" },
     { s: "Hover", cls: "bg-brand-600 text-white" },
     { s: "Focus", cls: "bg-brand text-white ring-4 ring-brand/30" },
-    { s: "Disabled", cls: "bg-ink/10 text-ink/40" },
+    { s: "Disabled", cls: "bg-ink/10 text-ink/65" },
     { s: "Loading", cls: "bg-brand text-white opacity-80" },
   ];
   return (
@@ -58,7 +58,7 @@ function ButtonStates() {
       {states.map((x) => (
         <div key={x.s} className="space-y-2 text-center">
           <span className={`inline-flex h-10 w-full items-center justify-center rounded-lg text-sm font-semibold ${x.cls}`}>{x.s === "Loading" ? "•••" : "Button"}</span>
-          <p className="text-xs text-ink/55">{x.s}</p>
+          <p className="text-xs text-ink/70">{x.s}</p>
         </div>
       ))}
     </div>
@@ -134,7 +134,7 @@ export default function DesignSystemsCaseStudy() {
                 <div className="h-16" style={{ background: c.hex }} />
                 <div className="p-3">
                   <p className="text-sm font-semibold text-ink">{c.name}</p>
-                  <p className="text-xs text-ink/50">{c.hex}</p>
+                  <p className="text-xs text-ink/65">{c.hex}</p>
                 </div>
               </div>
             ))}
@@ -148,7 +148,7 @@ export default function DesignSystemsCaseStudy() {
                 <span className="flex-1 truncate text-ink" style={{ fontSize: Math.min(t.size, 36), fontWeight: t.weight }}>
                   Design once, use everywhere
                 </span>
-                <span className="hidden text-xs text-ink/45 sm:inline">{t.size}px / {t.weight}</span>
+                <span className="hidden text-xs text-ink/65 sm:inline">{t.size}px / {t.weight}</span>
               </div>
             ))}
           </Card>
@@ -157,9 +157,9 @@ export default function DesignSystemsCaseStudy() {
           <Card className="space-y-2">
             {spacing.map((s) => (
               <div key={s} className="flex items-center gap-3">
-                <span className="w-16 text-xs font-semibold text-ink/60">space-{s}</span>
+                <span className="w-16 text-xs font-semibold text-ink/70">space-{s}</span>
                 <span className="h-3 rounded bg-brand" style={{ width: s * 4 }} />
-                <span className="text-xs text-ink/45">{s}px</span>
+                <span className="text-xs text-ink/65">{s}px</span>
               </div>
             ))}
           </Card>

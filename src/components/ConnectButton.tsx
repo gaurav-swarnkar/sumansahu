@@ -81,7 +81,7 @@ export default function ConnectButton({
                 initial={{ scale: 0.8, opacity: 1 }}
                 animate={{ scale: 2, opacity: 0 }}
                 transition={{ duration: 1.5, repeat: Infinity }}
-                className="absolute inset-0 rounded-full border-2 border-lilac"
+                className="absolute inset-0 rounded-full border-2 border-plum-soft"
               />
               
               {/* Inner pulse ring */}
@@ -89,7 +89,7 @@ export default function ConnectButton({
                 initial={{ scale: 0.9, opacity: 1 }}
                 animate={{ scale: 1.6, opacity: 0 }}
                 transition={{ duration: 1.5, repeat: Infinity, delay: 0.2 }}
-                className="absolute inset-0 rounded-full border-2 border-lilac"
+                className="absolute inset-0 rounded-full border-2 border-plum-soft"
               />
               
               {/* Hotspot text label */}
@@ -97,7 +97,7 @@ export default function ConnectButton({
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3 }}
-                className="absolute -bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white text-lilac px-3 py-1.5 rounded-full text-xs font-medium shadow-lg border border-lilac/20"
+                className="absolute -bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white text-plum-soft px-3 py-1.5 rounded-full text-xs font-medium shadow-lg border border-plum-soft/20"
               >
                 Let's Connect
               </motion.div>
@@ -108,7 +108,7 @@ export default function ConnectButton({
         {/* Button */}
         <button
           onClick={() => setIsDrawerOpen(true)}
-          className="relative flex items-center justify-center size-12 sm:size-[54px] rounded-full bg-white text-lilac border-2 border-lilac hover:bg-lilac hover:text-white transition-colors duration-300"
+          className="relative flex items-center justify-center size-12 sm:size-[54px] rounded-full bg-white text-brand border-2 border-brand hover:bg-brand hover:text-white transition-colors duration-300"
           title="Start a chat"
         >
           <FontAwesomeIcon icon={faComment} className="text-lg sm:text-xl" />
@@ -236,7 +236,7 @@ export default function ConnectButton({
                     >
                       {/* Bio Text */}
                       <div className="text-center">
-                        <p className="text-sm leading-relaxed text-ink/60 font-medium">
+                        <p className="text-sm leading-relaxed text-ink/70 font-medium">
                           {contactInfo.bio}
                         </p>
                       </div>
@@ -259,7 +259,7 @@ export default function ConnectButton({
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-medium text-ink/60">Email</p>
+                          <p className="text-xs font-medium text-ink/70">Email</p>
                           <p className="truncate text-sm font-semibold text-ink">
                             {contactInfo.email}
                           </p>
@@ -283,8 +283,8 @@ export default function ConnectButton({
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="text-xs font-medium text-ink/60">Phone</p>
-                              <p className="truncate text-sm font-semibold text-ink/50">
+                              <p className="text-xs font-medium text-ink/70">Phone</p>
+                              <p className="truncate text-sm font-semibold text-ink/65">
                                 {contactInfo.phone}
                               </p>
                             </div>
@@ -301,7 +301,7 @@ export default function ConnectButton({
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="text-xs font-medium text-ink/60">Phone</p>
+                              <p className="text-xs font-medium text-ink/70">Phone</p>
                               <p className="truncate text-sm font-semibold text-ink">
                                 {contactInfo.phone}
                               </p>
@@ -331,7 +331,7 @@ export default function ConnectButton({
                           </svg>
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-medium text-ink/60">WhatsApp</p>
+                          <p className="text-xs font-medium text-ink/70">WhatsApp</p>
                           <p className="truncate text-sm font-semibold text-ink">
                             Start a chat
                           </p>
@@ -353,7 +353,7 @@ export default function ConnectButton({
                           />
                         </div>
                         <div className="flex-1 min-w-0 text-left">
-                          <p className="text-xs font-medium text-ink/60">Message me</p>
+                          <p className="text-xs font-medium text-ink/70">Message me</p>
                           <p className="truncate text-sm font-semibold text-ink">Write here</p>
                         </div>
                       </motion.button>

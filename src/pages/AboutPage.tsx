@@ -37,7 +37,7 @@ type SectionId = (typeof sections)[number]["id"];
 function WorkExperienceSection() {
   return (
     <div className="space-y-16">
-      <p className="text-xs font-medium uppercase tracking-wide text-ink/60">
+      <p className="text-xs font-medium uppercase tracking-wide text-ink/70">
         Work Experience
       </p>
       <div className="space-y-8">
@@ -54,11 +54,11 @@ function WorkExperienceSection() {
                 <h3 className="text-lg font-semibold text-ink">
                   {exp.role} · <span className="text-brand">{exp.company}</span>
                 </h3>
-                <span className="text-xs font-medium text-ink/50">
+                <span className="text-xs font-medium text-ink/65">
                   {exp.duration}
                 </span>
               </div>
-              <p className="flex items-center gap-2 text-xs text-ink/50">
+              <p className="flex items-center gap-2 text-xs text-ink/65">
                 <FontAwesomeIcon icon={faLocationDot} className="size-3" />
                 {exp.location}
               </p>
@@ -86,18 +86,18 @@ function EducationSection() {
         {education.map((edu) => (
           <div
             key={edu.id}
-            className="rounded-[28px] overflow-hidden bg-[#F9F4EA] shadow-sm"
+            className="rounded-[28px] overflow-hidden bg-[#e8dede] shadow-sm"
           >
             {/* Image Container */}
             {edu.image && (
-              <div className="relative h-[500px] w-full overflow-hidden bg-[#F9F4EA]">
+              <div className="relative h-[500px] w-full overflow-hidden bg-[#e8dede]">
                 <img
                   src={edu.image}
                   alt={edu.degree}
                   className="h-full w-full object-cover"
                 />
                 {/* Color overlay for consistency */}
-                <div className="absolute inset-0 bg-[#F9F4EA] opacity-10 mix-blend-multiply" />
+                <div className="absolute inset-0 bg-[#e8dede] opacity-10 mix-blend-multiply" />
               </div>
             )}
 
@@ -105,14 +105,14 @@ function EducationSection() {
             <div className="space-y-6 px-10 pb-12 pt-8">
               {/* Date with accent line */}
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#555263]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#56435d]">
                   {edu.duration}
                 </p>
-                <div className="w-6 h-0.5 bg-[#6E56CF]" />
+                <div className="w-6 h-0.5 bg-[#5c3268]" />
               </div>
 
               {/* Degree Title - Using Poppins (consistent with design) */}
-              <h3 className="text-xl font-bold leading-tight text-[#1A1625]">
+              <h3 className="text-xl font-bold leading-tight text-[#2b1532]">
                 {edu.degree}
               </h3>
 
@@ -120,15 +120,15 @@ function EducationSection() {
               <div className="flex items-center gap-2">
                 <FontAwesomeIcon 
                   icon={edu.institution === "Self-directed" ? faPen : faUniversity} 
-                  className="w-3.5 h-3.5 text-[#6E56CF]" 
+                  className="w-3.5 h-3.5 text-[#5c3268]" 
                 />
-                <p className="text-sm font-medium text-[#6E56CF]">
+                <p className="text-sm font-medium text-[#5c3268]">
                   {edu.institution}
                 </p>
               </div>
 
               {/* Description */}
-              <p className="text-base leading-relaxed text-[#555263]">
+              <p className="text-base leading-relaxed text-[#56435d]">
                 {edu.description}
               </p>
             </div>
@@ -197,8 +197,8 @@ export default function AboutPage() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-canvas">
       {/* ambient blobs */}
-      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-[#fffcf4] blur-[110px]" />
-      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
+      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-blush blur-[110px]" />
+      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-pistachio opacity-60 blur-[70px]" />
 
       <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[minmax(360px,32%)_1fr]">
         {/* ---- sidebar nav ---- */}
@@ -208,11 +208,11 @@ export default function AboutPage() {
               <button
                 onClick={() => window.history.back()}
                 aria-label="Go back"
-                className="group flex size-12 shrink-0 items-center justify-center rounded-full bg-lilac-100 text-brand transition-colors hover:bg-brand-600 hover:text-white"
+                className="group flex size-12 shrink-0 items-center justify-center rounded-full bg-blush text-brand transition-colors hover:bg-brand-600 hover:text-white"
               >
                 <ArrowForward className="size-5 rotate-180 transition-transform duration-300 group-hover:rotate-135" />
               </button>
-              <span className="text-sm font-medium text-ink/60">My Journey</span>
+              <span className="text-sm font-medium text-ink/70">My Journey</span>
             </div>
           </div>
 
@@ -229,7 +229,7 @@ export default function AboutPage() {
                     className={`font-semibold leading-none transition-all duration-300 ${
                       isActive
                         ? "text-[clamp(28px,3vw,40px)] text-ink"
-                        : "text-[clamp(20px,2.2vw,28px)] text-ink/50 group-hover:text-ink"
+                        : "text-[clamp(20px,2.2vw,28px)] text-ink/65 group-hover:text-ink"
                     }`}
                   >
                     {section.label}
@@ -268,7 +268,7 @@ export default function AboutPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="absolute inset-0 flex flex-col overflow-y-auto bg-gray-100/50 px-4 py-12 lg:px-16 lg:py-20"
+                className="absolute inset-0 flex flex-col overflow-y-auto bg-canvas px-4 py-12 lg:px-16 lg:py-20"
               >
                 <SectionContent sectionId={activeSection} />
               </motion.div>

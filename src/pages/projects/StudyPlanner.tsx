@@ -108,93 +108,93 @@ function SwotDiagram() {
         
         {/* Quadrant Headers */}
         <g>
-          <text x="70" y="40" fontSize="18" fontWeight="bold" fill="#18033b" fontFamily="Poppins">STRENGTHS</text>
+          <text x="70" y="40" fontSize="18" fontWeight="bold" fill="#2b1532" fontFamily="Poppins">STRENGTHS</text>
         </g>
         
         <g>
-          <text x="680" y="40" fontSize="18" fontWeight="bold" fill="#18033b" fontFamily="Poppins">WEAKNESSES</text>
+          <text x="680" y="40" fontSize="18" fontWeight="bold" fill="#2b1532" fontFamily="Poppins">WEAKNESSES</text>
         </g>
         
         <g>
-          <text x="70" y="470" fontSize="18" fontWeight="bold" fill="#18033b" fontFamily="Poppins">OPPORTUNITIES</text>
+          <text x="70" y="470" fontSize="18" fontWeight="bold" fill="#2b1532" fontFamily="Poppins">OPPORTUNITIES</text>
         </g>
         
         <g>
-          <text x="680" y="470" fontSize="18" fontWeight="bold" fill="#18033b" fontFamily="Poppins">THREATS</text>
+          <text x="680" y="470" fontSize="18" fontWeight="bold" fill="#2b1532" fontFamily="Poppins">THREATS</text>
         </g>
         
         {/* Center Circle - Purple with white text */}
-        <circle cx="450" cy="250" r="60" fill="#7322ff" stroke="none" />
+        <circle cx="450" cy="250" r="60" fill="#5c3268" stroke="none" />
         <text x="450" y="245" fontSize="20" fontWeight="bold" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">SWOT</text>
         <text x="450" y="265" fontSize="13" fontWeight="600" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">Analysis</text>
         
         {/* STRENGTHS - Stroke Circles (Top Left) - Should Have 7-10 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(7, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="220" cy="120" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="220" y="120" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">7</text>
+          <circle cx="220" cy="120" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="220" y="120" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">7</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(8, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="340" cy="100" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="340" y="100" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">8</text>
+          <circle cx="340" cy="100" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="340" y="100" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">8</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(9, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="180" cy="200" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="180" y="200" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">9</text>
+          <circle cx="180" cy="200" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="180" y="200" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">9</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(10, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="310" cy="185" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="310" y="185" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">10</text>
+          <circle cx="310" cy="185" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="310" y="185" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">10</text>
         </g>
         
         {/* WEAKNESSES - Stroke Circles (Top Right) - Must Have 1-4 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(1, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="680" cy="120" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="680" y="120" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">1</text>
+          <circle cx="680" cy="120" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="680" y="120" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">1</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(2, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="560" cy="100" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="560" y="100" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">2</text>
+          <circle cx="560" cy="100" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="560" y="100" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">2</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(3, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="720" cy="200" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="720" y="200" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">3</text>
+          <circle cx="720" cy="200" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="720" y="200" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">3</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(4, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="590" cy="185" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="590" y="185" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">4</text>
+          <circle cx="590" cy="185" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="590" y="185" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">4</text>
         </g>
         
         {/* OPPORTUNITIES - Stroke Circles (Bottom Left) - Should Have 11-13 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(11, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="220" cy="380" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="220" y="380" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">11</text>
+          <circle cx="220" cy="380" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="220" y="380" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">11</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(12, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="340" cy="400" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="340" y="400" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">12</text>
+          <circle cx="340" cy="400" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="340" y="400" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">12</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(13, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="180" cy="300" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="180" y="300" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">13</text>
+          <circle cx="180" cy="300" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="180" y="300" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">13</text>
         </g>
         
         {/* THREATS - Stroke Circles (Bottom Right) - Must Have 5-6 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(5, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="680" cy="380" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="680" y="380" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">5</text>
+          <circle cx="680" cy="380" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="680" y="380" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">5</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(6, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="560" cy="400" r="20" fill="none" stroke="#7322ff" strokeWidth="2" />
-          <text x="560" y="400" fontSize="14" fontWeight="normal" fill="#7322ff" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">6</text>
+          <circle cx="560" cy="400" r="20" fill="none" stroke="#5c3268" strokeWidth="2" />
+          <text x="560" y="400" fontSize="14" fontWeight="normal" fill="#5c3268" textAnchor="middle" dominantBaseline="middle" fontFamily="Poppins">6</text>
         </g>
       </svg>
       
@@ -278,7 +278,7 @@ function PughMatrix() {
   const Mark = ({ v }: { v: number }) => (
     <span
       className={`inline-flex size-8 items-center justify-center rounded-full text-base font-bold ${
-        v > 0 ? "bg-green-100 text-green-700" : v < 0 ? "bg-red-100 text-red-600" : "bg-ink/5 text-ink/40"
+        v > 0 ? "bg-green-100 text-green-700" : v < 0 ? "bg-red-100 text-red-600" : "bg-ink/5 text-ink/65"
       }`}
       aria-label={v > 0 ? "better" : v < 0 ? "worse" : "same"}
     >
@@ -294,8 +294,8 @@ function PughMatrix() {
           <thead>
             <tr className="border-b border-ink/10 text-left">
               <th className="sticky left-0 z-10 bg-white px-4 py-4 font-semibold text-ink">Criteria</th>
-              <th className="px-3 py-4 text-center font-semibold text-ink/60">Weight</th>
-              <th className="hidden px-3 py-4 text-center font-semibold text-ink/60 sm:table-cell">
+              <th className="px-3 py-4 text-center font-semibold text-ink/70">Weight</th>
+              <th className="hidden px-3 py-4 text-center font-semibold text-ink/70 sm:table-cell">
                 Datum
                 <span className="block text-xs font-normal">Manual planner</span>
               </th>
@@ -312,10 +312,10 @@ function PughMatrix() {
               <tr key={r.name} className="border-b border-ink/5">
                 <td className="sticky left-0 z-10 max-w-[150px] bg-white px-4 py-3 sm:max-w-none">
                   <span className="block font-medium text-ink">{r.name}</span>
-                  <span className="text-xs text-ink/50">{r.gap}</span>
+                  <span className="text-xs text-ink/65">{r.gap}</span>
                 </td>
-                <td className="px-3 py-3 text-center font-semibold text-ink/60">×{r.weight}</td>
-                <td className="hidden px-3 py-3 text-center text-xs font-semibold text-ink/40 sm:table-cell">D</td>
+                <td className="px-3 py-3 text-center font-semibold text-ink/70">×{r.weight}</td>
+                <td className="hidden px-3 py-3 text-center text-xs font-semibold text-ink/65 sm:table-cell">D</td>
                 {r.scores.map((v, c) => (
                   <td key={c} className={`px-3 py-3 text-center ${cell(c)}`}>
                     <Mark v={v} />
@@ -345,7 +345,7 @@ function PughMatrix() {
               <td className="sticky left-0 z-10 bg-white px-4 py-3 font-semibold text-ink" colSpan={2}>Rank</td>
               <td className="hidden sm:table-cell" />
               {ranks.map((r, c) => (
-                <td key={c} className={`px-3 py-3 text-center font-semibold ${c === best ? "text-brand" : "text-ink/60"} ${cell(c)}`}>
+                <td key={c} className={`px-3 py-3 text-center font-semibold ${c === best ? "text-brand" : "text-ink/70"} ${cell(c)}`}>
                   #{r}
                 </td>
               ))}
@@ -353,8 +353,8 @@ function PughMatrix() {
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-ink/50 sm:hidden">Swipe the table sideways to see all concepts.</p>
-      <div className="flex flex-wrap items-center gap-4 text-xs text-ink/60">
+      <p className="text-xs text-ink/65 sm:hidden">Swipe the table sideways to see all concepts.</p>
+      <div className="flex flex-wrap items-center gap-4 text-xs text-ink/70">
         <span className="flex items-center gap-1.5"><Mark v={1} /> Better than datum</span>
         <span className="flex items-center gap-1.5"><Mark v={0} /> Same</span>
         <span className="flex items-center gap-1.5"><Mark v={-1} /> Worse</span>
@@ -613,10 +613,10 @@ export default function StudyPlanner() {
           <div className="space-y-8 pt-6 scroll-mt-8">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Impact Highlights</h2>
-              <p className="text-base text-ink/60 max-w-3xl">
+              <p className="text-base text-ink/70 max-w-3xl">
                 Personalised learning experience led to stronger and more consistent student outcomes.
               </p>
-              <p className="text-sm font-medium text-ink/50">Nov 2024 - Apr 2025 Vs May 2025 - Oct 2025</p>
+              <p className="text-sm font-medium text-ink/65">Nov 2024 - Apr 2025 Vs May 2025 - Oct 2025</p>
             </div>
 
             {/* KPI Cards Grid - 4 columns (Clickable Tabs) */}
@@ -633,7 +633,7 @@ export default function StudyPlanner() {
                 <div className="flex flex-col h-full gap-4">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-semibold text-ink/70">Acquisition</p>
-                    <FontAwesomeIcon icon={faUsers} className={`size-5 ${selectedMetric === "acquisition" ? "text-brand" : "text-ink/40"}`} />
+                    <FontAwesomeIcon icon={faUsers} className={`size-5 ${selectedMetric === "acquisition" ? "text-brand" : "text-ink/65"}`} />
                   </div>
                   <div className={`text-2xl sm:text-3xl font-bold ${selectedMetric === "acquisition" ? "text-brand" : "text-ink"}`}>12.4K</div>
                   <div className="text-sm text-green-600">↗ +62% growth</div>
@@ -652,7 +652,7 @@ export default function StudyPlanner() {
                 <div className="flex flex-col h-full gap-4">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-semibold text-ink/70">Retention</p>
-                    <FontAwesomeIcon icon={faChartLine} className={`size-5 ${selectedMetric === "retention" ? "text-brand" : "text-ink/40"}`} />
+                    <FontAwesomeIcon icon={faChartLine} className={`size-5 ${selectedMetric === "retention" ? "text-brand" : "text-ink/65"}`} />
                   </div>
                   <div className={`text-2xl sm:text-3xl font-bold ${selectedMetric === "retention" ? "text-brand" : "text-ink"}`}>37%</div>
                   <div className="text-sm text-green-600">↗ +27pp growth</div>
@@ -671,7 +671,7 @@ export default function StudyPlanner() {
                 <div className="flex flex-col h-full gap-4">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-semibold text-ink/70">Completion</p>
-                    <FontAwesomeIcon icon={faCheckCircle} className={`size-5 ${selectedMetric === "on-time" ? "text-brand" : "text-ink/40"}`} />
+                    <FontAwesomeIcon icon={faCheckCircle} className={`size-5 ${selectedMetric === "on-time" ? "text-brand" : "text-ink/65"}`} />
                   </div>
                   <div className={`text-2xl sm:text-3xl font-bold ${selectedMetric === "on-time" ? "text-brand" : "text-ink"}`}>68%</div>
                   <div className="text-sm text-green-600">↗ +32pp growth</div>
@@ -690,7 +690,7 @@ export default function StudyPlanner() {
                 <div className="flex flex-col h-full gap-4">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-semibold text-ink/70">Engagement</p>
-                    <FontAwesomeIcon icon={faClock} className={`size-5 ${selectedMetric === "engagement" ? "text-brand" : "text-ink/40"}`} />
+                    <FontAwesomeIcon icon={faClock} className={`size-5 ${selectedMetric === "engagement" ? "text-brand" : "text-ink/65"}`} />
                   </div>
                   <div className={`text-2xl sm:text-3xl font-bold ${selectedMetric === "engagement" ? "text-brand" : "text-ink"}`}>8-12 min</div>
                   <div className="text-sm text-green-600">↗ +3x growth</div>
@@ -705,7 +705,7 @@ export default function StudyPlanner() {
                   <>
                     <div className="space-y-2">
                       <h3 className="text-xl font-semibold text-ink">Monthly Acquisition Trend</h3>
-                      <p className="text-sm text-ink/60">New student sign-ups by month (Nov 2024 - Nov 2025)</p>
+                      <p className="text-sm text-ink/70">New student sign-ups by month (Nov 2024 - Nov 2025)</p>
                     </div>
                     
                     {/* Acquisition Bar Chart - SVG */}
@@ -719,7 +719,7 @@ export default function StudyPlanner() {
                           y1={300 - (val / 100) * 240 - 20}
                           x2="950"
                           y2={300 - (val / 100) * 240 - 20}
-                          stroke="rgba(24, 3, 59, 0.1)"
+                          stroke="rgba(43, 21, 50, 0.1)"
                           strokeWidth="1"
                         />
                       ))}
@@ -731,7 +731,7 @@ export default function StudyPlanner() {
                           x="50"
                           y={300 - (val / 100) * 240 - 15}
                           fontSize="11"
-                          fill="rgba(24, 3, 59, 0.6)"
+                          fill="rgba(43, 21, 50, 0.6)"
                           textAnchor="end"
                         >
                           {(val / 100) * 2100}
@@ -762,7 +762,7 @@ export default function StudyPlanner() {
                               y={yPos}
                               width="50"
                               height={barHeight}
-                              fill="#7322FF"
+                              fill="#5c3268"
                               rx="4"
                               opacity="0.9"
                             />
@@ -770,7 +770,7 @@ export default function StudyPlanner() {
                               x={data.x}
                               y="295"
                               fontSize="12"
-                              fill="rgba(24, 3, 59, 0.6)"
+                              fill="rgba(43, 21, 50, 0.6)"
                               textAnchor="middle"
                             >
                               {data.month}
@@ -780,7 +780,7 @@ export default function StudyPlanner() {
                       })}
                     </svg>
                     </div>
-                    <div className="text-center text-sm text-ink/60">Total: 12,400 sign-ups</div>
+                    <div className="text-center text-sm text-ink/70">Total: 12,400 sign-ups</div>
                   </>
                 )}
 
@@ -788,7 +788,7 @@ export default function StudyPlanner() {
                   <>
                     <div className="space-y-2">
                       <h3 className="text-xl font-semibold text-ink">Retention Growth Trend</h3>
-                      <p className="text-sm text-ink/60">Day-7 retention rate progression over 12 months</p>
+                      <p className="text-sm text-ink/70">Day-7 retention rate progression over 12 months</p>
                     </div>
                     
                     {/* Retention Line Chart with Single Annotation */}
@@ -802,7 +802,7 @@ export default function StudyPlanner() {
                           y1={360 - (val / 40) * 280}
                           x2="920"
                           y2={360 - (val / 40) * 280}
-                          stroke="rgba(24, 3, 59, 0.08)"
+                          stroke="rgba(43, 21, 50, 0.08)"
                           strokeWidth="1"
                         />
                       ))}
@@ -814,7 +814,7 @@ export default function StudyPlanner() {
                           x="70"
                           y={365 - (val / 40) * 280}
                           fontSize="11"
-                          fill="rgba(24, 3, 59, 0.5)"
+                          fill="rgba(43, 21, 50, 0.5)"
                           textAnchor="end"
                           dominantBaseline="middle"
                         >
@@ -828,7 +828,7 @@ export default function StudyPlanner() {
                       <path
                         d="M 90,297 Q 130,290 170,283 Q 210,290 250,290 Q 290,297 330,304 Q 370,290 410,276 Q 450,283 490,290"
                         fill="none"
-                        stroke="rgba(24, 3, 59, 0.4)"
+                        stroke="rgba(43, 21, 50, 0.4)"
                         strokeWidth="3"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -838,7 +838,7 @@ export default function StudyPlanner() {
                       <path
                         d="M 490,290 Q 530,269 570,248 Q 610,230 650,213 Q 690,220 730,227 Q 770,199 810,171 Q 850,153 890,136 Q 930,118 970,101"
                         fill="none"
-                        stroke="#7322FF"
+                        stroke="#5c3268"
                         strokeWidth="3"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -864,7 +864,7 @@ export default function StudyPlanner() {
                           cx={point.x}
                           cy={point.y}
                           r="4"
-                          fill="#7322FF"
+                          fill="#5c3268"
                           stroke="white"
                           strokeWidth="2"
                         />
@@ -890,7 +890,7 @@ export default function StudyPlanner() {
                           x={point.x}
                           y="385"
                           fontSize="11"
-                          fill="rgba(24, 3, 59, 0.6)"
+                          fill="rgba(43, 21, 50, 0.6)"
                           textAnchor="middle"
                         >
                           {point.label}
@@ -898,16 +898,16 @@ export default function StudyPlanner() {
                       ))}
                       
                       {/* ANNOTATION: May - AI Study Planner Launched */}
-                      <line x1="570" y1="248" x2="570" y2="150" stroke="rgba(115, 34, 255, 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-                      <rect x="495" y="115" width="150" height="33" fill="#7322FF" rx="4" opacity="0.15" />
-                      <text x="570" y="130" fontSize="12" fontWeight="600" fill="#7322FF" textAnchor="middle">AI Study Planner</text>
-                      <text x="570" y="143" fontSize="11" fontWeight="500" fill="#7322FF" textAnchor="middle">launched</text>
+                      <line x1="570" y1="248" x2="570" y2="150" stroke="rgba(92, 50, 104, 0.3)" strokeWidth="1" strokeDasharray="3,3" />
+                      <rect x="495" y="115" width="150" height="33" fill="#5c3268" rx="4" opacity="0.15" />
+                      <text x="570" y="130" fontSize="12" fontWeight="600" fill="#5c3268" textAnchor="middle">AI Study Planner</text>
+                      <text x="570" y="143" fontSize="11" fontWeight="500" fill="#5c3268" textAnchor="middle">launched</text>
                     </svg>
                     </div>
                     
                     <div className="text-center space-y-1">
                       <div className="text-sm font-semibold text-ink">Day-7 retention: 9% → 37% (+28pp)</div>
-                      <div className="text-sm text-ink/50">Illustrative monthly trend based on project outcome</div>
+                      <div className="text-sm text-ink/65">Illustrative monthly trend based on project outcome</div>
                     </div>
                   </>
                 )}
@@ -916,7 +916,7 @@ export default function StudyPlanner() {
                   <>
                     <div className="space-y-2">
                       <h3 className="text-xl font-semibold text-ink">On-Time Completion Rate</h3>
-                      <p className="text-sm text-ink/60">Percentage of personally-set sessions completed on time</p>
+                      <p className="text-sm text-ink/70">Percentage of personally-set sessions completed on time</p>
                     </div>
                     
                     {/* Horizontal Bar Chart - Two Periods Comparison */}
@@ -937,7 +937,7 @@ export default function StudyPlanner() {
                         <div className="space-y-1.5">
                           <div className="flex justify-between items-center mb-1">
                             <span className="text-sm font-medium text-ink">Incomplete</span>
-                            <span className="text-sm font-bold text-ink/60">64%</span>
+                            <span className="text-sm font-bold text-ink/70">64%</span>
                           </div>
                           <div className="w-full h-5 bg-ink/10 rounded-full overflow-hidden">
                             <div className="h-full w-[64%] bg-ink/40 rounded-full"></div>
@@ -961,7 +961,7 @@ export default function StudyPlanner() {
                         <div className="space-y-1.5">
                           <div className="flex justify-between items-center mb-1">
                             <span className="text-sm font-medium text-ink">Incomplete</span>
-                            <span className="text-sm font-bold text-ink/60">32%</span>
+                            <span className="text-sm font-bold text-ink/70">32%</span>
                           </div>
                           <div className="w-full h-5 bg-ink/10 rounded-full overflow-hidden">
                             <div className="h-full w-[32%] bg-ink/40 rounded-full"></div>
@@ -969,7 +969,7 @@ export default function StudyPlanner() {
                         </div>
                       </div>
                     </div>
-                    <div className="text-center text-sm text-ink/60">+32pp improvement from previous period</div>
+                    <div className="text-center text-sm text-ink/70">+32pp improvement from previous period</div>
                   </>
                 )}
 
@@ -977,7 +977,7 @@ export default function StudyPlanner() {
                   <>
                     <div className="space-y-2">
                       <h3 className="text-xl font-semibold text-ink">Daily Engagement Time</h3>
-                      <p className="text-sm text-ink/60">Average time spent learning per day</p>
+                      <p className="text-sm text-ink/70">Average time spent learning per day</p>
                     </div>
                     
                     {/* Time Comparison Chart */}
@@ -986,8 +986,8 @@ export default function StudyPlanner() {
                       <div className="space-y-3">
                         <h4 className="text-sm font-semibold text-ink mb-3">Nov 2024 - Apr 2025</h4>
                         <div className="bg-ink/5 rounded-lg p-4 text-center">
-                          <div className="text-2xl font-bold text-ink/60 mb-1">&lt;3 min</div>
-                          <p className="text-sm text-ink/50">per session</p>
+                          <div className="text-2xl font-bold text-ink/70 mb-1">&lt;3 min</div>
+                          <p className="text-sm text-ink/65">per session</p>
                         </div>
                       </div>
 
@@ -996,7 +996,7 @@ export default function StudyPlanner() {
                         <h4 className="text-sm font-semibold text-ink mb-3">May 2025 - Oct 2025</h4>
                         <div className="bg-brand/10 rounded-lg p-4 text-center">
                           <div className="text-2xl font-bold text-brand mb-1">8-12 min</div>
-                          <p className="text-sm text-ink/50">per session</p>
+                          <p className="text-sm text-ink/65">per session</p>
                         </div>
                       </div>
                     </div>
@@ -1004,7 +1004,7 @@ export default function StudyPlanner() {
                     {/* Improvement indicator */}
                     <div className="text-center px-4">
                       <div className="text-3xl font-bold text-brand">+3x</div>
-                      <p className="text-sm text-ink/60">Improvement in daily engagement time</p>
+                      <p className="text-sm text-ink/70">Improvement in daily engagement time</p>
                     </div>
                   </>
                 )}
@@ -1013,7 +1013,7 @@ export default function StudyPlanner() {
 
             {/* Note */}
             <div className="bg-ink/5 rounded-lg px-4 py-3">
-              <p className="text-sm text-ink/60 font-medium">
+              <p className="text-sm text-ink/70 font-medium">
                 <strong>Note:</strong> The statistics above represent proportional data. This does not represent the real organizational data.
               </p>
             </div>
@@ -1044,13 +1044,13 @@ export default function StudyPlanner() {
             <h2 className="text-xl font-semibold text-ink">My Role</h2>
             <div className="space-y-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <div className="size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-lilac-100 shadow-lg ring-2 ring-brand/20">
+                <div className="size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-blush shadow-lg ring-2 ring-brand/20">
                   <img src={sumansahuImage} alt="Suman Sahu" className="h-full w-full object-cover" />
                 </div>
                 <div className="space-y-1">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Product Designer</p>
                   <h3 className="text-2xl font-bold text-ink">Suman Sahu</h3>
-                  <p className="text-sm text-ink/60">Polynomial.ai · Notesight · Personalised AI Study Planner</p>
+                  <p className="text-sm text-ink/70">Polynomial.ai · Notesight · Personalised AI Study Planner</p>
                 </div>
               </div>
               <p className="text-base leading-relaxed text-ink/80">
@@ -1086,14 +1086,14 @@ export default function StudyPlanner() {
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: flippedCard === 'retention' ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  backgroundColor: flippedCard === 'retention' ? '#a855f7' : 'rgba(255, 255, 255, 0.9)',
+                  backgroundColor: flippedCard === 'retention' ? '#7a4c88' : 'rgba(255, 255, 255, 0.9)',
                 }}
                 onMouseEnter={(e) => {
                   if (flippedCard !== 'retention') {
                     const heading = e.currentTarget.querySelector('.front-content h3') as HTMLElement;
                     const metrics = e.currentTarget.querySelectorAll('.front-content .text-3xl, .front-content .text-2xl') as NodeListOf<HTMLElement>;
-                    if (heading) heading.style.color = '#a855f7';
-                    metrics.forEach((m: HTMLElement) => m.style.color = '#a855f7');
+                    if (heading) heading.style.color = '#7a4c88';
+                    metrics.forEach((m: HTMLElement) => m.style.color = '#7a4c88');
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -1114,11 +1114,11 @@ export default function StudyPlanner() {
                 >
                   <div>
                     <div className="absolute top-4 right-4">
-                      <FontAwesomeIcon icon={faInfoCircle} className="text-ink/40 text-sm" />
+                      <FontAwesomeIcon icon={faInfoCircle} className="text-ink/65 text-sm" />
                     </div>
                     <div className="space-y-2">
                       <h3 className="text-lg font-semibold text-ink transition-colors duration-300 mt-6 mb-3">Low Student Retention</h3>
-                      <p className="text-sm text-ink/60">Only 1 in 10 students retained by Day 7</p>
+                      <p className="text-sm text-ink/70">Only 1 in 10 students retained by Day 7</p>
                       <div className="text-3xl font-bold pt-2 transition-colors duration-300" style={{ color: 'inherit' }}>1 in 10</div>
                     </div>
                   </div>
@@ -1153,14 +1153,14 @@ export default function StudyPlanner() {
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: flippedCard === 'engagement' ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  backgroundColor: flippedCard === 'engagement' ? '#a855f7' : 'rgba(255, 255, 255, 0.9)',
+                  backgroundColor: flippedCard === 'engagement' ? '#7a4c88' : 'rgba(255, 255, 255, 0.9)',
                 }}
                 onMouseEnter={(e) => {
                   if (flippedCard !== 'engagement') {
                     const heading = e.currentTarget.querySelector('.front-content h3') as HTMLElement;
                     const metrics = e.currentTarget.querySelectorAll('.front-content .text-3xl, .front-content .text-2xl') as NodeListOf<HTMLElement>;
-                    if (heading) heading.style.color = '#a855f7';
-                    metrics.forEach((m: HTMLElement) => m.style.color = '#a855f7');
+                    if (heading) heading.style.color = '#7a4c88';
+                    metrics.forEach((m: HTMLElement) => m.style.color = '#7a4c88');
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -1181,11 +1181,11 @@ export default function StudyPlanner() {
                 >
                   <div>
                     <div className="absolute top-4 right-4">
-                      <FontAwesomeIcon icon={faInfoCircle} className="text-ink/40 text-sm" />
+                      <FontAwesomeIcon icon={faInfoCircle} className="text-ink/65 text-sm" />
                     </div>
                     <div className="space-y-2">
                       <h3 className="text-lg font-semibold text-ink transition-colors duration-300 mt-6 mb-3">Declining Engagement</h3>
-                      <p className="text-sm text-ink/60">Average time fell below 3 minutes by Day 7</p>
+                      <p className="text-sm text-ink/70">Average time fell below 3 minutes by Day 7</p>
                       <div className="text-3xl font-bold pt-2 transition-colors duration-300" style={{ color: 'inherit' }}>&lt;3 min</div>
                     </div>
                   </div>
@@ -1220,14 +1220,14 @@ export default function StudyPlanner() {
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: flippedCard === 'sustainability' ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  backgroundColor: flippedCard === 'sustainability' ? '#a855f7' : 'rgba(255, 255, 255, 0.9)',
+                  backgroundColor: flippedCard === 'sustainability' ? '#7a4c88' : 'rgba(255, 255, 255, 0.9)',
                 }}
                 onMouseEnter={(e) => {
                   if (flippedCard !== 'sustainability') {
                     const heading = e.currentTarget.querySelector('.front-content h3') as HTMLElement;
                     const metrics = e.currentTarget.querySelectorAll('.front-content .text-3xl, .front-content .text-2xl') as NodeListOf<HTMLElement>;
-                    if (heading) heading.style.color = '#a855f7';
-                    metrics.forEach((m: HTMLElement) => m.style.color = '#a855f7');
+                    if (heading) heading.style.color = '#7a4c88';
+                    metrics.forEach((m: HTMLElement) => m.style.color = '#7a4c88');
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -1248,17 +1248,17 @@ export default function StudyPlanner() {
                 >
                   <div>
                     <div className="absolute top-4 right-4">
-                      <FontAwesomeIcon icon={faInfoCircle} className="text-ink/40 text-sm" />
+                      <FontAwesomeIcon icon={faInfoCircle} className="text-ink/65 text-sm" />
                     </div>
                     <div className="space-y-2">
                       <h3 className="text-lg font-semibold text-ink transition-colors duration-300 mt-6 mb-3">Engagement Sustainability</h3>
                       <div className="space-y-2 pt-1">
                         <div className="flex justify-between items-baseline">
-                          <p className="text-sm text-ink/60">Self-Sustaining</p>
+                          <p className="text-sm text-ink/70">Self-Sustaining</p>
                           <div className="text-2xl font-bold pt-2 transition-colors duration-300" style={{ color: 'inherit' }}>3%</div>
                         </div>
                         <div className="flex justify-between items-baseline">
-                          <p className="text-sm text-ink/60">Re-engagement Dependent</p>
+                          <p className="text-sm text-ink/70">Re-engagement Dependent</p>
                           <div className="text-2xl font-bold pt-2 transition-colors duration-300" style={{ color: 'inherit' }}>97%</div>
                         </div>
                       </div>
@@ -1319,7 +1319,7 @@ export default function StudyPlanner() {
                   <h3 className="mt-3 text-lg font-semibold text-ink">{o.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{o.text}</p>
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-ink/5 pt-4 text-xs font-semibold">
-                    <span className="flex items-center gap-1.5 rounded-full bg-lilac-100/60 px-2.5 py-1 text-brand-800">
+                    <span className="flex items-center gap-1.5 rounded-full bg-blush/60 px-2.5 py-1 text-brand-800">
                       <FontAwesomeIcon icon={faBullseye} className="size-3" /> {o.target}
                     </span>
                     {o.achieved && (
@@ -1342,7 +1342,7 @@ export default function StudyPlanner() {
           <div className="space-y-6">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Who are our students?</h2>
-              <p className="text-base text-ink/60 leading-relaxed">Notesight supports two types of learners — students preparing independently and students learning within a school, tutoring program or study group. While both have the same goal of exam success, their context, needs and behaviours are different.</p>
+              <p className="text-base text-ink/70 leading-relaxed">Notesight supports two types of learners — students preparing independently and students learning within a school, tutoring program or study group. While both have the same goal of exam success, their context, needs and behaviours are different.</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -1350,7 +1350,7 @@ export default function StudyPlanner() {
               <div className="px-8 pt-4 pb-8 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow duration-300 space-y-6">
                 <div className="space-y-3">
                   <h3 className="text-2xl font-semibold text-ink mt-8 mb-4">Individual learner</h3>
-                  <p className="text-sm text-ink/60">Preparing independently</p>
+                  <p className="text-sm text-ink/70">Preparing independently</p>
                 </div>
                 
                 {/* Individual Learner Image */}
@@ -1394,7 +1394,7 @@ export default function StudyPlanner() {
               <div className="px-8 pt-4 pb-8 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow duration-300 space-y-6">
                 <div className="space-y-3">
                   <h3 className="text-2xl font-semibold text-ink mt-8 mb-4">Group of learners</h3>
-                  <p className="text-sm text-ink/60">Study with a school, group or institution</p>
+                  <p className="text-sm text-ink/70">Study with a school, group or institution</p>
                 </div>
                 
                 {/* Group Learners Image */}
@@ -1440,7 +1440,7 @@ export default function StudyPlanner() {
           <div className="space-y-8">
             <div className="space-y-4">
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Different learners. Real challenges.</h2>
-              <p className="text-base text-ink/60">Students come to the platform with different goals, routines and obstacles.</p>
+              <p className="text-base text-ink/70">Students come to the platform with different goals, routines and obstacles.</p>
             </div>
 
             {/* Personas Carousel - Stacked Cards */}
@@ -1565,7 +1565,7 @@ export default function StudyPlanner() {
                   className="p-2 bg-ink/5 hover:bg-ink/10 rounded-full transition-colors"
                   aria-label="Previous persona"
                 >
-                  <FontAwesomeIcon icon={faChevronLeft} className="text-ink/50 hover:text-ink/70" />
+                  <FontAwesomeIcon icon={faChevronLeft} className="text-ink/65 hover:text-ink/70" />
                 </button>
 
                 {/* Dot Indicators */}
@@ -1590,7 +1590,7 @@ export default function StudyPlanner() {
                   className="p-2 bg-ink/5 hover:bg-ink/10 rounded-full transition-colors"
                   aria-label="Next persona"
                 >
-                  <FontAwesomeIcon icon={faChevronRight} className="text-ink/50 hover:text-ink/70" />
+                  <FontAwesomeIcon icon={faChevronRight} className="text-ink/65 hover:text-ink/70" />
                 </button>
               </div>
             </div>
@@ -1599,7 +1599,7 @@ export default function StudyPlanner() {
             <div className="space-y-6 mt-12">
               <div className="space-y-3">
                 <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Behavioral Segmentation</h2>
-                <p className="text-base text-ink/60">620 retained students show three distinct planning patterns.</p>
+                <p className="text-base text-ink/70">620 retained students show three distinct planning patterns.</p>
               </div>
               
               {/* Segmentation — phone layout: one card per segment (the table below shows from sm up) */}
@@ -1612,14 +1612,14 @@ export default function StudyPlanner() {
                   <div key={seg.name} className="rounded-lg bg-white/90 p-4 shadow-sm">
                     <div className="flex items-baseline justify-between gap-3">
                       <h3 className="text-base font-semibold text-ink">{seg.name}</h3>
-                      <span className="shrink-0 text-xs text-ink/60">{seg.n}</span>
+                      <span className="shrink-0 text-xs text-ink/70">{seg.n}</span>
                     </div>
                     <ul className="mt-3 grid grid-cols-1 gap-1.5 text-sm">
                       {seg.yes.map((t) => (
                         <li key={t} className="flex items-center gap-2 text-ink"><FontAwesomeIcon icon={faCheck} className="w-3.5 text-green-500" />{t}</li>
                       ))}
                       {seg.no.map((t) => (
-                        <li key={t} className="flex items-center gap-2 text-ink/45"><FontAwesomeIcon icon={faXmark} className="w-3.5 text-red-400" />{t}</li>
+                        <li key={t} className="flex items-center gap-2 text-ink/65"><FontAwesomeIcon icon={faXmark} className="w-3.5 text-red-400" />{t}</li>
                       ))}
                     </ul>
                     <div className="mt-3 border-t border-ink/10 pt-3 text-sm">
@@ -1638,15 +1638,15 @@ export default function StudyPlanner() {
                       <th className="px-4 py-3 text-left font-semibold text-ink">Characteristics</th>
                       <th className="px-4 py-3 text-center font-semibold text-ink">
                         Long-horizon planners<br />
-                        <span className="text-sm font-normal text-ink/60">137 • 22%</span>
+                        <span className="text-sm font-normal text-ink/70">137 • 22%</span>
                       </th>
                       <th className="px-4 py-3 text-center font-semibold text-ink">
                         Parallel planners<br />
-                        <span className="text-sm font-normal text-ink/60">205 • 33%</span>
+                        <span className="text-sm font-normal text-ink/70">205 • 33%</span>
                       </th>
                       <th className="px-4 py-3 text-center font-semibold text-ink">
                         Realistic planners<br />
-                        <span className="text-sm font-normal text-ink/60">278 • 45%</span>
+                        <span className="text-sm font-normal text-ink/70">278 • 45%</span>
                       </th>
                     </tr>
                   </thead>
@@ -1711,7 +1711,7 @@ export default function StudyPlanner() {
             <div className="space-y-6 mt-12">
               <div className="space-y-2">
                 <h2 className="text-3xl font-bold text-ink mt-12 mb-6">5 key gaps for learners</h2>
-                <p className="text-base text-ink/60">Students want to learn, but these behaviour patterns create friction in their journey.</p>
+                <p className="text-base text-ink/70">Students want to learn, but these behaviour patterns create friction in their journey.</p>
               </div>
 
               {/* 5 Key Gaps Grid with Horizontal Scroll */}
@@ -1722,7 +1722,7 @@ export default function StudyPlanner() {
                     <div className="flex items-center justify-center w-10 h-10 rounded-full bg-red-100 text-red-600 font-bold text-lg">01</div>
                     <div className="space-y-2">
                       <h3 className="text-lg font-bold text-ink mt-6 mb-3">Overplanning</h3>
-                      <p className="text-sm text-ink/60 min-h-[60px] line-clamp-3">Plan too far ahead and set unrealistic targets.</p>
+                      <p className="text-sm text-ink/70 min-h-[60px] line-clamp-3">Plan too far ahead and set unrealistic targets.</p>
                     </div>
                     <img src={persona1} alt="Overplanning persona" className="rounded-lg h-40 w-full object-cover" />
                     <p className="text-xs font-medium text-red-600 text-center">Overwhelmed planner</p>
@@ -1733,7 +1733,7 @@ export default function StudyPlanner() {
                     <div className="flex items-center justify-center w-10 h-10 rounded-full bg-amber-100 text-amber-600 font-bold text-lg">02</div>
                     <div className="space-y-2">
                       <h3 className="text-lg font-bold text-ink mt-6 mb-3">Poor Plan-Action Fit</h3>
-                      <p className="text-sm text-ink/60 min-h-[60px] line-clamp-3">Planned workload doesn't match their actual capacity.</p>
+                      <p className="text-sm text-ink/70 min-h-[60px] line-clamp-3">Planned workload doesn't match their actual capacity.</p>
                     </div>
                     <img src={persona2} alt="Poor Plan-Action Fit persona" className="rounded-lg h-40 w-full object-cover" />
                     <p className="text-xs font-medium text-amber-600 text-center">The Inconsistent Learner</p>
@@ -1744,7 +1744,7 @@ export default function StudyPlanner() {
                     <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold text-lg">03</div>
                     <div className="space-y-2">
                       <h3 className="text-lg font-bold text-ink mt-6 mb-3">Lack of Flexibility</h3>
-                      <p className="text-sm text-ink/60 min-h-[60px] line-clamp-3">Hard to adapt plans when subjects, priorities or schedules change.</p>
+                      <p className="text-sm text-ink/70 min-h-[60px] line-clamp-3">Hard to adapt plans when subjects, priorities or schedules change.</p>
                     </div>
                     <img src={persona3} alt="Lack of Flexibility persona" className="rounded-lg h-40 w-full object-cover" />
                     <p className="text-xs font-medium text-blue-600 text-center">Overwhelmed planner</p>
@@ -1755,7 +1755,7 @@ export default function StudyPlanner() {
                     <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-100 text-green-600 font-bold text-lg">04</div>
                     <div className="space-y-2">
                       <h3 className="text-lg font-bold text-ink mt-6 mb-3">Weak Recovery</h3>
-                      <p className="text-sm text-ink/60 min-h-[60px] line-clamp-3">Missing a session often leads to falling behind and disengagement.</p>
+                      <p className="text-sm text-ink/70 min-h-[60px] line-clamp-3">Missing a session often leads to falling behind and disengagement.</p>
                     </div>
                     <img src={persona4} alt="Weak Recovery persona" className="rounded-lg h-40 w-full object-cover" />
                     <p className="text-xs font-medium text-green-600 text-center">The Inconsistent Learner</p>
@@ -1766,7 +1766,7 @@ export default function StudyPlanner() {
                     <div className="flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-purple-600 font-bold text-lg">05</div>
                     <div className="space-y-2">
                       <h3 className="text-lg font-bold text-ink mt-6 mb-3">Reduced Momentum</h3>
-                      <p className="text-sm text-ink/60 min-h-[60px] line-clamp-3">Struggle to maintain a regular and sustained learning routine.</p>
+                      <p className="text-sm text-ink/70 min-h-[60px] line-clamp-3">Struggle to maintain a regular and sustained learning routine.</p>
                     </div>
                     <img src={persona5} alt="Inconsistent Momentum persona" className="rounded-lg h-40 w-full object-cover" />
                     <p className="text-xs font-medium text-purple-600 text-center">Realistic planners</p>
@@ -1806,8 +1806,8 @@ export default function StudyPlanner() {
           <div className="space-y-8">
             <div>
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Things to Know</h2>
-              <p className="text-base text-ink/60 leading-relaxed">Key questions to explore</p>
-              <p className="text-sm text-ink/50 pt-1">To design a planning experience that truly works for students, we need to answer these questions through focused research with real users.</p>
+              <p className="text-base text-ink/70 leading-relaxed">Key questions to explore</p>
+              <p className="text-sm text-ink/65 pt-1">To design a planning experience that truly works for students, we need to answer these questions through focused research with real users.</p>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
@@ -1819,7 +1819,7 @@ export default function StudyPlanner() {
                 "How do students understand their progress toward a goal, and what helps them move forward?",
               ].map((q, i) => (
                 <div key={q} className="flex gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/5">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-lilac-100 text-sm font-bold text-brand">{i + 1}</span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blush text-sm font-bold text-brand">{i + 1}</span>
                   <p className="text-sm leading-relaxed text-ink/80">{q}</p>
                 </div>
               ))}
@@ -1838,7 +1838,7 @@ export default function StudyPlanner() {
                 className={`flex-1 sm:flex-none justify-center py-2.5 px-2 sm:px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
                   activeResearchTab === "findings"
                     ? "bg-purple-600 text-white shadow-md"
-                    : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
+                    : "text-ink/70 hover:text-ink/80 hover:bg-white/50"
                 }`}
               >
                 <FontAwesomeIcon icon={faMagnifyingGlass} className="text-sm" />
@@ -1849,7 +1849,7 @@ export default function StudyPlanner() {
                 className={`flex-1 sm:flex-none justify-center py-2.5 px-2 sm:px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
                   activeResearchTab === "method"
                     ? "bg-purple-600 text-white shadow-md"
-                    : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
+                    : "text-ink/70 hover:text-ink/80 hover:bg-white/50"
                 }`}
               >
                 <FontAwesomeIcon icon={faFlask} className="text-sm" />
@@ -1860,7 +1860,7 @@ export default function StudyPlanner() {
                 className={`flex-1 sm:flex-none justify-center py-2.5 px-2 sm:px-4 font-medium text-sm transition-all duration-300 flex items-center gap-2 rounded-md ${
                   activeResearchTab === "analysis"
                     ? "bg-purple-600 text-white shadow-md"
-                    : "text-ink/60 hover:text-ink/80 hover:bg-white/50"
+                    : "text-ink/70 hover:text-ink/80 hover:bg-white/50"
                 }`}
               >
                 <FontAwesomeIcon icon={faBrain} className="text-sm" />
@@ -1881,7 +1881,7 @@ export default function StudyPlanner() {
                     <button
                       onClick={() => setSelectedResearchQuestion(Math.max(0, selectedResearchQuestion - 1))}
                       disabled={selectedResearchQuestion === 0}
-                      className="text-ink/40 hover:text-ink/60 disabled:opacity-50 transition-colors"
+                      className="text-ink/65 hover:text-ink/70 disabled:opacity-50 transition-colors"
                     >
                       <FontAwesomeIcon icon={faChevronLeft} className="text-lg" />
                     </button>
@@ -1893,7 +1893,7 @@ export default function StudyPlanner() {
                           className={`w-8 h-8 rounded-full font-bold text-xs transition-all duration-300 flex items-center justify-center ${
                             selectedResearchQuestion === idx
                               ? "bg-purple-600 text-white shadow-md"
-                              : "bg-ink/5 text-ink/60 hover:bg-ink/10"
+                              : "bg-ink/5 text-ink/70 hover:bg-ink/10"
                           }`}
                         >
                           {idx + 1}
@@ -1903,7 +1903,7 @@ export default function StudyPlanner() {
                     <button
                       onClick={() => setSelectedResearchQuestion(Math.min(4, selectedResearchQuestion + 1))}
                       disabled={selectedResearchQuestion === 4}
-                      className="text-ink/40 hover:text-ink/60 disabled:opacity-50 transition-colors"
+                      className="text-ink/65 hover:text-ink/70 disabled:opacity-50 transition-colors"
                     >
                       <FontAwesomeIcon icon={faChevronRight} className="text-lg" />
                     </button>
@@ -1928,7 +1928,7 @@ export default function StudyPlanner() {
                       ][selectedResearchQuestion]
                     }
                   </h3>
-                  <p className="text-base text-ink/60 leading-relaxed">
+                  <p className="text-base text-ink/70 leading-relaxed">
                     {
                       [
                         "Students shared what helps them create plans they can actually follow — and what gets in the way.",
@@ -2022,23 +2022,23 @@ export default function StudyPlanner() {
                   <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-0 divide-x divide-ink/10">
                       <div className="space-y-1 px-4 first:pl-0">
-                        <p className="text-xs text-ink/60 font-semibold uppercase tracking-wide">Participants</p>
+                        <p className="text-xs text-ink/70 font-semibold uppercase tracking-wide">Participants</p>
                         <p className="text-xl font-bold text-ink">12 students</p>
                       </div>
                       <div className="space-y-1 px-4">
-                        <p className="text-xs text-ink/60 font-semibold uppercase tracking-wide">Age / Grade</p>
+                        <p className="text-xs text-ink/70 font-semibold uppercase tracking-wide">Age / Grade</p>
                         <p className="text-xl font-bold text-ink">14 - 18 years</p>
-                        <p className="text-xs text-ink/60">High school</p>
+                        <p className="text-xs text-ink/70">High school</p>
                       </div>
                       <div className="space-y-1 px-4">
-                        <p className="text-xs text-ink/60 font-semibold uppercase tracking-wide">Format</p>
+                        <p className="text-xs text-ink/70 font-semibold uppercase tracking-wide">Format</p>
                         <p className="text-xl font-bold text-ink">1:1 interviews</p>
-                        <p className="text-xs text-ink/60">Online / In-person</p>
+                        <p className="text-xs text-ink/70">Online / In-person</p>
                       </div>
                       <div className="space-y-1 px-4">
-                        <p className="text-xs text-ink/60 font-semibold uppercase tracking-wide">Duration</p>
+                        <p className="text-xs text-ink/70 font-semibold uppercase tracking-wide">Duration</p>
                         <p className="text-xl font-bold text-ink">45 - 60 min</p>
-                        <p className="text-xs text-ink/60">per session</p>
+                        <p className="text-xs text-ink/70">per session</p>
                       </div>
                     </div>
                   </div>
@@ -2049,9 +2049,9 @@ export default function StudyPlanner() {
                     <div className="space-y-4 pb-8 border-b border-ink/10">
                       <div className="space-y-2">
                         <h4 className="text-lg font-semibold text-ink mt-6 mb-3">In-depth Interviews</h4>
-                        <p className="text-base text-ink/60">Understand the "why"</p>
+                        <p className="text-base text-ink/70">Understand the "why"</p>
                       </div>
-                      <p className="text-base text-ink/60 leading-relaxed">
+                      <p className="text-base text-ink/70 leading-relaxed">
                         We explored students' study habits, motivations, and planning challenges through direct conversations.
                       </p>
                       <ul className="space-y-2.5 text-base text-ink/70">
@@ -2074,9 +2074,9 @@ export default function StudyPlanner() {
                     <div className="space-y-4">
                       <div className="space-y-2">
                         <h4 className="text-lg font-semibold text-ink mt-6 mb-3">Contextual Study</h4>
-                        <p className="text-base text-ink/60">Understand the "how"</p>
+                        <p className="text-base text-ink/70">Understand the "how"</p>
                       </div>
-                      <p className="text-base text-ink/60 leading-relaxed">
+                      <p className="text-base text-ink/70 leading-relaxed">
                         We observed students in their real study environment to see how they create, use and adapt plans.
                       </p>
                       <ul className="space-y-2.5 text-base text-ink/70">
@@ -2222,8 +2222,8 @@ export default function StudyPlanner() {
           <div className="space-y-8">
             <div>
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Secondary Research</h2>
-              <p className="text-base text-ink/60 leading-relaxed">Analysis of existing products and solutions</p>
-              <p className="text-sm text-ink/50 pt-1">Understanding how existing products address these questions helps us identify gaps and opportunities in the market.</p>
+              <p className="text-base text-ink/70 leading-relaxed">Analysis of existing products and solutions</p>
+              <p className="text-sm text-ink/65 pt-1">Understanding how existing products address these questions helps us identify gaps and opportunities in the market.</p>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
@@ -2249,7 +2249,7 @@ export default function StudyPlanner() {
           <div className="space-y-6 mt-12">
             <div>
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Competitive Analysis</h2>
-              <p className="text-base text-ink/60 leading-relaxed">Understanding competitive landscape and feature comparison</p>
+              <p className="text-base text-ink/70 leading-relaxed">Understanding competitive landscape and feature comparison</p>
             </div>
 
             {/* Competitive Analysis Layout */}
@@ -2258,7 +2258,7 @@ export default function StudyPlanner() {
               <div className="space-y-6">
                 {/* Direct Competitors */}
                 <div className="space-y-2">
-                  <p className="text-xs font-bold uppercase text-ink/60">Direct</p>
+                  <p className="text-xs font-bold uppercase text-ink/70">Direct</p>
                   <div className="space-y-2">
                     {competitors.direct.map((competitor, idx) => (
                       <button
@@ -2288,7 +2288,7 @@ export default function StudyPlanner() {
 
                 {/* Indirect Competitors */}
                 <div className="space-y-2">
-                  <p className="text-xs font-bold uppercase text-ink/60">Indirect</p>
+                  <p className="text-xs font-bold uppercase text-ink/70">Indirect</p>
                   <div className="space-y-2">
                     {competitors.indirect.map((competitor, idx) => (
                       <button
@@ -2347,7 +2347,7 @@ export default function StudyPlanner() {
                             )}
                             <div>
                               <h3 className="text-xl sm:text-2xl font-bold text-ink">{competitor.name}</h3>
-                              <p className="text-sm sm:text-base text-ink/60">{competitor.description}</p>
+                              <p className="text-sm sm:text-base text-ink/70">{competitor.description}</p>
                             </div>
                           </div>
                         </div>
@@ -2487,7 +2487,7 @@ export default function StudyPlanner() {
             
             {/* SWOT Bubble Diagram - Above Must Have/Should Have columns */}
             <div className="relative -mx-4 overflow-x-auto px-4 py-4 sm:mx-0">
-              <p className="pb-2 text-right text-xs text-ink/40 sm:hidden">Swipe to see the full diagram →</p>
+              <p className="pb-2 text-right text-xs text-ink/65 sm:hidden">Swipe to see the full diagram →</p>
               <div className="mx-auto min-w-[600px] sm:min-w-0">
                 <SwotDiagram />
               </div>
@@ -2498,7 +2498,7 @@ export default function StudyPlanner() {
               <div className="space-y-6">
                 <div className="pb-4 border-b-2 border-red-200">
                   <h3 className="text-2xl font-bold text-ink">Must Have</h3>
-                  <p className="text-sm text-ink/60 mt-1">What is missing in the current study-planning experience</p>
+                  <p className="text-sm text-ink/70 mt-1">What is missing in the current study-planning experience</p>
                 </div>
                 
                 <div className="space-y-5">
@@ -2538,7 +2538,7 @@ export default function StudyPlanner() {
               <div className="space-y-6">
                 <div className="pb-4 border-b-2 border-green-200">
                   <h3 className="text-2xl font-bold text-ink">Should Have</h3>
-                  <p className="text-sm text-ink/60 mt-1">Where Study Planner can create a better experience</p>
+                  <p className="text-sm text-ink/70 mt-1">Where Study Planner can create a better experience</p>
                 </div>
                 
                 <div className="space-y-5">
@@ -2584,7 +2584,7 @@ export default function StudyPlanner() {
           {/* Subsection 6: How Might We */}
           <div className="space-y-4">
             <h2 className="text-3xl font-bold text-ink mt-12 mb-6">How Might We</h2>
-            <p className="text-base text-ink/60 leading-relaxed">
+            <p className="text-base text-ink/70 leading-relaxed">
               Reframing research insights into design opportunities through problem-solving prompts...
             </p>
             <div className="pt-4">
@@ -2647,8 +2647,8 @@ export default function StudyPlanner() {
                     <tr className="hover:bg-slate-50 transition-colors duration-200 border-t border-brand/10">
                       <td className="w-20 bg-slate-50 px-3 py-4 sm:p-6 text-center border-r border-slate-200">
                         <div className="flex flex-col items-center gap-1">
-                          <span className="font-bold text-slate-400 text-lg">P1</span>
-                          <span className="text-xs text-slate-400 font-medium">Important</span>
+                          <span className="font-bold text-slate-500 text-lg">P1</span>
+                          <span className="text-xs text-slate-500 font-medium">Important</span>
                         </div>
                       </td>
                       <td className="bg-white px-4 py-4 sm:p-6">
@@ -2660,8 +2660,8 @@ export default function StudyPlanner() {
                     <tr className="hover:bg-slate-50 transition-colors duration-200 border-t border-brand/10">
                       <td className="w-20 bg-slate-50 px-3 py-4 sm:p-6 text-center border-r border-slate-200">
                         <div className="flex flex-col items-center gap-1">
-                          <span className="font-bold text-slate-400 text-lg">P1</span>
-                          <span className="text-xs text-slate-400 font-medium">Important</span>
+                          <span className="font-bold text-slate-500 text-lg">P1</span>
+                          <span className="text-xs text-slate-500 font-medium">Important</span>
                         </div>
                       </td>
                       <td className="bg-white px-4 py-4 sm:p-6">
@@ -2673,8 +2673,8 @@ export default function StudyPlanner() {
                     <tr className="hover:bg-slate-50 transition-colors duration-200 border-t border-brand/10">
                       <td className="w-20 bg-slate-50 px-3 py-4 sm:p-6 text-center border-r border-slate-200">
                         <div className="flex flex-col items-center gap-1">
-                          <span className="font-bold text-slate-400 text-lg">P1</span>
-                          <span className="text-xs text-slate-400 font-medium">Important</span>
+                          <span className="font-bold text-slate-500 text-lg">P1</span>
+                          <span className="text-xs text-slate-500 font-medium">Important</span>
                         </div>
                       </td>
                       <td className="bg-white px-4 py-4 sm:p-6">
@@ -2686,8 +2686,8 @@ export default function StudyPlanner() {
                     <tr className="hover:bg-slate-50 transition-colors duration-200 border-t border-brand/10">
                       <td className="w-20 bg-slate-50 px-3 py-4 sm:p-6 text-center border-r border-slate-200">
                         <div className="flex flex-col items-center gap-1">
-                          <span className="font-bold text-slate-400 text-lg">P1</span>
-                          <span className="text-xs text-slate-400 font-medium">Important</span>
+                          <span className="font-bold text-slate-500 text-lg">P1</span>
+                          <span className="text-xs text-slate-500 font-medium">Important</span>
                         </div>
                       </td>
                       <td className="bg-white px-4 py-4 sm:p-6">
@@ -2710,7 +2710,7 @@ export default function StudyPlanner() {
           <div className="space-y-6">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">User Journey</h2>
-              <p className="text-base text-ink/60 max-w-3xl">How a student moves through a study week, before and after Study Planner: what they do, where they touch the product, how it feels and what we measure.</p>
+              <p className="text-base text-ink/70 max-w-3xl">How a student moves through a study week, before and after Study Planner: what they do, where they touch the product, how it feels and what we measure.</p>
             </div>
             {/* JOURNEY MAP — old vs new, tabs (src/components/JourneyMap.tsx) */}
             <JourneyMap />
@@ -2720,7 +2720,7 @@ export default function StudyPlanner() {
           <div className="space-y-6">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">User Flow</h2>
-              <p className="text-base text-ink/60 max-w-3xl">The screens, choices and dead ends a student meets from first open to the next day. In the old flow every branch led out of the app; in the new one every branch leads back into studying.</p>
+              <p className="text-base text-ink/70 max-w-3xl">The screens, choices and dead ends a student meets from first open to the next day. In the old flow every branch led out of the app; in the new one every branch leads back into studying.</p>
             </div>
             {/* USER FLOW — new vs old flowchart, tabs (src/components/UserFlow.tsx) */}
             <UserFlow />
@@ -2730,7 +2730,7 @@ export default function StudyPlanner() {
           <div className="space-y-6">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Concepts</h2>
-              <p className="text-base text-ink/60 max-w-3xl">Three directions explored to make the plan fit real life.</p>
+              <p className="text-base text-ink/70 max-w-3xl">Three directions explored to make the plan fit real life.</p>
             </div>
             {/* IMAGES (16:12): replace sections/concept/ai-agent, weekly-calendar, guided-setup.png */}
             <ScreenCarousel slides={concepts} size="large" />
@@ -2739,7 +2739,7 @@ export default function StudyPlanner() {
           <div className="space-y-6">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold text-ink mt-12 mb-6">Concept Selection</h2>
-              <p className="text-base text-ink/60 max-w-3xl">
+              <p className="text-base text-ink/70 max-w-3xl">
                 A Pugh matrix compared each concept against today&apos;s manual planner (the datum) on the five research gaps, plus student effort and build effort.
               </p>
             </div>
@@ -2750,7 +2750,7 @@ export default function StudyPlanner() {
         {/* ===== SECTION 6: SOLUTION ===== */}
         <section id="solution" className="space-y-8 scroll-mt-8 mt-[120px]">
           <h1 className="text-4xl font-bold text-ink mt-20 mb-8">Solution</h1>
-          <p className="text-base text-ink/60 max-w-3xl">One answer for each of the five key gaps found in research.</p>
+          <p className="text-base text-ink/70 max-w-3xl">One answer for each of the five key gaps found in research.</p>
 
           {solutions.map((s, i) => (
             <div key={s.problem} className="space-y-5 pt-8">

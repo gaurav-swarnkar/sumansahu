@@ -134,7 +134,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 ref={(el) => {
                   if (el?.complete && el.naturalWidth > 0 && !bannerLoaded) setBannerLoaded(true);
                 }}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_20px_40px_rgba(24,3,59,0.35)] ${bannerLoaded ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_20px_40px_rgba(43,21,50,0.35)] ${bannerLoaded ? "opacity-100" : "opacity-0"}`}
               />
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
               {/* Back Button */}
               <button
                 onClick={() => setShowExperienceModal(false)}
-                className="w-8 h-8 flex items-center justify-center rounded-full transition-all text-ink/60 hover:text-ink"
+                className="w-8 h-8 flex items-center justify-center rounded-full transition-all text-ink/70 hover:text-ink"
                 title="Go back"
               >
                 <FontAwesomeIcon icon={faArrowLeft} className="size-4" />
@@ -218,7 +218,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
               {/* Side Panel Toggle Button */}
               <button
                 onClick={() => setIsSidePanelCollapsed(!isSidePanelCollapsed)}
-                className="w-8 h-8 flex items-center justify-center rounded-full transition-all text-ink/60 hover:text-ink"
+                className="w-8 h-8 flex items-center justify-center rounded-full transition-all text-ink/70 hover:text-ink"
                 title={isSidePanelCollapsed ? "Open side panel" : "Close side panel"}
               >
                 <FontAwesomeIcon icon={faBars} className="size-4" />
@@ -232,8 +232,8 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                   onClick={() => setViewMode("mobile")}
                   className={`w-8 h-8 flex items-center justify-center rounded-full transition-all ${
                     viewMode === "mobile"
-                      ? "bg-lilac text-white"
-                      : "text-ink/60 hover:text-ink"
+                      ? "bg-brand text-white"
+                      : "text-ink/70 hover:text-ink"
                   }`}
                   title="Mobile view"
                 >
@@ -243,8 +243,8 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                   onClick={() => setViewMode("desktop")}
                   className={`w-8 h-8 flex items-center justify-center rounded-full transition-all ${
                     viewMode === "desktop"
-                      ? "bg-lilac text-white"
-                      : "text-ink/60 hover:text-ink"
+                      ? "bg-brand text-white"
+                      : "text-ink/70 hover:text-ink"
                   }`}
                   title="Desktop view"
                 >
@@ -255,7 +255,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
               <div className="relative">
                 <button
                   onClick={() => setShowThemeMenu(!showThemeMenu)}
-                  className="w-8 h-8 flex items-center justify-center rounded-full transition-all text-ink/60 hover:text-ink"
+                  className="w-8 h-8 flex items-center justify-center rounded-full transition-all text-ink/70 hover:text-ink"
                   title="Change theme"
                 >
                   <FontAwesomeIcon icon={faPalette} className="size-3.5" />
@@ -270,7 +270,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                       }}
                       className={`w-full text-left px-4 py-2.5 flex items-center gap-2 transition-all ${
                         backgroundTheme === "light"
-                          ? "bg-lilac/10 text-lilac"
+                          ? "bg-plum-soft/10 text-plum-soft"
                           : "text-ink/70 hover:bg-ink/5"
                       }`}
                     >
@@ -284,7 +284,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                       }}
                       className={`w-full text-left px-4 py-2.5 flex items-center gap-2 transition-all border-t border-ink/10 ${
                         backgroundTheme === "dark"
-                          ? "bg-lilac/10 text-lilac"
+                          ? "bg-plum-soft/10 text-plum-soft"
                           : "text-ink/70 hover:bg-ink/5"
                       }`}
                     >
@@ -297,7 +297,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
               {/* Fullscreen Button */}
               <button
                 onClick={() => setIsFullscreen(true)}
-                className="w-8 h-8 flex items-center justify-center rounded-full transition-all text-ink/60 hover:text-ink"
+                className="w-8 h-8 flex items-center justify-center rounded-full transition-all text-ink/70 hover:text-ink"
                 title="Fullscreen"
               >
                 <FontAwesomeIcon icon={faExpand} className="size-3.5" />
@@ -316,7 +316,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
           {/* Main Content */}
           <div className="flex flex-1 overflow-hidden" onClick={(e) => e.stopPropagation()}>
             {/* Left Panel - Journey Navigation with Dot Matrix Background */}
-            <div className={`${isSidePanelCollapsed ? 'w-0' : 'w-48 lg:w-72'} bg-gray-50 border-r border-ink/10 overflow-y-auto relative transition-all duration-300`} style={{
+            <div className={`${isSidePanelCollapsed ? 'w-0' : 'w-48 lg:w-72'} bg-canvas border-r border-ink/10 overflow-y-auto relative transition-all duration-300`} style={{
               backgroundImage: `radial-gradient(circle, #d4d4d8 0.5px, transparent 0.5px)`,
               backgroundSize: '20px 20px',
               backgroundPosition: '0 0'
@@ -335,8 +335,8 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                   }}
                   className={`flex-1 px-2 lg:px-4 py-3 font-semibold transition-all text-xs lg:text-sm ${
                     activeTab === "before"
-                      ? "text-lilac border-b-2 border-lilac"
-                      : "text-ink/60 hover:text-ink"
+                      ? "text-plum-soft border-b-2 border-plum-soft"
+                      : "text-ink/70 hover:text-ink"
                   }`}
                 >
                   Before
@@ -350,8 +350,8 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                   }}
                   className={`flex-1 px-2 lg:px-4 py-3 font-semibold transition-all text-xs lg:text-sm ${
                     activeTab === "after"
-                      ? "text-lilac border-b-2 border-lilac"
-                      : "text-ink/60 hover:text-ink"
+                      ? "text-plum-soft border-b-2 border-plum-soft"
+                      : "text-ink/70 hover:text-ink"
                   }`}
                 >
                   After
@@ -370,7 +370,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                       }}
                       className={`w-full text-left px-3 lg:px-4 py-2 lg:py-3 rounded-lg transition-all flex items-center justify-between text-xs lg:text-sm ${
                         expandedJourney === journey.id
-                          ? "text-lilac font-semibold"
+                          ? "text-plum-soft font-semibold"
                           : "text-ink/70 hover:text-ink/90"
                       }`}
                     >
@@ -379,7 +379,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                         <FontAwesomeIcon 
                           icon={faChevronDown} 
                           className={`size-3 transition-transform ${
-                            expandedJourney === journey.id ? "rotate-180 text-lilac" : "text-ink/40"
+                            expandedJourney === journey.id ? "rotate-180 text-plum-soft" : "text-ink/65"
                           }`}
                         />
                       )}
@@ -387,15 +387,15 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
 
                     {/* Accordion Sub-items */}
                     {journey.items && expandedJourney === journey.id && (
-                      <div className="mt-1 lg:mt-2 ml-3 lg:ml-4 space-y-1 border-l-2 border-lilac/30 pl-2 lg:pl-3">
+                      <div className="mt-1 lg:mt-2 ml-3 lg:ml-4 space-y-1 border-l-2 border-plum-soft/30 pl-2 lg:pl-3">
                         {journey.items.map((item) => (
                           <button
                             key={item.id}
                             onClick={() => setSelectedSubItem(item.id)}
                             className={`w-full text-left px-2 lg:px-3 py-1.5 lg:py-2 rounded-lg transition-all text-xs font-medium ${
                               selectedSubItem === item.id
-                                ? "text-lilac font-semibold"
-                                : "text-ink/60 hover:text-ink/80"
+                                ? "text-plum-soft font-semibold"
+                                : "text-ink/70 hover:text-ink/80"
                             }`}
                           >
                             {item.label}
@@ -502,11 +502,11 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 </svg>
                 Watch
               </button>
-              <button onClick={() => setShowExperienceModal(true)} className="px-5 py-2.5 bg-white text-brand border border-brand/30 font-semibold rounded-full transition-all duration-300 hover:bg-lilac-100 flex items-center justify-center gap-2 whitespace-nowrap text-sm" aria-label="Experience">
+              <button onClick={() => setShowExperienceModal(true)} className="px-5 py-2.5 bg-white text-brand border border-brand/30 font-semibold rounded-full transition-all duration-300 hover:bg-blush flex items-center justify-center gap-2 whitespace-nowrap text-sm" aria-label="Experience">
                 <span className="material-symbols-outlined text-sm">pan_tool_alt</span>
                 Experience
               </button>
-              <span className="ml-auto hidden text-xs text-ink/50 sm:inline">See the product in action</span>
+              <span className="ml-auto hidden text-xs text-ink/65 sm:inline">See the product in action</span>
             </div>
       </div>
 

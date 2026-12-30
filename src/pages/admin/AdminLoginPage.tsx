@@ -41,7 +41,7 @@ export default function AdminLoginPage() {
             </div>
           </div>
           <h1 className="text-3xl font-bold text-ink mb-2">Workshop Admin</h1>
-          <p className="text-ink/60">Analytics & Insights Dashboard</p>
+          <p className="text-ink/70">Analytics & Insights Dashboard</p>
         </div>
 
         {/* Login Form */}
@@ -104,7 +104,7 @@ export default function AdminLoginPage() {
 
           {/* Demo Credentials */}
           <div className="mt-6 pt-6 border-t border-brand/10">
-            <p className="text-xs text-ink/50 text-center mb-2">Demo Credentials</p>
+            <p className="text-xs text-ink/65 text-center mb-2">Demo Credentials</p>
             <div className="bg-brand/5 rounded-lg p-3 space-y-1 text-xs text-ink/70">
               <p><span className="font-semibold">Username:</span> admin</p>
               <p><span className="font-semibold">Password:</span> workshop2026</p>
@@ -113,7 +113,7 @@ export default function AdminLoginPage() {
         </div>
 
         {/* Footer */}
-        <p className="text-center text-ink/50 text-sm mt-6">
+        <p className="text-center text-ink/65 text-sm mt-6">
           Admin Panel • Suman Sahu Portfolio
         </p>
       </div>

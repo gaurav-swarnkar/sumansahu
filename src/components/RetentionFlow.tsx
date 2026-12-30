@@ -15,8 +15,8 @@ type Key = "before" | "after";
 type Band = { id: string; label: string; value: number; d: string };
 
 const SC = {
-  before: { label: "Before", color: "#e5662e", retained: 10, self: 3 as number | null, estimate: false, habit: "need nudges" },
-  after: { label: "After", color: "#1f9d6b", retained: 37, self: 22 as number | null, estimate: true, habit: "3× daily learning time" },
+  before: { label: "Before", color: "#cf8f84", retained: 10, self: 3 as number | null, estimate: false, habit: "need nudges" },
+  after: { label: "After", color: "#3f7561", retained: 37, self: 22 as number | null, estimate: true, habit: "3× daily learning time" },
 };
 const TARGET = 25;
 
@@ -84,7 +84,7 @@ export default function RetentionFlow() {
     <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/5 sm:p-6">
       <fieldset className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <legend className="sr-only">Show scenarios</legend>
-        <span className="text-sm font-medium text-ink/60">Show</span>
+        <span className="text-sm font-medium text-ink/70">Show</span>
         {(["before", "after"] as Key[]).map((k) => (
           <label key={k} className="inline-flex cursor-pointer select-none items-center gap-2 text-sm font-medium text-ink">
             <input type="checkbox" checked={show[k]} onChange={() => toggle(k)} className="h-4 w-4 cursor-pointer rounded" style={{ accentColor: SC[k].color }} />
@@ -92,7 +92,7 @@ export default function RetentionFlow() {
             {SC[k].label}
           </label>
         ))}
-        <span className="inline-flex items-center gap-2 text-sm text-ink/60">
+        <span className="inline-flex items-center gap-2 text-sm text-ink/70">
           <span className="w-4 border-t-2 border-dashed border-ink/60" />Target {TARGET}
         </span>
       </fieldset>
@@ -100,7 +100,7 @@ export default function RetentionFlow() {
       <p className="mt-4 min-h-[2.5rem] text-sm leading-relaxed text-ink/70" aria-live="polite">{readout}</p>
 
       <div className="-mx-2 overflow-x-auto">
-        <p className="px-2 pb-1 text-right text-xs text-ink/40 sm:hidden">Swipe to see Habit →</p>
+        <p className="px-2 pb-1 text-right text-xs text-ink/65 sm:hidden">Swipe to see Habit →</p>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[600px]" role="img"
           aria-label={`Of 100 students: before, ${SC.before.retained} still learning on Day 7 and ${SC.before.self} self-sustaining; after, ${SC.after.retained} still learning on Day 7.`}>
           {[["Sign-up", X0, "start"], ["Day 7", X1, "middle"], ["Habit", X2, "start"]].map(([t, x, a]) => (
@@ -131,7 +131,7 @@ export default function RetentionFlow() {
           ))}
 
           {/* Target marker on the Day-7 still-learning node */}
-          <line x1={X1 - 30} x2={X1 + 30} y1={TOP + TARGET * S} y2={TOP + TARGET * S} stroke="#1a1a2e" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="4 3" />
+          <line x1={X1 - 30} x2={X1 + 30} y1={TOP + TARGET * S} y2={TOP + TARGET * S} stroke="#2b1532" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="4 3" />
           <text x={X1 - 36} y={TOP + TARGET * S + 4} textAnchor="end" className="fill-ink/70 text-[13px] font-semibold" style={halo}>Target {TARGET}</text>
 
           {/* Labels (ink text, colour carried by the swatch) */}
@@ -155,9 +155,9 @@ export default function RetentionFlow() {
       </div>
 
       <details className="mt-3 text-sm text-ink/70">
-        <summary className="cursor-pointer text-xs font-medium text-ink/50 hover:text-ink">Show as table</summary>
+        <summary className="cursor-pointer text-xs font-medium text-ink/65 hover:text-ink">Show as table</summary>
         <table className="mt-2 w-full text-left text-sm">
-          <thead className="text-xs text-ink/50"><tr><th className="py-1">Of 100 students</th><th>Before</th><th>After</th></tr></thead>
+          <thead className="text-xs text-ink/65"><tr><th className="py-1">Of 100 students</th><th>Before</th><th>After</th></tr></thead>
           <tbody>
             <tr className="border-t border-ink/5"><td className="py-1">Still learning on Day 7</td><td>{SC.before.retained}</td><td>{SC.after.retained} (target {TARGET})</td></tr>
             <tr className="border-t border-ink/5"><td className="py-1">Dropped by Day 7</td><td>{100 - SC.before.retained}</td><td>{100 - SC.after.retained}</td></tr>
@@ -165,7 +165,7 @@ export default function RetentionFlow() {
           </tbody>
         </table>
       </details>
-      <p className="mt-2 text-xs text-ink/40">Band width = number of students in a 100-student sample, scaled from the measured rates. After habit split (self-sustaining vs nudges) is an estimate. Tick Before, After or both; hover a band for its numbers.</p>
+      <p className="mt-2 text-xs text-ink/65">Band width = number of students in a 100-student sample, scaled from the measured rates. After habit split (self-sustaining vs nudges) is an estimate. Tick Before, After or both; hover a band for its numbers.</p>
     </div>
   );
 }

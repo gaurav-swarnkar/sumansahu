@@ -49,7 +49,7 @@ const MOOD_H = 170; // experience row height (px)
 const yFor = (mood: number) => 34 + (1 - mood / 4) * (MOOD_H - 80); // y of the curve (face centre) for a mood
 const COL_W = 196, GAP = 8, SPAN_W = 6 * COL_W + 5 * GAP; // fixed block widths; the map scrolls sideways
 const cx = (i: number) => i * (COL_W + GAP) + COL_W / 2; // stage centre, px from the left of the experience block
-const TONE = { new: "#7322ff", old: "#7d7192" }; // theme: brand, muted
+const TONE = { new: "#5c3268", old: "#75647b" }; // theme: brand, muted
 
 // Smooth path through stage centres (px)
 function curve(moods: number[]) {
@@ -85,7 +85,7 @@ export default function JourneyMap() {
   const other = JOURNEYS[tab === "new" ? "old" : "new"];
   const color = TONE[tab];
 
-  const label = "sticky left-0 z-10 bg-white py-2 pr-3 text-[11px] font-medium uppercase tracking-wide text-muted shadow-[-24px_0_0_0_#fff,0_8px_0_0_#fff,-24px_8px_0_0_#fff,10px_0_12px_-10px_rgba(24,3,59,0.12)]";
+  const label = "sticky left-0 z-10 bg-white py-2 pr-3 text-[11px] font-medium uppercase tracking-wide text-muted shadow-[-24px_0_0_0_#fff,0_8px_0_0_#fff,-24px_8px_0_0_#fff,10px_0_12px_-10px_rgba(43,21,50,0.12)]";
   const block = "h-full rounded-xl bg-canvas px-4 py-3.5 text-[13px] leading-relaxed text-ink-soft";
   const row = (name: string, children: ReactNode) => (
     <>
@@ -106,7 +106,7 @@ export default function JourneyMap() {
           ))}
         </div>
         <label className="inline-flex cursor-pointer select-none items-center gap-2 text-sm text-ink-soft">
-          <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 cursor-pointer accent-[#7322ff]" />
+          <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 cursor-pointer accent-[#5c3268]" />
           Compare with the {other.label.toLowerCase()}
         </label>
       </div>
@@ -121,7 +121,7 @@ export default function JourneyMap() {
           {/* Stages: light chevrons with step numbers */}
           <div className={`${label} flex items-center`}>Stage</div>
           {STAGES.map((s, i) => (
-            <div key={s} className="flex h-12 items-center gap-2 bg-lilac-100/60 pl-6 pr-4 text-sm font-medium text-ink"
+            <div key={s} className="flex h-12 items-center gap-2 bg-blush/60 pl-6 pr-4 text-sm font-medium text-ink"
               style={{ clipPath: i < 5 ? "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%)" : "polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%)", ...(i === 0 ? { clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)", borderRadius: "12px 0 0 12px", paddingLeft: 16 } : {}), ...(i === 5 ? { borderRadius: "0 12px 12px 0" } : {}) }}>
               <span className="text-[11px] font-semibold text-brand">{String(i + 1).padStart(2, "0")}</span>
               {s}
@@ -135,7 +135,7 @@ export default function JourneyMap() {
           {row("Experience", <>
             <div className="relative col-span-6 rounded-xl bg-canvas" style={{ height: MOOD_H }}>
               {/* faint column guides at each stage centre */}
-              {STAGES.map((s, i) => <div key={s} aria-hidden="true" className="absolute inset-y-3 border-l border-dashed border-lilac-100" style={{ left: cx(i) }} />)}
+              {STAGES.map((s, i) => <div key={s} aria-hidden="true" className="absolute inset-y-3 border-l border-dashed border-blush" style={{ left: cx(i) }} />)}
               <svg viewBox={`0 0 ${SPAN_W} ${MOOD_H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
                 {compare && (
                   <path d={curve(other.cols.map((c) => c.mood))} fill="none" stroke={TONE[tab === "new" ? "old" : "new"]} strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="5 5" />

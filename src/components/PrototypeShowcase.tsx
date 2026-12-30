@@ -23,7 +23,7 @@ function Tabs({ tabs, active, onPick, label, dark = false }: { tabs: ShowcaseTab
           aria-selected={i === active}
           onClick={() => onPick(i)}
           className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-            i === active ? (dark ? "bg-white text-ink" : "bg-ink text-white shadow-sm") : dark ? "text-white/70 hover:text-white" : "text-ink/60 hover:text-ink"
+            i === active ? (dark ? "bg-white text-ink" : "bg-ink text-white shadow-sm") : dark ? "text-white/70 hover:text-white" : "text-ink/70 hover:text-ink"
           }`}
         >
           {t.label}
@@ -62,7 +62,7 @@ export default function PrototypeShowcase({ tabs, title = "Interactive prototype
     <div className="w-full">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <Tabs tabs={tabs} active={active} onPick={setActive} label={title} />
-        <div className="flex items-center gap-3 text-xs text-ink/50">
+        <div className="flex items-center gap-3 text-xs text-ink/65">
           <span className="inline-flex items-center gap-1.5">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -89,7 +89,7 @@ export default function PrototypeShowcase({ tabs, title = "Interactive prototype
         <PrototypeFrame key={`${tab.page}-${reloads}`} page={tab.page} title={`${tab.label}: ${title}`} interactive />
       )}
 
-      <p className="mt-3 text-sm leading-relaxed text-ink/60">{tab.caption}</p>
+      <p className="mt-3 text-sm leading-relaxed text-ink/70">{tab.caption}</p>
 
       {full &&
         createPortal(
@@ -97,7 +97,7 @@ export default function PrototypeShowcase({ tabs, title = "Interactive prototype
             role="dialog"
             aria-modal="true"
             aria-label={`${title} — full screen`}
-            className="fixed inset-0 z-[1000] flex flex-col items-center bg-[#0f0d1a]/90 backdrop-blur-sm"
+            className="fixed inset-0 z-[1000] flex flex-col items-center bg-[#1f0d26]/90 backdrop-blur-sm"
             onClick={(e) => e.target === e.currentTarget && setFull(false)}
           >
             <div className="flex w-full items-center justify-between gap-3 px-4 py-4 sm:px-6" style={{ maxWidth: fitWidth ? fitWidth + 32 : undefined }}>
@@ -119,7 +119,7 @@ export default function PrototypeShowcase({ tabs, title = "Interactive prototype
                     <path d="M2 2l8 8M10 2l-8 8" />
                   </svg>
                   Close
-                  <kbd className="hidden rounded bg-ink/10 px-1.5 text-[11px] font-medium text-ink/60 sm:inline">Esc</kbd>
+                  <kbd className="hidden rounded bg-ink/10 px-1.5 text-[11px] font-medium text-ink/70 sm:inline">Esc</kbd>
                 </button>
               </div>
             </div>

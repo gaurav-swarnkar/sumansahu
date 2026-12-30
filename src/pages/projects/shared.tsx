@@ -19,7 +19,7 @@ export function SubTitle({ children, note }: { children: ReactNode; note?: React
   return (
     <div className="space-y-3">
       <h2 className="text-3xl font-bold text-ink mt-12 mb-6">{children}</h2>
-      {note && <p className="text-base text-ink/60 max-w-3xl">{note}</p>}
+      {note && <p className="text-base text-ink/70 max-w-3xl">{note}</p>}
     </div>
   );
 }
@@ -59,13 +59,13 @@ export function RoleCard({ title, meta, text }: { title: string; meta: string; t
   return (
     <Card className="space-y-5">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-        <div className="size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-lilac-100 shadow-lg ring-2 ring-brand/20">
+        <div className="size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-blush shadow-lg ring-2 ring-brand/20">
           <img src={sumansahuImage} alt="Suman Sahu" className="h-full w-full object-cover" />
         </div>
         <div className="space-y-1">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">{title}</p>
           <h3 className="text-2xl font-bold text-ink">Suman Sahu</h3>
-          <p className="text-sm text-ink/60">{meta}</p>
+          <p className="text-sm text-ink/70">{meta}</p>
         </div>
       </div>
       <Body>{text}</Body>
@@ -78,7 +78,7 @@ export function ImageSlot({ src, label, aspect = "aspect-[16/10]" }: { src?: str
   return src ? (
     <img src={src} alt={label} className={`${aspect} w-full rounded-xl object-cover`} />
   ) : (
-    <div className={`${aspect} flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-ink/15 bg-canvas text-ink/40`}>
+    <div className={`${aspect} flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-ink/15 bg-canvas text-ink/65`}>
       <FontAwesomeIcon icon={faImage} className="size-6" />
       <span className="px-4 text-center text-xs font-medium">{label}</span>
     </div>
@@ -97,7 +97,7 @@ export function ProcessSteps({ steps }: { steps: { icon: IconDefinition; title: 
             <span className="text-xs font-semibold text-brand">0{i + 1}</span>
           </div>
           <p className="mt-3 font-semibold text-ink">{s.title}</p>
-          <p className="mt-1 text-xs leading-relaxed text-ink/60">{s.text}</p>
+          <p className="mt-1 text-xs leading-relaxed text-ink/70">{s.text}</p>
         </li>
       ))}
     </ol>

@@ -11,8 +11,8 @@ import { useState } from "react";
  */
 
 type Hub = "drop" | "balanced" | "long";
-const C: Record<Hub, string> = { drop: "#e5484d", balanced: "#d97706", long: "#1f9d6b" };
-const SHARED_ALL = "#6e56cf";
+const C: Record<Hub, string> = { drop: "#b64a54", balanced: "#a8722f", long: "#3f7561" };
+const SHARED_ALL = "#5c3268";
 const W = 1200, H = 800, Y0 = 55; // visible canvas: y from Y0 to Y0 + H
 
 const HUBS: { id: Hub; x: number; y: number; title: string[]; sub: string }[] = [
@@ -109,7 +109,7 @@ export default function SegmentMindMap() {
   return (
     <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-ink/60">
+        <p className="text-sm text-ink/70">
           {focus ? (
             <>Showing what drives <strong className="text-ink">{HUBS.find((h) => h.id === focus)!.title.join(" ").toLowerCase()}</strong>. Click it again to see all.</>
           ) : (
@@ -131,15 +131,15 @@ export default function SegmentMindMap() {
         {L ? (
           <>
             <span className="text-ink/80">{L.note}</span>
-            <span className="ml-2 whitespace-nowrap text-xs font-semibold text-ink/45">{L.source}</span>
+            <span className="ml-2 whitespace-nowrap text-xs font-semibold text-ink/65">{L.source}</span>
           </>
         ) : (
-          <span className="text-ink/45">Evidence appears here: each thin stream links a behaviour to a finding from the gaps, research and personas in this case study.</span>
+          <span className="text-ink/65">Evidence appears here: each thin stream links a behaviour to a finding from the gaps, research and personas in this case study.</span>
         )}
       </div>
 
       <div className="-mx-2 mt-1 overflow-x-auto">
-        <p className="px-2 pt-1 text-right text-xs text-ink/40 sm:hidden">Swipe to see the full map →</p>
+        <p className="px-2 pt-1 text-right text-xs text-ink/65 sm:hidden">Swipe to see the full map →</p>
         <svg viewBox={`0 ${Y0} ${W} ${H}`} className="w-full min-w-[680px]" role="img"
           aria-label="Mind map of three outcomes. Higher drop-off: plans 7+ days ahead, plans beyond capacity, falls off track, can't recover after a miss. Balanced engagement: works in parallel. Shared by balanced and longer engagement: plan matches capacity, stays on track, recovers after a miss. Longer engagement: plans realistically, adapts the plan. All three plan multiple subjects. Each behaviour links to supporting research findings.">
           <defs>
@@ -220,7 +220,7 @@ export default function SegmentMindMap() {
           ))}
         </svg>
       </div>
-      <p className="mt-1 text-xs text-ink/40">Segments from 620 retained students. Thin streams link each behaviour to findings from the key gaps, research highlights, interviews and personas in this case study.</p>
+      <p className="mt-1 text-xs text-ink/65">Segments from 620 retained students. Thin streams link each behaviour to findings from the key gaps, research highlights, interviews and personas in this case study.</p>
     </div>
   );
 }

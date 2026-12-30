@@ -95,10 +95,10 @@ export default function ProjectsPage({
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-canvas">
-      {/* warm + lime glows */}
-      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-[#fffcf4] blur-[110px]" />
-      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
-      {/* warm + lime glows */}
+      {/* blush + pistachio glows */}
+      <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-blush blur-[110px]" />
+      <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-pistachio opacity-60 blur-[70px]" />
+      {/* blush + pistachio glows */}
 
       <div className="relative z-10 mx-auto grid min-h-[100dvh] w-full max-w-[1920px] grid-cols-1 grid-rows-[auto_1fr] lg:min-h-screen lg:grid-rows-1 lg:grid-cols-[minmax(360px,32%)_1fr]">
         {/* ---- sidebar nav ---- */}
@@ -108,18 +108,18 @@ export default function ProjectsPage({
             <button
               onClick={() => navigate("/")}
               aria-label="Go to home"
-              className="group flex size-10 shrink-0 items-center justify-center rounded-full bg-lilac-100 text-brand transition-colors hover:bg-brand-600 hover:text-white lg:size-12"
+              className="group flex size-10 shrink-0 items-center justify-center rounded-full bg-blush text-brand transition-colors hover:bg-brand-600 hover:text-white lg:size-12"
             >
               <HomeIcon className="size-4 transition-transform duration-300 group-hover:scale-110 lg:size-5" />
             </button>
-            <span className="absolute left-1/2 -translate-x-1/2 text-base font-medium text-ink/70 lg:static lg:translate-x-0 lg:text-sm lg:text-ink/60">
+            <span className="absolute left-1/2 -translate-x-1/2 text-base font-medium text-ink/70 lg:static lg:translate-x-0 lg:text-sm lg:text-ink/70">
               Projects
             </span>
             <button
               onClick={() => setIsContactOpen(true)}
               aria-label="Contact"
               title="Contact"
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-sm transition-colors hover:bg-lilac-100 lg:hidden"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-sm transition-colors hover:bg-blush lg:hidden"
             >
               <FontAwesomeIcon icon={faComment} className="text-base" />
             </button>
@@ -157,14 +157,14 @@ export default function ProjectsPage({
                 >
                   <span
                     className={`text-[10px] font-semibold uppercase tracking-wide transition-colors duration-300 ${
-                      isActive ? "text-brand" : "text-ink/40"
+                      isActive ? "text-brand" : "text-ink/65"
                     }`}
                   >
                     {p.eyebrow}
                   </span>
                   <span
                     className={`text-base font-semibold leading-tight transition-colors duration-300 ${
-                      isActive ? "text-ink" : "text-ink/40"
+                      isActive ? "text-ink" : "text-ink/65"
                     }`}
                   >
                     {p.word}
@@ -186,7 +186,7 @@ export default function ProjectsPage({
                   >
                     <span
                       className={`text-base font-semibold tracking-wide transition-colors duration-300 ${
-                        isActive ? "text-brand" : "text-ink/40 group-hover:text-ink/60"
+                        isActive ? "text-brand" : "text-ink/65 group-hover:text-ink/70"
                       }`}
                     >
                       {p.eyebrow}
@@ -195,7 +195,7 @@ export default function ProjectsPage({
                       className={`max-w-full truncate whitespace-nowrap font-semibold leading-tight transition-all duration-300 ${
                         isActive
                           ? "text-[clamp(20px,1.85vw,30px)] text-ink"
-                          : "text-[clamp(17px,1.4vw,22px)] text-ink/50 group-hover:text-ink"
+                          : "text-[clamp(17px,1.4vw,22px)] text-ink/65 group-hover:text-ink"
                       }`}
                     >
                       {p.word}
@@ -226,7 +226,7 @@ export default function ProjectsPage({
         </motion.div>
 
         {/* ---- content panel: mobile, full-bleed section filling the rest of the screen ---- */}
-        <motion.div variants={split.right} className={`relative flex overflow-hidden lg:hidden ${project.panel}`}
+        <motion.div variants={split.right} className={`relative isolate flex overflow-hidden lg:hidden ${project.panel}`}
           style={{ backgroundImage: projectBackgrounds[project.id] }}
         >
           {/* soft glow behind the graphic */}
@@ -247,8 +247,11 @@ export default function ProjectsPage({
                 className="pointer-events-none absolute inset-x-0 bottom-16 w-full object-contain"
                 style={{ maskImage: "linear-gradient(to bottom, transparent 0%, black 25%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 25%)" }}
               />
+              {/* recolours the navy video to plum: swaps the hue, then lifts the blacks to dark plum */}
+              <div className="pointer-events-none absolute inset-0 bg-[#594a5e] mix-blend-color" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-900 to-brand-600 mix-blend-lighten" />
               {/* keeps the title readable over the video */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-black/45 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-brand-900/60 to-transparent" />
             </>
           )}
 
@@ -295,7 +298,7 @@ export default function ProjectsPage({
               {/* button pinned to the bottom */}
               <button
                 onClick={() => navigate(`/project/${project.id}`)}
-                className="group flex h-11 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-white text-brand transition-colors hover:bg-lilac-100"
+                className="group flex h-11 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-white text-brand transition-colors hover:bg-blush"
               >
                 <span className="text-[15px] font-semibold leading-none">View Project</span>
                 <ArrowForward className="size-4 shrink-0 transition-transform duration-300 group-hover:-rotate-45" />
@@ -305,7 +308,7 @@ export default function ProjectsPage({
         </motion.div>
 
         {/* ---- content panel: desktop ---- */}
-        <motion.div variants={split.right} className="relative hidden overflow-hidden lg:block lg:min-h-screen">
+        <motion.div variants={split.right} className="relative isolate hidden overflow-hidden lg:block lg:min-h-screen">
           <AnimatePresence mode="wait">
             <motion.div
               key={active}
@@ -336,8 +339,11 @@ export default function ProjectsPage({
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
               />
+              {/* recolours the navy video to plum: swaps the hue, then lifts the blacks to dark plum */}
+              <div className="pointer-events-none absolute inset-0 bg-[#594a5e] mix-blend-color" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-900 to-brand-600 mix-blend-lighten" />
               {/* keeps the title readable over the video */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-black/45 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-brand-900/60 to-transparent" />
             </>
           )}
 
@@ -365,7 +371,7 @@ export default function ProjectsPage({
                 <button
                   onClick={() => navigate(`/project/${project.id}`)}
                   aria-label="View Project"
-                  className="group relative mt-1 flex h-14 w-[220px] items-center justify-center gap-3 rounded-full bg-white text-brand transition-all duration-300 hover:bg-lilac-100"
+                  className="group relative mt-1 flex h-14 w-[220px] items-center justify-center gap-3 rounded-full bg-white text-brand transition-all duration-300 hover:bg-blush"
                 >
                   <span className="text-lg font-semibold leading-none tracking-tight">
                     View Project
