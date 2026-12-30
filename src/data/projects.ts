@@ -1,6 +1,7 @@
 /* Projects: the list shown on the Projects page and in each project page.
  * Order here = order on the site. Media lives in src/assets/{images,videos}/projects/<project-id>/. */
 import studyPlannerVideo from "../assets/videos/projects/study-planner/background.mp4";
+import letsTransportCover from "../assets/images/projects/truck-fill/cover-town.webp";
 import studyPlannerBanner from "../assets/images/projects/study-planner/notsi_banner.png";
 
 export type ProjectContent = {
@@ -49,6 +50,11 @@ export type Project = {
    * Useful for unlocking projects gradually.
    */
   hidden?: boolean;
+  /**
+   * When true, the case study fills the page as full-width slides: it brings its
+   * own cover (no banner or Watch / Experience buttons) and the side menu starts collapsed.
+   */
+  presentation?: boolean;
   contents: ProjectContent[];
   experienceJourneys?: {
     before: ExperienceJourney[];
@@ -159,59 +165,27 @@ export const projects: Project[] = [
     id: "truck-fill",
     eyebrow: "02",
     word: "AI Agent Design",
-    title: "AI-Powered Truck Loading & Optimization",
-    pills: ["12% average load capacity improved for carriers"],
-    panel: "bg-gradient-to-br from-brand-700 via-[#3d0079] to-[#1c0140]",
+    title: "Smarter Transport. Better Optimization.",
+    pills: ["AI-powered truck finder, booking & optimizer", "For SME and Enterprise"],
+    panel: "bg-lt-ink",
     visual: "truck",
-    hidden: true,
+    cover: letsTransportCover,
+    presentation: true,
     contents: [
-      { id: "project-summary", label: "Project Summary" },
-      { id: "business-problem", label: "Business Usecase" },
-      { id: "user-problem", label: "User Problems" },
-      { id: "research", label: "Research" },
-      { id: "design-strategy", label: "Design Process" },
-      { id: "solution", label: "Concept and Solution" },
-      { id: "validation", label: "User Validation" },
-      { id: "impact", label: "Conclusion" },
+      { id: "overview", label: "Overview" },
+      { id: "about-letstransport", label: "About LetsTransport" },
+      { id: "target-audience", label: "Target Audience" },
+      { id: "load-owner-story", label: "Load Owner’s Story" },
+      { id: "truck-owner-story", label: "Truck Owner’s Story" },
+      { id: "problems-solution", label: "Problems & Solution" },
+      { id: "my-role", label: "My Role" },
+      { id: "approach", label: "Solution Approach" },
+      { id: "decisions", label: "Critical Decisions" },
+      { id: "market-insights", label: "Market Insights" },
+      { id: "things-to-solve", label: "Things to Solve For" },
+      { id: "ux-priorities", label: "UX Priorities" },
+      { id: "friction-to-flow", label: "From Friction to Flow" },
     ],
-    experienceJourneys: {
-      before: [
-        { id: "before-1", label: "Plan", description: "Manual truck loading planning process", items: [
-          { id: "before-1-1", label: "Manual Calculation", description: "Drivers calculate capacity manually" },
-          { id: "before-1-2", label: "Trial & Error", description: "Multiple attempts to find optimal loading" },
-        ]},
-        { id: "before-2", label: "Acknowledge", description: "Limited capacity visibility", items: [
-          { id: "before-2-1", label: "No Real-time Data", description: "No live truck capacity feedback" },
-          { id: "before-2-2", label: "Guess Work", description: "Capacity estimation based on experience only" },
-        ]},
-        { id: "before-3", label: "Access", description: "Static loading instructions", items: [
-          { id: "before-3-1", label: "Paper Based", description: "Physical loading instructions only" },
-          { id: "before-3-2", label: "No Updates", description: "Cannot modify instructions on the fly" },
-        ]},
-        { id: "before-4", label: "Revoke", description: "No optimization capability", items: [
-          { id: "before-4-1", label: "Fixed Plans", description: "Cannot re-optimize once loading starts" },
-          { id: "before-4-2", label: "Wasted Space", description: "No recalculation for space efficiency" },
-        ]},
-      ],
-      after: [
-        { id: "after-1", label: "Plan", description: "AI-optimized loading plans", items: [
-          { id: "after-1-1", label: "Instant Calculation", description: "AI calculates optimal loading in seconds" },
-          { id: "after-1-2", label: "Proven Efficiency", description: "Consistent 12% capacity improvement" },
-        ]},
-        { id: "after-2", label: "Acknowledge", description: "Real-time capacity tracking", items: [
-          { id: "after-2-1", label: "Live Updates", description: "Real-time truck capacity monitoring" },
-          { id: "after-2-2", label: "Smart Suggestions", description: "AI suggests optimal item placement" },
-        ]},
-        { id: "after-3", label: "Access", description: "Dynamic loading suggestions", items: [
-          { id: "after-3-1", label: "App Based", description: "Mobile app with visual loading guide" },
-          { id: "after-3-2", label: "Instant Access", description: "Instructions available anytime, anywhere" },
-        ]},
-        { id: "after-4", label: "Revoke", description: "Instant plan regeneration", items: [
-          { id: "after-4-1", label: "Adaptive Plans", description: "Regenerate plans based on item changes" },
-          { id: "after-4-2", label: "Continuous Optimization", description: "Learn and improve with each loading" },
-        ]},
-      ],
-    },
   },
   {
     id: "recipe-stock",

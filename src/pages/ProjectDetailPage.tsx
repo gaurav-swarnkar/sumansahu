@@ -59,10 +59,9 @@ export default function ProjectDetailPage() {
   };
   const { projectId } = useParams();
   const [activeContent, setActiveContent] = useState(0);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const contentPanelRef = useRef<HTMLDivElement>(null);
-
   const project = projects.find((p) => p.id === projectId);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(project?.presentation ?? false);
+  const contentPanelRef = useRef<HTMLDivElement>(null);
 
   // Scroll to section when menu item is clicked
   // Section ids come from the project's own menu (data.ts), so every case study can differ
@@ -162,10 +161,10 @@ export default function ProjectDetailPage() {
       <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
 
       {/* warm + lime glows */}
-      <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[minmax(360px,32%)_1fr]" style={{
-        gridTemplateColumns: isSidebarCollapsed ? 'minmax(56px, 56px) 1fr' : undefined,
+      <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[var(--sidebar)_minmax(0,1fr)]" style={{
+        '--sidebar': isSidebarCollapsed ? '56px' : 'minmax(360px, 32%)',
         transition: 'grid-template-columns 500ms ease-in-out'
-      }}>
+      } as React.CSSProperties}>
         {/* ---- sidebar nav ---- */}
         <motion.div variants={split.left} 
           className="relative hidden flex-col gap-10 overflow-hidden lg:flex lg:max-h-screen overflow-y-auto"

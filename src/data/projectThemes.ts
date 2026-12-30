@@ -9,9 +9,8 @@ export const projectBackgrounds: Record<string, string> = {
     "linear-gradient(160deg, #0f1b3c 0%, #1a3a7a 45%, #2a5fbf 100%)",
   ].join(", "),
   "truck-fill": [
-    "radial-gradient(75% 55% at 100% 100%, rgba(56,214,255,0.32) 0%, transparent 60%)",
-    "radial-gradient(70% 55% at 0% 100%, rgba(120,90,255,0.4) 0%, transparent 65%)",
-    "linear-gradient(160deg, #1b0855 0%, #3a1aa8 50%, #2f5be0 100%)",
+    "linear-gradient(0deg, rgba(194,62,43,0.9) 0%, rgba(224,78,57,0.35) 18%, transparent 38%)",
+    "linear-gradient(180deg, #101820 0%, #101820 100%)",
   ].join(", "),
   "recipe-stock": [
     "radial-gradient(75% 55% at 100% 100%, rgba(255,170,90,0.3) 0%, transparent 60%)",

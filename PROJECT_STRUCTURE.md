@@ -25,11 +25,11 @@ sumansahu/
 │   │   │   └── AdminDashboardPage.tsx  /workshop/dashboard
 │   │   └── projects/          THE CASE STUDY CONTENT OF EACH PROJECT
 │   │       ├── StudyPlanner.tsx       01 Product & UX Design
-│   │       ├── TruckFill.tsx          02 AI Agent Design
+│   │       ├── TruckFill.tsx          02 LetsTransport: 13 full-width slides from Figma
 │   │       ├── RecipeStock.tsx        03 Enterprise Workflows
 │   │       ├── BrandExperience.tsx    04 Brand Experience
 │   │       ├── DesignSystems.tsx      05 Design Systems
-│   │       └── shared.tsx             Shared titles, cards, image slots used by 02–05
+│   │       └── shared.tsx             Shared titles, cards, image slots used by 03–05
 │   │
 │   ├── components/            REUSABLE PIECES used by several pages
 │   │   ├── ProjectContent.tsx     Project page banner, Watch/Experience buttons + pop-ups,
@@ -78,7 +78,7 @@ sumansahu/
 │       │       │   │   ├── concept/   user-journey.png, ai-agent / weekly-calendar / guided-setup.png
 │       │       │   │   └── solution/  <problem>-1/2/3.png screens for each Solution carousel
 │       │       │   └── competitors/   logos and banners of competitor apps
-│       │       ├── truck-fill/        photos and personas
+│       │       ├── truck-fill/        3D renders (.webp) and icons (.svg) from Figma
 │       │       └── recipe-stock/      photos and personas
 │       └── videos/
 │           ├── home/              hero-portrait.webm (animated portrait with transparent background)

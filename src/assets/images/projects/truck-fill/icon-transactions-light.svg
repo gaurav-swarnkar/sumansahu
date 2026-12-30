@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon / Disconnected transactions">
+<path id="Vector" d="M26.6667 20L33.3333 13.3333C35.6319 11.0348 38.7494 9.74348 42 9.74348C45.2506 9.74348 48.3681 11.0348 50.6667 13.3333C52.9652 15.6319 54.2565 18.7494 54.2565 22C54.2565 25.2506 52.9652 28.3681 50.6667 30.6667L44 37.3333" stroke-width="2.13333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M37.3333 44L30.6667 50.6667C28.3681 52.9652 25.2506 54.2565 22 54.2565C18.7494 54.2565 15.6319 52.9652 13.3333 50.6667C11.0348 48.3681 9.74348 45.2506 9.74348 42C9.74348 38.7494 11.0348 35.6319 13.3333 33.3333L20 26.6667" stroke-width="2.13333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M20 12L18 6.66667M12 20L6.66667 18M44 52L46 57.3333M52 44L57.3333 46" stroke-width="2.13333" stroke-linecap="round" stroke-linejoin="round" stroke="#FF671F"/>
+</g>
+</svg>

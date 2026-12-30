@@ -91,6 +91,18 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
   // Video shown by the Watch button.
   const videoSrc = walkthroughVideo;
 
+  // Presentation case studies bring their own cover, so they skip the banner and pop-ups.
+  if (project?.presentation) {
+    const Presentation = caseStudies[project.id];
+    return (
+      <>
+        {mobileNav && <div className="bg-lt-ink px-4 py-3 lg:hidden">{mobileNav}</div>}
+        {stickyTabs && <div className="sticky top-0 z-30 lg:hidden">{stickyTabs}</div>}
+        <Presentation />
+      </>
+    );
+  }
+
   return (
     <>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=pan_tool_alt" />

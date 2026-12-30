@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="440" height="440" viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Circle" cx="220" cy="220" r="219.25" fill="url(#paint0_linear_0_717)" stroke-width="1.5" stroke="#FF671F"/>
+<defs>
+<linearGradient id="paint0_linear_0_717" x1="220" y1="0" x2="220" y2="440" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="#FCFCFD"/>
+</linearGradient>
+</defs>
+</svg>

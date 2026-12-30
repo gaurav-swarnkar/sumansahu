@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600&family=Geist:wght@400;500&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -18,6 +19,44 @@
   --color-lime: #f0ff64;
 
   --breakpoint-xs: 375px;
+
+  /* LetsTransport case study (tokens from the Figma presentation) */
+  --font-lt-display: 'Funnel Display', var(--font-sans);
+  --font-lt-text: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --color-lt-ink: #101820;
+  --color-lt-ink-2: #333333;
+  --color-lt-muted: #5b6164;
+  --color-lt-subtle: #b1bcd1;
+  --color-lt-line: #e8ebf1;
+  --color-lt-surface: #f0f3f6;
+  --color-lt-accent: #ff671f;
+  --color-lt-press: #c23e2b;
+}
+
+/* LetsTransport type styles. Slides are 1440 wide in Figma, so sizes scale with
+ * the content panel (cqw) between a readable minimum and a large-screen maximum. */
+@utility lt-headline {
+  font: 600 clamp(34px, 4.1667cqw, 80px) / 1.0667 var(--font-lt-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  /* follow the Figma line breaks once the slide layout applies */
+  @container (min-width: 56rem) {
+    text-wrap: wrap;
+  }
+}
+@utility lt-subtitle {
+  font: 600 clamp(20px, 1.9444cqw, 37px) / 1.2143 var(--font-lt-display);
+  letter-spacing: -0.01em;
+}
+@utility lt-lead {
+  font: 400 clamp(17px, 1.6667cqw, 32px) / 1.5 var(--font-lt-text);
+  letter-spacing: -0.005em;
+}
+@utility lt-body {
+  font: 400 clamp(15px, 1.3889cqw, 27px) / 1.5 var(--font-lt-text);
+}
+@utility lt-label {
+  font: 500 clamp(14px, 1.25cqw, 24px) / 1.3333 var(--font-lt-text);
 }
 
 html,
