@@ -54,30 +54,3 @@ export function PurplePanelAmbient({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
-
-// Tiny brand-coloured dots that float gently on the light side
-const dots = [
-  { className: "left-[8%] top-[18%] size-2 bg-brand/30", y: [0, -14, 0], duration: 7 },
-  { className: "left-[46%] top-[12%] size-1.5 bg-taupe/40", y: [0, 12, 0], duration: 9, delay: 1.5 },
-  { className: "left-[62%] top-[30%] size-2.5 bg-brand/20", y: [0, -18, 0], duration: 11, delay: 0.5 },
-  { className: "left-[12%] top-[78%] size-2 bg-taupe/30", y: [0, -12, 0], duration: 8, delay: 2 },
-  { className: "left-[52%] top-[84%] size-1.5 bg-brand/30", y: [0, 10, 0], duration: 10, delay: 3 },
-  { className: "left-[70%] top-[66%] size-3 rounded-full border border-brand/25 bg-transparent", y: [0, -16, 0], duration: 12, delay: 1 },
-];
-
-export function LightSideAmbient() {
-  const reduce = useReducedMotion();
-
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {dots.map((dot, i) => (
-        <motion.span
-          key={i}
-          className={`absolute rounded-full ${dot.className}`}
-          animate={reduce ? undefined : { y: dot.y, opacity: [0.4, 1, 0.4] }}
-          transition={{ duration: dot.duration, delay: dot.delay, repeat: Infinity, ease: "easeInOut" }}
-        />
-      ))}
-    </div>
-  );
-}
