@@ -5,22 +5,18 @@ import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
 import AboutPage from "./pages/AboutPage";
-import AdminLoginPage from "./pages/admin/AdminLoginPage";
-import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
-import ProtectedRoute from "./components/ProtectedRoute";
-import { initializeAnalytics, trackVisitor } from "./lib/analytics";
+import { openWorkshop, reportVisit } from "./lib/visits";
 import { pageVariants } from "./lib/transitions";
 
 /*
  * ROUTES: every address on the site and the page file it shows.
  *
  *   /                      → pages/HomePage.tsx
- *   /portfolio             → sends visitors to / for now (its own page comes later)
+ *   /portfolio?s=…&org=…   → counts the opening (lib/visits.ts), then shows / for now
  *   /projects              → pages/ProjectsPage.tsx
  *   /project/:projectId    → pages/ProjectDetailPage.tsx  (content from pages/projects/)
  *   /about                 → pages/AboutPage.tsx
- *   /workshop/login        → pages/admin/AdminLoginPage.tsx
- *   /workshop/dashboard    → pages/admin/AdminDashboardPage.tsx (login required)
+ *   /workshop              → leads to workshop.sumansahu.in, the admin panel (a separate site)
  */
 
 /** Wraps a page in the shared fade/slide page transition. */
@@ -56,32 +52,17 @@ function SiteRoutes() {
   );
 }
 
-function AdminRoutes() {
-  return (
-    <Routes>
-      <Route path="/workshop/login" element={<AdminLoginPage />} />
-      <Route
-        path="/workshop/dashboard"
-        element={
-          <ProtectedRoute>
-            <AdminDashboardPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route path="/workshop/*" element={<AdminLoginPage />} />
-    </Routes>
-  );
-}
-
 export default function App() {
   const { pathname } = useLocation();
-  const isAdmin = pathname.startsWith("/workshop");
+  const isWorkshop = /^\/workshop(\/|$)/.test(pathname);
+  // Read from the address the visitor arrived with, before /portfolio sends them on.
+  useState(() => {
+    if (!isWorkshop) reportVisit();
+  });
 
   useEffect(() => {
-    initializeAnalytics();
-    // Count visitors on the portfolio only, not on the admin panel.
-    if (!isAdmin) trackVisitor();
-  }, []);
+    if (isWorkshop) openWorkshop();
+  }, [isWorkshop]);
 
-  return <div className="min-h-screen w-full bg-night">{isAdmin ? <AdminRoutes /> : <SiteRoutes />}</div>;
+  return <div className="min-h-screen w-full bg-night">{!isWorkshop && <SiteRoutes />}</div>;
 }

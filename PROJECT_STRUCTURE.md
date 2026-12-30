@@ -20,9 +20,6 @@ sumansahu/
 │   │   ├── ProjectsPage.tsx       /projects    Project list + preview panels
 │   │   ├── ProjectDetailPage.tsx  /project/…   Project page frame: side menu, scrolling
 │   │   ├── AboutPage.tsx          /about       My Journey, work, education, achievements
-│   │   ├── admin/
-│   │   │   ├── AdminLoginPage.tsx      /workshop/login
-│   │   │   └── AdminDashboardPage.tsx  /workshop/dashboard
 │   │   └── projects/          THE CASE STUDY CONTENT OF EACH PROJECT
 │   │       ├── StudyPlanner.tsx       01 Product & UX Design
 │   │       ├── TruckFill.tsx          02 LetsTransport: 13 full-width slides from Figma
@@ -49,8 +46,7 @@ sumansahu/
 │   │   ├── ConnectButton.tsx      "Let's connect" button and contact drawer
 │   │   ├── IntroductionModal.tsx  Intro pop-up, not used right now
 │   │   ├── JourneyCarousel.tsx    Video carousel on the About page
-│   │   ├── HeroPortrait.tsx       Home page portrait: transparent looping video (still image only if it fails)
-│   │   └── ProtectedRoute.tsx     Keeps the admin dashboard behind the login
+│   │   └── HeroPortrait.tsx       Home page portrait: transparent looping video (still image only if it fails)
 │   │
 │   ├── data/                  CONTENT YOU EDIT WITHOUT TOUCHING LAYOUT
 │   │   ├── projects.ts            Project titles, categories, menu items, order, cover media
@@ -64,8 +60,7 @@ sumansahu/
 │   │   ├── pageReady.ts           Project loader timing (how long it shows)
 │   │   ├── sectionPaging.ts       One scroll = one slide (LetsTransport, desktop)
 │   │   ├── transitions.ts         Page and panel animations
-│   │   ├── analytics.ts           Visitor tracking for the admin dashboard
-│   │   ├── adminTypes.ts          Data types used by analytics
+│   │   ├── visits.ts              Reports opened /portfolio?s=…&org=… links to workshop.sumansahu.in
 │   │   └── mediaSkeleton.ts       Shimmer on every image/video until it loads (add data-no-skeleton to skip one)
 │   │
 │   └── assets/                ALL IMAGES AND VIDEOS
@@ -98,7 +93,7 @@ sumansahu/
 │           ├── onboarding-before.html  Clickable old onboarding (Project summary → Before tab)
 │           └── recovery-1-home-nudge.html …
 │
-├── docs/                      Notes: case-study pattern, admin panel guides
+├── docs/                      Notes: case-study pattern
 ├── scripts/                   deploy-ftp.ps1 (upload dist/ to sumansahu.in by FTP)
 ├── .github/workflows/         Publishes the site to GitHub Pages
 └── .figma/make/               Figma Make settings (site title/description in site.json)

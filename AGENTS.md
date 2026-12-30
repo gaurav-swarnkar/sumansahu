@@ -19,7 +19,7 @@ Full map with editing how-tos: `PROJECT_STRUCTURE.md`. Keep to it when adding fi
 - `src/components/` - Reusable pieces (project banner/frame `ProjectContent.tsx`, mockups, contact drawer, carousels)
 - `src/data/` - Editable content: `projects.ts`, `projectThemes.ts`, `about.ts`
 - `src/styles/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `src/lib/` - Helpers without UI (transitions, analytics)
+- `src/lib/` - Helpers without UI (transitions, visit reporting)
 - `src/assets/images|videos/<page-or-project>/` - All media, imported from code; lowercase-hyphen names
 - `public/prototypes/` - Static HTML prototypes reached by URL
 - `index.html`, `package.json`, `vite.config.ts`, `.mise.toml` - Shell, scripts, build config, toolchain
