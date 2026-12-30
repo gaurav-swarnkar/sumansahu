@@ -36,27 +36,27 @@
 /* LetsTransport type styles. Sizes are the Figma pixels times --u (set in
  * TruckFill.tsx), which follows the screen, with a readable minimum. */
 @utility lt-headline {
-  font: 600 max(34px, calc(60 * var(--u))) / 1.0667 var(--font-lt-display);
+  font: 600 max(calc(34 * var(--m)), calc(60 * var(--u))) / 1.0667 var(--font-lt-display);
   letter-spacing: -0.025em;
   text-wrap: balance;
   /* follow the Figma line breaks once the slide layout applies */
-  @container (min-width: 56rem) {
+  @media (min-width: 64rem) {
     text-wrap: wrap;
   }
 }
 @utility lt-subtitle {
-  font: 600 max(20px, calc(28 * var(--u))) / 1.2143 var(--font-lt-display);
+  font: 600 max(calc(20 * var(--m)), calc(28 * var(--u))) / 1.2143 var(--font-lt-display);
   letter-spacing: -0.01em;
 }
 @utility lt-lead {
-  font: 400 max(17px, calc(24 * var(--u))) / 1.5 var(--font-lt-text);
+  font: 400 max(calc(17 * var(--m)), calc(24 * var(--u))) / 1.5 var(--font-lt-text);
   letter-spacing: -0.005em;
 }
 @utility lt-body {
-  font: 400 max(15px, calc(20 * var(--u))) / 1.5 var(--font-lt-text);
+  font: 400 max(calc(15 * var(--m)), calc(20 * var(--u))) / 1.5 var(--font-lt-text);
 }
 @utility lt-label {
-  font: 500 max(14px, calc(18 * var(--u))) / 1.3333 var(--font-lt-text);
+  font: 500 max(calc(14 * var(--m)), calc(18 * var(--u))) / 1.3333 var(--font-lt-text);
 }
 
 html,

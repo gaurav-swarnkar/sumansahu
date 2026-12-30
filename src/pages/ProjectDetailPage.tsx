@@ -65,7 +65,7 @@ export default function ProjectDetailPage() {
   const contentPanelRef = useRef<HTMLDivElement>(null);
 
   // The side menu is open while the project loads, then shrinks to a strip of dots.
-  // Hovering it (or tapping / tabbing into it) opens it again, on top of the content.
+  // Hovering it (or tapping / tabbing into it) opens it again. The project sits beside the menu and resizes with it.
   const ready = useProjectLoader(contentPanelRef);
   const menuRef = useRef<HTMLDivElement>(null);
   const [isMenuHeld, setIsMenuHeld] = useState(false);
@@ -185,15 +185,14 @@ export default function ProjectDetailPage() {
       <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-[#fffcf4] blur-[110px]" />
       <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
 
-      {/* The content always keeps its full width; the open menu lies over it, so nothing reflows */}
       <div
-        className="relative z-10 mx-auto grid min-h-screen w-full grid-cols-1 lg:grid-cols-[48px_minmax(0,1fr)]"
+        className="relative z-10 min-h-screen w-full lg:flex"
         style={{ "--menu-open": "clamp(264px, 20vw, 360px)" } as React.CSSProperties}
       >
         <AnimatePresence>{!ready && <ProjectLoader key="loader" projectId={project.id} />}</AnimatePresence>
 
         {/* ---- sidebar nav ---- */}
-        <motion.div variants={split.left} className="relative z-30 hidden lg:block">
+        <motion.div variants={split.left} className={`relative z-30 hidden shrink-0 transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:block ${isMenuOpen ? "w-[var(--menu-open)]" : "w-12"}`}>
           <div
             ref={menuRef}
             onPointerMove={(e) => e.pointerType === "mouse" && Date.now() > hoverFrom.current && setIsMenuHeld(true)}
@@ -201,9 +200,7 @@ export default function ProjectDetailPage() {
             onClick={() => setIsMenuHeld(true)}
             onFocus={(e) => e.target.matches(":focus-visible") && setIsMenuHeld(true)}
             onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(":hover") && setIsMenuHeld(false)}
-            className={`absolute inset-y-0 left-0 max-h-screen overflow-hidden bg-canvas shadow-[12px_0_24px_rgba(0,0,0,0.08)] transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-              isMenuOpen ? "w-[var(--menu-open)]" : "w-12"
-            }`}
+            className="absolute inset-0 max-h-screen overflow-hidden bg-canvas shadow-[12px_0_24px_rgba(0,0,0,0.08)]"
           >
             {/* warm + lime glows */}
             <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
@@ -275,7 +272,7 @@ export default function ProjectDetailPage() {
         <motion.div variants={split.right} 
           ref={contentPanelRef}
           onScroll={handleScroll}
-          className="relative min-h-[70vh] lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-gray-100/50"
+          className="relative min-h-[70vh] min-w-0 lg:flex-1 lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-gray-100/50"
         >
           <PageReadyContext.Provider value={ready}>
           <ProjectContent
