@@ -1,17 +1,27 @@
 import {
-  AmbientLight, AnimationMixer, Color, DirectionalLight, Group, HemisphereLight, LinearSRGBColorSpace, Material, Mesh,
+  AmbientLight, Color, DirectionalLight, Group, HemisphereLight, LinearSRGBColorSpace, Material, Mesh,
   MeshBasicMaterial, MeshStandardMaterial, NoToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Scene,
   ShadowMaterial, SpotLight, SRGBColorSpace, Vector3, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import modelUrl from './desk-scene.glb?url';
+import { createReactions, type Reactions } from './desk-scene-reactions';
 
 export interface DeskSceneOptions {
   /** Called after the first frame is drawn. Hide the fallback image here. */
   onReady?: () => void;
   /** Called if WebGL or the model is unavailable. Keep the fallback image. */
   onError?: (error: unknown) => void;
+}
+
+/** Call it to stop the scene. The two actions are also available for buttons. */
+export interface DeskScene {
+  (): void;
+  /** Same as clicking the character or the chair. */
+  sayHi(): void;
+  /** Same as clicking the dog. */
+  petDog(): void;
 }
 
 /** The model is authored in Blender (Z up); the scene is Y up. */
@@ -27,13 +37,13 @@ const ELEVATION = (10.5 * Math.PI) / 180;
  * Draws the animated desk scene into `container` on a transparent canvas.
  * Returns a function that stops it and frees everything it created.
  */
-export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions = {}): () => void {
+export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions = {}): DeskScene {
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   } catch (error) {
     options.onError?.(error);
-    return () => {};
+    return Object.assign(() => {}, { sayHi() {}, petDog() {} });
   }
 
   renderer.outputColorSpace = SRGBColorSpace;
@@ -44,8 +54,8 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
 
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
-  // Never captures touches or the wheel, so the page scrolls as usual.
-  canvas.style.cssText = 'display:block;width:100%;height:100%;pointer-events:none;';
+  // Listens for clicks and taps only, so touch and wheel scrolling work as usual.
+  canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;';
   container.appendChild(canvas);
 
   const scene = new Scene();
@@ -66,7 +76,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
   scene.add(floor);
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let mixer: AnimationMixer | undefined;
+  let reactions: Reactions | undefined;
   let model: Group | undefined;
   let frame = 0;
   let last = 0;
@@ -80,7 +90,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
     // Clamp long gaps so the motion never jumps after a stall.
     const delta = Math.min((now - last) / 1000, 0.1);
     last = now;
-    mixer?.update(delta);
+    reactions?.update(delta);
     draw();
   };
 
@@ -96,10 +106,6 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
   };
 
   const onMotionChange = () => {
-    if (reducedMotion.matches && mixer) {
-      mixer.setTime(0);
-      draw();
-    }
     updatePlayback();
   };
 
@@ -114,6 +120,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
     const visibleHeight = VIEW_SIZE / Math.min(1, camera.aspect);
     camera.fov = (2 * Math.atan(visibleHeight / 2 / DISTANCE) * 180) / Math.PI;
     camera.updateProjectionMatrix();
+    reactions?.resize();
     if (model) draw();
   };
 
@@ -127,6 +134,21 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
   document.addEventListener('visibilitychange', updatePlayback);
   reducedMotion.addEventListener('change', onMotionChange);
 
+  const hitAt = (event: MouseEvent) => {
+    const box = canvas.getBoundingClientRect();
+    return reactions?.hit(event.clientX - box.left, event.clientY - box.top) ?? null;
+  };
+  const onClick = (event: MouseEvent) => {
+    const target = hitAt(event);
+    if (target === 'person') reactions?.sayHi();
+    if (target === 'dog') reactions?.wakeDog();
+  };
+  const onMove = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') canvas.style.cursor = hitAt(event) ? 'pointer' : '';
+  };
+  canvas.addEventListener('click', onClick);
+  canvas.addEventListener('pointermove', onMove);
+
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   loader.loadAsync(modelUrl).then(
@@ -138,9 +160,14 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
       model = gltf.scene;
       prepareMaterials(model);
       scene.add(model);
-      mixer = new AnimationMixer(model);
-      gltf.animations.forEach((clip) => mixer!.clipAction(clip).play());
-      mixer.setTime(0);
+      reactions = createReactions({
+        model,
+        clip: gltf.animations[0],
+        camera,
+        container,
+        screenRight: new Vector3(Math.cos(AZIMUTH), 0, Math.sin(AZIMUTH)),
+        canAnimate: () => !reducedMotion.matches,
+      });
       resize();
       draw();
       updatePlayback();
@@ -150,7 +177,7 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
     if (!disposed) options.onError?.(error);
   });
 
-  return () => {
+  const stop = () => {
     if (disposed) return;
     disposed = true;
     cancelAnimationFrame(frame);
@@ -159,15 +186,18 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
     visibilityObserver.disconnect();
     document.removeEventListener('visibilitychange', updatePlayback);
     reducedMotion.removeEventListener('change', onMotionChange);
-    if (mixer && model) {
-      mixer.stopAllAction();
-      mixer.uncacheRoot(model);
-    }
+    canvas.removeEventListener('click', onClick);
+    canvas.removeEventListener('pointermove', onMove);
+    reactions?.dispose();
     disposeTree(scene);
     renderer.dispose();
     renderer.forceContextLoss();
     canvas.remove();
   };
+  return Object.assign(stop, {
+    sayHi: () => reactions?.sayHi(),
+    petDog: () => reactions?.wakeDog(),
+  });
 }
 
 function addLights(scene: Scene) {

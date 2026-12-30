@@ -47,7 +47,7 @@ sumansahu/
 │   │   ├── IntroductionModal.tsx  Intro pop-up, not used right now
 │   │   ├── JourneyCarousel.tsx    Video carousel on the About page
 │   │   ├── HeroScene.tsx          Home page 3D scene: still picture first, then the live three.js loop
-│   │   └── desk-scene/            The scene itself: desk-scene.ts (three.js) and desk-scene.glb (Blender model)
+│   │   └── desk-scene/            The scene itself: desk-scene.ts (three.js), desk-scene-reactions.ts (clicks) and desk-scene.glb (Blender model)
 │   │
 │   ├── data/                  CONTENT YOU EDIT WITHOUT TOUCHING LAYOUT
 │   │   ├── projects.ts            Project titles, categories, menu items, order, cover media
