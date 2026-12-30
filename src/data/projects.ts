@@ -52,7 +52,7 @@ export type Project = {
   hidden?: boolean;
   /**
    * When true, the case study fills the page as full-width slides: it brings its
-   * own cover (no banner or Watch / Experience buttons) and the side menu starts collapsed.
+   * own cover (no banner or Watch / Experience buttons).
    */
   presentation?: boolean;
   contents: ProjectContent[];

@@ -1,8 +1,10 @@
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { projects } from "../data/projects";
 import { useState, useRef, useEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import ProjectContent from "../components/ProjectContent";
+import ProjectLoader from "../components/ProjectLoader";
+import { PageReadyContext, useProjectLoader } from "../lib/pageReady";
 import { useSplitVariants } from "../lib/transitions";
 
 
@@ -60,8 +62,31 @@ export default function ProjectDetailPage() {
   const { projectId } = useParams();
   const [activeContent, setActiveContent] = useState(0);
   const project = projects.find((p) => p.id === projectId);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(project?.presentation ?? false);
   const contentPanelRef = useRef<HTMLDivElement>(null);
+
+  // The side menu is open while the project loads, then shrinks to a strip of dots.
+  // Hovering it (or tapping / tabbing into it) opens it again, on top of the content.
+  const ready = useProjectLoader(contentPanelRef);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [isMenuHeld, setIsMenuHeld] = useState(false);
+  const isMenuOpen = !ready || isMenuHeld;
+
+  // Let the first collapse finish even if the mouse is already resting on the menu
+  const hoverFrom = useRef(Infinity);
+  useEffect(() => {
+    if (!ready) return;
+    setIsMenuHeld(false);
+    hoverFrom.current = Date.now() + 800;
+  }, [ready]);
+
+  // Touch screens have no "mouse leave": close when tapping elsewhere
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setIsMenuHeld(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => window.removeEventListener("pointerdown", onPointerDown);
+  }, []);
 
   // Scroll to section when menu item is clicked
   // Section ids come from the project's own menu (data.ts), so every case study can differ
@@ -160,26 +185,35 @@ export default function ProjectDetailPage() {
       <div className="pointer-events-none absolute -left-32 top-4 size-[620px] rounded-full bg-[#fffcf4] blur-[110px]" />
       <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
 
-      {/* warm + lime glows */}
-      <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[var(--sidebar)_minmax(0,1fr)]" style={{
-        '--sidebar': isSidebarCollapsed ? '56px' : 'minmax(360px, 32%)',
-        transition: 'grid-template-columns 500ms ease-in-out'
-      } as React.CSSProperties}>
+      {/* The content always keeps its full width; the open menu lies over it, so nothing reflows */}
+      <div
+        className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1920px] grid-cols-1 lg:grid-cols-[56px_minmax(0,1fr)]"
+        style={{ "--menu-open": "clamp(360px, 32vw, 614px)" } as React.CSSProperties}
+      >
+        <AnimatePresence>{!ready && <ProjectLoader key="loader" projectId={project.id} />}</AnimatePresence>
+
         {/* ---- sidebar nav ---- */}
-        <motion.div variants={split.left} 
-          className="relative hidden flex-col gap-10 overflow-hidden lg:flex lg:max-h-screen overflow-y-auto"
-          style={{
-            boxShadow: "12px 0 24px rgba(0, 0, 0, 0.08)",
-            paddingLeft: isSidebarCollapsed ? '8px' : undefined,
-            paddingRight: isSidebarCollapsed ? '8px' : undefined,
-            width: isSidebarCollapsed ? '56px' : 'auto',
-            transition: 'width 500ms ease-in-out, padding 500ms ease-in-out',
-            backgroundColor: isSidebarCollapsed ? 'rgba(255, 255, 255, 0.95)' : 'transparent'
-          }}
-        >
-          {/* Expanded State */}
-          {!isSidebarCollapsed && (
-            <div className="px-4 py-12 lg:px-10 lg:py-20 xl:px-16 flex flex-col gap-10">
+        <motion.div variants={split.left} className="relative z-30 hidden lg:block">
+          <div
+            ref={menuRef}
+            onPointerMove={(e) => e.pointerType === "mouse" && Date.now() > hoverFrom.current && setIsMenuHeld(true)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setIsMenuHeld(false)}
+            onClick={() => setIsMenuHeld(true)}
+            onFocus={(e) => e.target.matches(":focus-visible") && setIsMenuHeld(true)}
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(":hover") && setIsMenuHeld(false)}
+            className={`absolute inset-y-0 left-0 max-h-screen overflow-hidden bg-canvas shadow-[12px_0_24px_rgba(0,0,0,0.08)] transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              isMenuOpen ? "w-[var(--menu-open)]" : "w-14"
+            }`}
+          >
+            {/* warm + lime glows */}
+            <div className="pointer-events-none absolute -left-24 -top-28 size-[440px] rounded-full bg-lime opacity-20 blur-[70px]" />
+
+            {/* Open: full menu. Stays in the page while closed so the keyboard can reach it. */}
+            <div
+              className={`relative flex h-full w-[var(--menu-open)] flex-col gap-10 overflow-y-auto px-10 py-16 transition-opacity xl:px-16 ${
+                isMenuOpen ? "opacity-100 delay-100 duration-400" : "pointer-events-none opacity-0 duration-200"
+              }`}
+            >
               {/* Breadcrumb: back + quick links to home and projects */}
               <nav aria-label="Breadcrumb" className="flex items-center gap-2">
                 <button
@@ -237,64 +271,27 @@ export default function ProjectDetailPage() {
                 ))}
               </nav>
             </div>
-          )}
 
-          {/* Collapsed State - Back Button & Dots */}
-          {isSidebarCollapsed && (
-            <div className="flex flex-col items-center gap-6 py-12 w-full">
-              {/* Collapsed Back Button */}
-              <button
-                onClick={() => navigate("/")}
-                aria-label="Back to home"
-                className="group flex size-12 shrink-0 items-center justify-center rounded-full bg-lilac-100 text-brand transition-colors hover:bg-brand-600 hover:text-white"
-              >
-                <HomeIcon className="size-5 transition-transform duration-300 group-hover:scale-110" />
-              </button>
-
-              {/* Section Dots Navigation */}
-              <nav className="flex flex-col items-center gap-3">
-                {project.contents.map((content, index) => (
-                  <button
-                    key={content.id}
-                    onClick={() => scrollToSection(index)}
-                    aria-label={`Go to ${content.label}`}
-                    className="group flex items-center justify-center transition-all duration-300"
-                  >
-                    <span
-                      className={`rounded-full transition-all duration-300 ${
-                        index === activeContent
-                          ? "size-3 bg-brand"
-                          : "size-2 bg-ink/30 group-hover:bg-ink/50"
-                      }`}
-                    />
-                  </button>
-                ))}
-              </nav>
-            </div>
-          )}
-
-          {/* Toggle Button - Overlaid on Sidebar */}
-          <button
-            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-            className="absolute z-50 w-6 h-12 bg-white border border-ink/10 flex items-center justify-center hover:bg-brand hover:text-white"
-            style={{
-              transition: 'all 500ms ease-in-out',
-              top: 'calc(45vh + 100px - 2rem)',
-              right: '0px'
-            }}
-            aria-label={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            <svg
-              className={`w-4 h-4 ${isSidebarCollapsed ? 'rotate-180' : ''}`}
-              style={{
-                transition: 'transform 500ms ease-in-out'
-              }}
-              fill="currentColor"
-              viewBox="0 0 24 24"
+            {/* Closed: home icon and one dot per section (a picture of the menu; hovering opens the real one) */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-y-0 left-0 flex w-14 flex-col items-center gap-6 bg-white/95 py-12 transition-opacity ${
+                isMenuOpen ? "opacity-0 duration-200" : "opacity-100 delay-200 duration-400"
+              }`}
             >
-              <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-            </svg>
-          </button>
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lilac-100 text-brand">
+                <HomeIcon className="size-5" />
+              </span>
+              <span className="flex flex-col items-center gap-3">
+                {project.contents.map((content, index) => (
+                  <span
+                    key={content.id}
+                    className={`rounded-full transition-all duration-300 ${index === activeContent ? "size-3 bg-brand" : "size-2 bg-ink/30"}`}
+                  />
+                ))}
+              </span>
+            </div>
+          </div>
         </motion.div>
 
         {/* ---- content panel ---- */}
@@ -303,6 +300,7 @@ export default function ProjectDetailPage() {
           onScroll={handleScroll}
           className="relative min-h-[70vh] lg:overflow-y-auto lg:max-h-screen lg:min-h-screen bg-gray-100/50"
         >
+          <PageReadyContext.Provider value={ready}>
           <ProjectContent
             projectId={projectId}
             project={project}
@@ -339,6 +337,7 @@ export default function ProjectDetailPage() {
               </div>
             }
           />
+          </PageReadyContext.Provider>
         </motion.div>
       </div>
     </section>

@@ -34,6 +34,7 @@ sumansahu/
 │   ├── components/            REUSABLE PIECES used by several pages
 │   │   ├── ProjectContent.tsx     Project page banner, Watch/Experience buttons + pop-ups,
 │   │   │                          and the list that picks the right case study
+│   │   ├── ProjectLoader.tsx      2-second loader when a project opens
 │   │   ├── ProjectImage.tsx       Project image box: 16:12 (large), 16:8 (small) or 16:10 (screen), shimmer while loading
 │   │   ├── ScreenCarousel.tsx     Swipeable image carousel with an explanation block on each slide
 │   │   ├── PrototypeFrame.tsx     Shows one HTML prototype page, scaled to fit (optionally clickable)
@@ -61,6 +62,7 @@ sumansahu/
 │   │   └── index.css              Global CSS: Tailwind, fonts, brand colours, animations
 │   │
 │   ├── lib/                   HELPER CODE (no visible UI)
+│   │   ├── pageReady.ts           Project loader timing (how long it shows)
 │   │   ├── transitions.ts         Page and panel animations
 │   │   ├── analytics.ts           Visitor tracking for the admin dashboard
 │   │   ├── adminTypes.ts          Data types used by analytics

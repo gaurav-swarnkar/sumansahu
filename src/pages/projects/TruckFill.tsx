@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { MotionConfig, motion } from "motion/react";
+import { usePageReady } from "../../lib/pageReady";
 import coverTown from "../../assets/images/projects/truck-fill/cover-town.webp";
 import logo from "../../assets/images/projects/truck-fill/logo.svg";
 import onePlatform from "../../assets/images/projects/truck-fill/one-platform.webp";
@@ -87,6 +88,8 @@ function Reveal({ children, delay = 0, className }: { children: ReactNode; delay
 const bars = [170, 130, 100, 120, 90, 110, 130, 120, 160, 210, 280, 360];
 
 function Cover() {
+  // hold the opening animation until the loader has gone
+  const ready = usePageReady();
   return (
     <Slide id="overview" label="Overview" className="bg-lt-ink text-white">
       <div aria-hidden="true" className="absolute inset-0 grid grid-cols-12 items-end">
@@ -96,7 +99,7 @@ function Cover() {
             className="origin-bottom bg-[linear-gradient(180deg,rgba(255,103,31,0)_0%,rgba(224,78,57,0.75)_55%,#c23e2b_100%)]"
             style={{ height: `${(height / 810) * 100}%`, opacity: i % 2 ? 0.82 : 1 }}
             initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
+            animate={{ scaleY: ready ? 1 : 0 }}
             transition={{ duration: 0.9, delay: 0.2 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
           />
         ))}
@@ -116,7 +119,7 @@ function Cover() {
           alt="3D town with the LetsTransport building, shops, a factory, a warehouse and trucks on the roads"
           className="mx-auto my-8 aspect-[800/538] w-full max-w-xl object-cover @4xl:absolute @4xl:left-[calc(680*var(--u))] @4xl:top-[calc(147*var(--u))] @4xl:m-0 @4xl:w-[calc(800*var(--u))] @4xl:max-w-none"
           initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         />
         <p className="lt-label @4xl:absolute @4xl:top-[calc(536*var(--u))]">
