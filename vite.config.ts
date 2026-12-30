@@ -17,7 +17,8 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
       rollupOptions: {
         output: {
-          entryFileNames: 'assets/js/[name].js',
+          // hashed: the later-loaded chunks import this file by name, so a stale copy would break them
+          entryFileNames: 'assets/js/[name].[hash].js',
           chunkFileNames: 'assets/js/[name].[hash].js',
           assetFileNames: (assetInfo) => {
             // the hash makes browsers load a changed picture of the home page scene
@@ -29,7 +30,7 @@ export default defineConfig(({ mode }) => {
             } else if (/woff|woff2|ttf|otf|eot/i.test(ext)) {
               return `assets/fonts/[name].[ext]`
             } else if (ext === 'css') {
-              return `assets/css/[name].[ext]`
+              return `assets/css/[name].[hash].[ext]`
             } else if (ext === 'glb') {
               // the hash makes browsers load a changed 3D model
               return `assets/models/[name].[hash].[ext]`
