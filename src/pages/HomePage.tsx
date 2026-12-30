@@ -1,4 +1,7 @@
-import { motion } from "motion/react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faComment } from "@fortawesome/free-solid-svg-icons";
+import { motion, useReducedMotion, type Variants } from "motion/react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ConnectButton from "../components/ConnectButton";
 import HeroScene from "../components/HeroScene";
@@ -15,9 +18,31 @@ function ArrowForward({ className = "" }: { className?: string }) {
   );
 }
 
-/** The name, set as a plain wordmark in the top left corner. */
-function Wordmark({ className = "" }: { className?: string }) {
-  return <p className={`font-semibold leading-none tracking-tight text-ink ${className}`}>Suman Sahu</p>;
+const fade: Variants = {
+  hidden: { opacity: 0, y: -8 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+  exit: { opacity: 0, y: -8, transition: { duration: 0.25 } },
+};
+
+/** Small contact button in the top row. Its bubble nods every few seconds. */
+function ConnectPill({ onClick }: { onClick: () => void }) {
+  const still = useReducedMotion();
+  return (
+    <button
+      onClick={onClick}
+      className="group pointer-events-auto relative flex h-8 items-center gap-2 rounded-full border border-rose/35 px-3 text-[13px] font-medium leading-none text-ink transition-colors duration-300 after:absolute after:-inset-1.5 hover:border-brand hover:bg-brand hover:text-white"
+    >
+      <motion.span
+        aria-hidden="true"
+        className="flex text-rose transition-colors duration-300 group-hover:text-white"
+        animate={still ? undefined : { rotate: [0, -14, 11, -7, 0], scale: [1, 1.18, 1.12, 1.05, 1] }}
+        transition={{ duration: 0.9, delay: 2, repeat: Infinity, repeatDelay: 4.5, ease: "easeInOut" }}
+      >
+        <FontAwesomeIcon icon={faComment} className="text-[13px]" />
+      </motion.span>
+      Let's connect
+    </button>
+  );
 }
 
 function Headline({ className = "" }: { className?: string }) {
@@ -57,13 +82,22 @@ function TertiaryCta({ label, onClick, className = "" }: { label: string; onClic
 export default function HomePage() {
   const navigate = useNavigate();
   const split = useSplitVariants();
+  const [contactOpen, setContactOpen] = useState(false);
 
   return (
     <section className="relative flex h-screen w-full flex-col overflow-hidden bg-night">
+      {/* Top row: the name as a plain wordmark, and the contact button on the same line */}
+      <motion.header
+        variants={fade}
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 pt-5 lg:pl-[74px] lg:pr-16 lg:pt-10"
+      >
+        <p className="text-[17px] font-semibold leading-7 tracking-tight text-ink lg:text-[20px]">Suman Sahu</p>
+        <ConnectPill onClick={() => setContactOpen(true)} />
+      </motion.header>
+
       {/* DESKTOP: copy on the left, 3D scene on the right */}
       <div className="relative z-10 hidden h-full w-full grid-cols-[1.08fr_1fr] lg:grid">
         <motion.div variants={split.left} className="relative flex flex-col justify-center pl-[74px]">
-          <Wordmark className="absolute left-[74px] top-12 text-[26px]" />
           <Headline className="max-w-[900px] text-[clamp(24px,4vw,70px)] leading-tight" />
           <div className="mt-10 flex items-center gap-10">
             <PrimaryCta label="Project Stories" onClick={() => navigate("/projects")} className="h-16 w-[224px] text-[20px]" />
@@ -77,12 +111,11 @@ export default function HomePage() {
         </motion.div>
       </div>
 
-      <ConnectButton />
+      <ConnectButton hotspot={false} desktopButton={false} mobileButton={false} open={contactOpen} onOpenChange={setContactOpen} />
 
-      {/* MOBILE: wordmark, headline and 3D scene stacked, actions fixed at the bottom */}
+      {/* MOBILE: headline and 3D scene stacked, actions fixed at the bottom */}
       <div className="relative z-10 flex h-full w-full flex-col lg:hidden">
-        <motion.div variants={split.left} className="shrink-0 px-4 pb-4 pt-8">
-          <Wordmark className="text-[22px]" />
+        <motion.div variants={split.left} className="shrink-0 px-4 pb-4 pt-[52px]">
           <Headline className="mt-[5vh] text-center text-[clamp(28px,9vw,44px)] leading-snug" />
         </motion.div>
         <motion.div variants={split.right} className="relative flex min-h-0 w-full flex-1 items-center justify-center pb-24">

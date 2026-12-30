@@ -19,6 +19,8 @@ function ArrowForward({ className = "" }: { className?: string }) {
 type ConnectButtonProps = {
   /** Show the pulsing rings and "Let's Connect" label after 5s (desktop). */
   hotspot?: boolean;
+  /** Render the floating desktop trigger. Turn off when the page renders its own. */
+  desktopButton?: boolean;
   /** Render the floating mobile trigger. Turn off when the page renders its own. */
   mobileButton?: boolean;
   /** Controlled open state, for pages that open the drawer from their own trigger. */
@@ -29,6 +31,7 @@ type ConnectButtonProps = {
 /** Floating contact button (top right) that opens the contact drawer. */
 export default function ConnectButton({
   hotspot = true,
+  desktopButton = true,
   mobileButton = true,
   open,
   onOpenChange,
@@ -71,6 +74,7 @@ export default function ConnectButton({
   return (
     <>
       {/* Floating Chat Button - Desktop - Fixed positioning outside animated containers */}
+      {desktopButton && (
       <div className="hidden lg:block fixed top-8 right-8 lg:right-16 z-50">
         {/* Hotspot pulse rings */}
         <AnimatePresence>
@@ -114,6 +118,7 @@ export default function ConnectButton({
           <FontAwesomeIcon icon={faComment} className="text-lg sm:text-xl" />
         </button>
       </div>
+      )}
 
       {/* Floating Contact Button - Mobile Only */}
       {mobileButton && (
