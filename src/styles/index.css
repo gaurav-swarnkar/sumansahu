@@ -415,30 +415,15 @@ body {
   .side-sheet, .side-sheet::backdrop { transition: none; }
 }
 
-/* The page behind stays still while a menu, panel or popup is open */
+/* The page behind stays still while a menu or panel is open */
 body:has(dialog[open]) { overflow: hidden; }
 
-/* Message popup (MessageDialog.tsx) */
-.popup {
-  position: fixed;
-  inset: 0;
-  width: min(100vw - 24px, 520px);
-  max-width: none;
-  height: fit-content;
-  max-height: calc(100dvh - 24px);
-  margin: auto;
-  border: 0;
-  border-radius: 20px;
-  padding: 0;
-  overflow-y: auto;
-  background: var(--color-surface);
-  color: var(--color-ink);
-  box-shadow: 0 24px 70px rgb(43 43 48 / 0.28);
-}
-.popup[open], .popup[open]::backdrop { animation: media-fade-in 0.25s ease-out; }
-.popup::backdrop { background: rgb(43 43 48 / 0.45); }
-@media (prefers-reduced-motion: reduce) {
-  .popup[open], .popup[open]::backdrop { animation: none; }
+/* Contact panel on a phone held sideways: red half left, email and phone right */
+@media (max-height: 480px) and (min-width: 560px) {
+  .contact-sheet { width: min(100vw, 680px); }
+  .contact-halves { flex-direction: row; }
+  .contact-halves > * { flex: 1 1 50%; justify-content: center; min-width: 0; }
+  .contact-sheet > button { background: var(--color-cream); }
 }
 
 /* Text of a blog article, written as Markdown in the workshop */
