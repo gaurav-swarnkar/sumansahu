@@ -20,6 +20,9 @@ sumansahu/
 │   │   ├── ProjectsPage.tsx       /projects    Project list + preview panels
 │   │   ├── ProjectDetailPage.tsx  /project/…   Picks the project (and its ?v=2 page, if any)
 │   │   ├── AboutPage.tsx          /about       My Journey, work, education, achievements
+│   │   ├── BlogPage.tsx           /blog        List of articles
+│   │   ├── BlogPostPage.tsx       /blog/…      One article (Markdown)
+│   │   ├── NotFoundPage.tsx       Any address that does not exist
 │   │   └── projects/          THE CASE STUDY CONTENT OF EACH PROJECT
 │   │       ├── StudyPlanner.tsx       01 Study Planner: 13 slides
 │   │       ├── StudyPlannerV2.tsx     The earlier, long Study Planner page, at /project/study-planner?v=2
@@ -32,6 +35,8 @@ sumansahu/
 │   ├── components/            REUSABLE PIECES used by several pages
 │   │   ├── ProjectContent.tsx     Project page banner, Watch/Experience buttons + pop-ups,
 │   │   │                          and the list that picks the right case study
+│   │   ├── SiteMenu.tsx           Hamburger button and the site menu (Home, Projects, Blog, My Journey)
+│   │   ├── PageFrame.tsx          Plain page: name, menu, one column (blog, not found)
 │   │   ├── SectionShell.tsx       Frame of project pages and My Journey: side menu, loader, scrolling, phone tabs
 │   │   ├── slides.tsx             Slide building blocks: Deck, Slide, Reveal and how slides are sized
 │   │   ├── ProjectLoader.tsx      2-second loader when a project opens
@@ -55,6 +60,8 @@ sumansahu/
 │   ├── data/                  CONTENT YOU EDIT WITHOUT TOUCHING LAYOUT
 │   │   ├── projects.ts            Project titles, categories, menu items, order, cover media
 │   │   ├── projectThemes.ts       Background gradient of each project
+│   │   ├── seo.ts                 Title, description and plain text of every page for Google and link previews
+│   │   ├── samplePosts.ts         Placeholder articles, preview site only
 │   │   └── about.ts               Journey slides, work experience, education, achievements
 │   │
 │   ├── styles/
@@ -157,7 +164,15 @@ Open that project's file in `src/pages/projects/` and search for the sentence.
 ### Change colours, fonts or global animations
 `src/styles/index.css`. Brand colours are defined under `@theme` (for example `--color-brand`).
 
+### Write a blog article
+In the workshop: Website > New, Section "Blogs", Status "Published". "Full text" takes Markdown (`## Heading`, `**bold**`, `![text](https://picture)`). With a Link and no text, the entry opens that site instead. It shows on the site within a minute.
+
+### Search engines and link previews
+`src/data/seo.ts` holds the titles and descriptions. `build/sitePages.ts` writes one HTML file per address into `pages/`; `public/blog.php` and `public/sitemap.php` add the articles. The server rules are in `build/htaccess.txt` (uploaded by hand as `.htaccess`). Favicon and share picture: `public/`.
+The preview is built with `VITE_SAMPLE_POSTS=1` to show sample articles, and is always marked noindex.
+
 ### Add a new page
+0. Add its title and description to `src/data/seo.ts`.
 1. Create `src/pages/MyPage.tsx` with `export default function MyPage() { … }`.
 2. In `src/App.tsx`, import it and add `<Route path="/my-page" element={<Animated><MyPage /></Animated>} />`.
 

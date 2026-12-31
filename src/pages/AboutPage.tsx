@@ -5,6 +5,8 @@ import JourneyCarousel from "../components/JourneyCarousel";
 import SectionShell from "../components/SectionShell";
 import { Deck, Reveal, Slide, gutter } from "../components/slides";
 import { education, workExperience } from "../data/about";
+import { pages } from "../data/seo";
+import { usePageMeta } from "../lib/usePageMeta";
 import awardVideo from "../assets/videos/about/award.mp4";
 
 /*
@@ -139,6 +141,7 @@ function Achievements() {
 }
 
 export default function AboutPage() {
+  usePageMeta(pages["/about"], "/about");
   return (
     <SectionShell
       title="My Journey"

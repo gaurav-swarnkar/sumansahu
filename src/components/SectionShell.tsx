@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjectLoader from "./ProjectLoader";
+import SiteMenu from "./SiteMenu";
 import { PageReadyContext, useProjectLoader } from "../lib/pageReady";
 import { useSectionPaging } from "../lib/sectionPaging";
 import { useSplitVariants } from "../lib/transitions";
@@ -275,6 +276,11 @@ export default function SectionShell({ title, sections, back, slides = false, pr
           </div>
         </motion.div>
 
+        {/* site menu, in the gap at the right of the slides; on phones it sits in the breadcrumb */}
+        <div className="fixed right-3 top-3 z-20 hidden lg:block xl:right-5 xl:top-5">
+          <SiteMenu />
+        </div>
+
         {/* ---- content panel ---- */}
         <motion.div variants={split.right} 
           ref={contentPanelRef}
@@ -305,7 +311,10 @@ export default function SectionShell({ title, sections, back, slides = false, pr
                   </>
                 )}
                 <span className="truncate text-sm font-semibold">{title}</span>
-                {mobileAction && <span className="ml-auto shrink-0">{mobileAction}</span>}
+                <span className="ml-auto flex shrink-0 items-center gap-2">
+                  {mobileAction}
+                  <SiteMenu />
+                </span>
               </nav>
               ),
               stickyTabs: (

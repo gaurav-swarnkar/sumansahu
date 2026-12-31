@@ -2,6 +2,8 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import ProjectContent from "../components/ProjectContent";
 import SectionShell from "../components/SectionShell";
 import { projects } from "../data/projects";
+import { notFound, pages } from "../data/seo";
+import { usePageMeta } from "../lib/usePageMeta";
 
 /*
  * One project. The content comes from src/pages/projects/; menu entries from src/data/projects.ts.
@@ -14,6 +16,9 @@ export default function ProjectDetailPage() {
   const found = projects.find((p) => p.id === projectId);
   const showEarlier = params.get("v") === "2" && !!found?.earlierVersion;
   const project = showEarlier ? { ...found!, ...found!.earlierVersion } : found;
+
+  // the older page stays out of search, so it does not compete with the current one
+  usePageMeta(project ? { ...pages[`/project/${project.id}`], noindex: showEarlier } : notFound, `/project/${projectId}`);
 
   if (!project) {
     return (

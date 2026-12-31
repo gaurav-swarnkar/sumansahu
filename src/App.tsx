@@ -1,10 +1,11 @@
 import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { useState, useEffect, type ReactNode } from "react";
+import { Suspense, lazy, useState, useEffect, type ReactNode } from "react";
 import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
 import AboutPage from "./pages/AboutPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import { openWorkshop, reportVisit } from "./lib/visits";
 import { pageVariants } from "./lib/transitions";
 
@@ -16,8 +17,16 @@ import { pageVariants } from "./lib/transitions";
  *   /projects              → pages/ProjectsPage.tsx
  *   /project/:projectId    → pages/ProjectDetailPage.tsx  (content from pages/projects/)
  *   /about                 → pages/AboutPage.tsx
+ *   /blog                  → pages/BlogPage.tsx         (articles written in the workshop)
+ *   /blog/:slug            → pages/BlogPostPage.tsx
+ *   anything else          → pages/NotFoundPage.tsx
  *   /workshop              → leads to workshop.sumansahu.in, the admin panel (a separate site)
+ *
+ * A new page also needs an entry in src/data/seo.ts, or the server answers "not found".
  */
+
+const BlogPage = lazy(() => import("./pages/BlogPage"));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 
 /** Wraps a page in the shared fade/slide page transition. */
 function Animated({ children }: { children: ReactNode }) {
@@ -47,6 +56,9 @@ function SiteRoutes() {
         />
         <Route path="/project/:projectId" element={<Animated><ProjectDetailPage /></Animated>} />
         <Route path="/about" element={<Animated><AboutPage /></Animated>} />
+        <Route path="/blog" element={<Animated><Suspense fallback={null}><BlogPage /></Suspense></Animated>} />
+        <Route path="/blog/:slug" element={<Animated><Suspense fallback={null}><BlogPostPage /></Suspense></Animated>} />
+        <Route path="*" element={<Animated><NotFoundPage /></Animated>} />
       </Routes>
     </AnimatePresence>
   );

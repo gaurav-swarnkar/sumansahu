@@ -373,3 +373,78 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .media-skeleton, .media-ready { animation: none; }
 }
+
+/* Site menu (components/SiteMenu.tsx): slides in from the right */
+.site-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100vw, 480px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow-y: auto;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), display 0.4s allow-discrete, overlay 0.4s allow-discrete;
+}
+.site-menu[open] {
+  transform: none;
+  @starting-style {
+    transform: translateX(100%);
+  }
+}
+.site-menu::backdrop {
+  background: rgb(43 43 48 / 0.35);
+  opacity: 0;
+  transition: opacity 0.4s, display 0.4s allow-discrete, overlay 0.4s allow-discrete;
+}
+.site-menu[open]::backdrop {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+}
+@media (max-width: 640px) {
+  .site-menu { width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-menu, .site-menu::backdrop { transition: none; }
+}
+
+/* Text of a blog article, written as Markdown in the workshop */
+.article {
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+  overflow-wrap: break-word;
+
+  & > * + * { margin-top: 1.25em; }
+  & h2, & h3 {
+    color: var(--color-ink);
+    font-weight: 730;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  & h2 { margin-top: 2em; font-size: 30px; }
+  & h3 { margin-top: 1.8em; font-size: 23px; }
+  & strong { color: var(--color-ink); font-weight: 690; }
+  & a { color: var(--color-rose); text-decoration: underline; text-underline-offset: 3px; }
+  & a:hover { color: var(--color-brand-700); }
+  & ul, & ol { padding-left: 1.3em; }
+  & ul { list-style: disc; }
+  & ol { list-style: decimal; }
+  & li + li { margin-top: 0.4em; }
+  & li::marker { color: var(--color-rose); }
+  & blockquote { border-radius: 20px; background: var(--color-cream); padding: 1em 1.3em; color: var(--color-ink); font-size: 1.1em; }
+  & img { width: 100%; border-radius: 16px; }
+  & pre { overflow-x: auto; border-radius: 16px; background: var(--color-ink); padding: 1.1em 1.3em; color: #fff; font-size: 15px; }
+  & code:not(pre code) { border-radius: 6px; background: var(--color-cream); padding: 0.1em 0.35em; font-size: 0.88em; }
+  & hr { border: 0; border-top: 1px solid rgb(43 43 48 / 0.15); }
+  & table { display: block; overflow-x: auto; font-size: 16px; }
+  & th, & td { border-bottom: 1px solid rgb(43 43 48 / 0.15); padding: 0.5em 1em 0.5em 0; text-align: left; }
+}

@@ -1,13 +1,16 @@
 import { AnimatePresence, motion } from "motion/react";
 import { projects } from "../data/projects";
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment } from "@fortawesome/free-solid-svg-icons";
 import ConnectButton from "../components/ConnectButton";
 import ProjectMockup, { FitGraphic } from "../components/ProjectMockups";
+import SiteMenu from "../components/SiteMenu";
+import { pages } from "../data/seo";
 import { projectBackgrounds } from "../data/projectThemes";
 import { useSplitVariants } from "../lib/transitions";
+import { usePageMeta } from "../lib/usePageMeta";
 
 const CAROUSEL_ITEM_WIDTH = 150;
 const CAROUSEL_STEP = 156;
@@ -56,7 +59,7 @@ export default function ProjectsPage({
   setActive: Dispatch<SetStateAction<number>>;
   onBack: () => void;
 }) {
-  const navigate = useNavigate();
+  usePageMeta(pages["/projects"], "/projects");
   const split = useSplitVariants();
   
   // Filter out hidden projects
@@ -101,24 +104,27 @@ export default function ProjectsPage({
         <motion.div variants={split.left} className="relative flex flex-col gap-4 px-0 pt-4 pb-6 lg:max-h-screen lg:gap-10 lg:px-10 lg:py-20 lg:-mt-10 xl:px-14">
           {/* header: back | title | contact on mobile; back + title on desktop */}
           <div className="relative flex items-center justify-between px-4 lg:justify-start lg:gap-3 lg:px-0">
-            <button
-              onClick={() => navigate("/")}
+            <Link
+              to="/"
               aria-label="Go to home"
               className="group flex size-10 shrink-0 items-center justify-center rounded-full bg-cream text-brand transition-colors hover:bg-brand-600 hover:text-white lg:size-12"
             >
               <HomeIcon className="size-4 transition-transform duration-300 group-hover:scale-110 lg:size-5" />
-            </button>
-            <span className="absolute left-1/2 -translate-x-1/2 text-base font-medium text-ink/70 lg:static lg:translate-x-0 lg:text-sm lg:text-ink/70">
+            </Link>
+            <h1 className="absolute left-1/2 -translate-x-1/2 text-base font-medium text-ink/70 lg:static lg:translate-x-0 lg:text-sm lg:text-ink/70">
               Projects
-            </span>
+            </h1>
+            <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={() => setIsContactOpen(true)}
               aria-label="Contact"
               title="Contact"
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-sm transition-colors hover:bg-cream lg:hidden"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-sm transition-colors hover:bg-cream"
             >
               <FontAwesomeIcon icon={faComment} className="text-base" />
             </button>
+            <SiteMenu />
+            </div>
           </div>
 
           {/* mobile: looping carousel, active item centred and scaled up */}
@@ -200,19 +206,23 @@ export default function ProjectsPage({
                   {/* touchpoint to open the selected project */}
                   <AnimatePresence>
                     {isActive && (
-                      <motion.button
+                      <motion.div
                         key="open"
                         initial={{ opacity: 0, scale: 0.6 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.6 }}
                         transition={{ duration: 0.25 }}
-                        onClick={() => navigate(`/project/${p.id}`)}
-                        aria-label={`Open ${p.title}`}
-                        title="Open project"
-                        className="mb-1.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-md shadow-brand/30 transition-colors hover:bg-brand-600"
+                        className="mb-1.5 shrink-0"
                       >
-                        <Chevron className="size-4" />
-                      </motion.button>
+                        <Link
+                          to={`/project/${p.id}`}
+                          aria-label={`Open ${p.title}`}
+                          title="Open project"
+                          className="flex size-8 items-center justify-center rounded-full bg-brand text-white shadow-md shadow-brand/30 transition-colors hover:bg-brand-600"
+                        >
+                          <Chevron className="size-4" />
+                        </Link>
+                      </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -292,13 +302,13 @@ export default function ProjectsPage({
               )}
 
               {/* button pinned to the bottom */}
-              <button
-                onClick={() => navigate(`/project/${project.id}`)}
+              <Link
+                to={`/project/${project.id}`}
                 className="group flex h-11 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-white text-brand transition-colors hover:bg-cream"
               >
                 <span className="text-[15px] font-semibold leading-none">View Project</span>
                 <ArrowForward className="size-4 shrink-0 transition-transform duration-300 group-hover:-rotate-45" />
-              </button>
+              </Link>
             </motion.div>
           </AnimatePresence>
         </motion.div>
@@ -364,8 +374,8 @@ export default function ProjectsPage({
                 </div>
 
                 {/* forward button */}
-                <button
-                  onClick={() => navigate(`/project/${project.id}`)}
+                <Link
+                  to={`/project/${project.id}`}
                   aria-label="View Project"
                   className="group relative mt-1 flex h-14 w-[220px] items-center justify-center gap-3 rounded-full bg-white text-brand transition-all duration-300 hover:bg-cream"
                 >
@@ -373,7 +383,7 @@ export default function ProjectsPage({
                     View Project
                   </span>
                   <ArrowForward className="size-5 transition-transform duration-300 group-hover:-rotate-45 flex-shrink-0" />
-                </button>
+                </Link>
               </div>
 
               {/* project graphic fills the space below the copy */}
@@ -391,8 +401,29 @@ export default function ProjectsPage({
           </AnimatePresence>
         </motion.div>
       </div>
+      <div className="fixed right-8 top-8 z-30 hidden items-center gap-3 lg:flex">
+        <button
+          onClick={() => setIsContactOpen(true)}
+          aria-label="Contact"
+          title="Contact"
+          className="flex size-10 items-center justify-center rounded-full bg-white text-brand shadow-[0_2px_10px_rgba(43,43,48,0.12)] transition-colors hover:bg-brand hover:text-white"
+        >
+          <FontAwesomeIcon icon={faComment} />
+        </button>
+        <SiteMenu />
+      </div>
+      <nav aria-label="All projects" className="sr-only">
+        <ul>
+          {visibleProjects.map((p) => (
+            <li key={p.id}>
+              <Link to={`/project/${p.id}`}>{p.title}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <ConnectButton
         hotspot={false}
+        desktopButton={false}
         mobileButton={false}
         open={isContactOpen}
         onOpenChange={setIsContactOpen}

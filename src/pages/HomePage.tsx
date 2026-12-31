@@ -2,9 +2,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment } from "@fortawesome/free-solid-svg-icons";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import ConnectButton from "../components/ConnectButton";
 import HeroScene from "../components/HeroScene";
+import SiteMenu from "../components/SiteMenu";
+import { pages } from "../data/seo";
+import { usePageMeta } from "../lib/usePageMeta";
 import { useSplitVariants } from "../lib/transitions";
 
 function ArrowForward({ className = "" }: { className?: string }) {
@@ -54,33 +57,33 @@ function Headline({ className = "" }: { className?: string }) {
 }
 
 /** Main action: filled pill. */
-function PrimaryCta({ label, onClick, className = "" }: { label: string; onClick: () => void; className?: string }) {
+function PrimaryCta({ label, to, className = "" }: { label: string; to: string; className?: string }) {
   return (
-    <button
-      onClick={onClick}
+    <Link
+      to={to}
       className={`group flex items-center justify-center gap-4 rounded-full bg-brand font-medium leading-none tracking-tight text-white transition-colors duration-300 hover:bg-brand-600 ${className}`}
     >
       {label}
       <ArrowForward className="size-5 shrink-0 transition-transform duration-300 group-hover:-rotate-45" />
-    </button>
+    </Link>
   );
 }
 
 /** Quiet action: text only, underlined on hover. */
-function TertiaryCta({ label, onClick, className = "" }: { label: string; onClick: () => void; className?: string }) {
+function TertiaryCta({ label, to, className = "" }: { label: string; to: string; className?: string }) {
   return (
-    <button
-      onClick={onClick}
+    <Link
+      to={to}
       className={`group flex items-center justify-center gap-2 font-medium leading-none tracking-tight text-rose underline-offset-8 hover:underline ${className}`}
     >
       {label}
       <ArrowForward className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-    </button>
+    </Link>
   );
 }
 
 export default function HomePage() {
-  const navigate = useNavigate();
+  usePageMeta(pages["/"], "/");
   const split = useSplitVariants();
   const [contactOpen, setContactOpen] = useState(false);
 
@@ -92,7 +95,10 @@ export default function HomePage() {
         className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 pt-5 lg:pl-[74px] lg:pr-16 lg:pt-10"
       >
         <p className="text-[17px] font-semibold leading-7 tracking-tight text-ink lg:text-[20px]">Suman Sahu</p>
-        <ConnectPill onClick={() => setContactOpen(true)} />
+        <div className="flex items-center gap-3">
+          <ConnectPill onClick={() => setContactOpen(true)} />
+          <SiteMenu />
+        </div>
       </motion.header>
 
       {/* DESKTOP: copy on the left, 3D scene on the right */}
@@ -100,8 +106,8 @@ export default function HomePage() {
         <motion.div variants={split.left} className="relative flex flex-col justify-center pl-[74px]">
           <Headline className="max-w-[900px] text-[clamp(24px,4.5vw,78px)] leading-[1.15] tracking-tight" />
           <div className="mt-10 flex items-center gap-10">
-            <PrimaryCta label="Project Stories" onClick={() => navigate("/projects")} className="h-16 w-[224px] text-[20px]" />
-            <TertiaryCta label="My Journey" onClick={() => navigate("/about")} className="h-16 text-[20px]" />
+            <PrimaryCta label="Project Stories" to="/projects" className="h-16 w-[224px] text-[20px]" />
+            <TertiaryCta label="My Journey" to="/about" className="h-16 text-[20px]" />
           </div>
         </motion.div>
 
@@ -123,8 +129,8 @@ export default function HomePage() {
         </motion.div>
       </div>
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-ink/10 bg-surface p-4 lg:hidden">
-        <PrimaryCta label="Project Stories" onClick={() => navigate("/projects")} className="h-[52px] flex-1 text-sm" />
-        <TertiaryCta label="My Journey" onClick={() => navigate("/about")} className="h-[52px] flex-1 text-sm" />
+        <PrimaryCta label="Project Stories" to="/projects" className="h-[52px] flex-1 text-sm" />
+        <TertiaryCta label="My Journey" to="/about" className="h-[52px] flex-1 text-sm" />
       </div>
     </section>
   );
