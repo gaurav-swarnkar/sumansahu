@@ -62,7 +62,6 @@ sumansahu/
 │   │   ├── projectThemes.ts       Background gradient of each project
 │   │   ├── seo.ts                 Title, description and plain text of every page for Google and link previews
 │   │   ├── contact.ts             Email, phone and WhatsApp shown in the contact panel
-│   │   ├── samplePosts.ts         Placeholder articles, preview site only
 │   │   └── about.ts               Journey slides, work experience, education, achievements
 │   │
 │   ├── styles/
@@ -170,7 +169,7 @@ In the workshop: Website > New, Section "Blogs", Status "Published". "Full text"
 
 ### Search engines and link previews
 `src/data/seo.ts` holds the titles and descriptions. `site-build/sitePages.ts` writes one HTML file per address into `pages/`; `public/blog.php` and `public/sitemap.php` add the articles. The server rules are in `site-build/htaccess.txt` (uploaded by hand as `.htaccess`). Favicon and share picture: `public/`.
-The preview is built with `VITE_SAMPLE_POSTS=1` to show sample articles, and is always marked noindex.
+The preview is always marked noindex.
 
 ### Add a new page
 0. Add its title and description to `src/data/seo.ts`.

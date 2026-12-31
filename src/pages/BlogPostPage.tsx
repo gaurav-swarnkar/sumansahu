@@ -14,7 +14,7 @@ export default function BlogPostPage() {
   const id = Number(slug.match(/(\d+)$/)?.[1]);
   const post = posts?.find((p) => p.id === id && !linksOut(p));
   const next = posts?.find((p) => p.id !== id && !linksOut(p));
-  usePageMeta(post ? { title: `${post.title} | Suman Sahu`, description: post.summary } : posts ? notFound : undefined, post ? `/blog/${postSlug(post)}` : `/blog/${slug}`);
+  usePageMeta(post ? { title: `${post.seo_title || post.title} | Suman Sahu`, description: post.seo_description || post.summary } : posts ? notFound : undefined, post ? `/blog/${postSlug(post)}` : `/blog/${slug}`);
 
   if (posts && !post) return <NotFoundPage />;
   return (
@@ -25,7 +25,14 @@ export default function BlogPostPage() {
           <Link to="/blog" className="font-semibold text-rose underline-offset-8 hover:underline">
             All articles
           </Link>
-          <h1 className="mt-8 text-balance text-[clamp(34px,5.6vw,56px)] font-bold leading-[1.06] tracking-[-0.03em]">{post.title}</h1>
+          {post.category && (
+            <p className="mt-8 font-semibold text-muted">
+              <Link to={`/blog?category=${post.category_slug}`} className="underline-offset-4 hover:text-brand hover:underline">
+                {post.category}
+              </Link>
+            </p>
+          )}
+          <h1 className={`${post.category ? "mt-2" : "mt-8"} text-balance text-[clamp(34px,5.6vw,56px)] font-bold leading-[1.06] tracking-[-0.03em]`}>{post.title}</h1>
           <p className="mt-6 font-medium text-muted">
             By{" "}
             <Link to="/about" className="text-ink underline-offset-4 hover:underline">
@@ -33,6 +40,7 @@ export default function BlogPostPage() {
             </Link>
             , <time dateTime={postDate(post)}>{formatDate(postDate(post))}</time>, {readingMinutes(post)} min read
           </p>
+          {post.cover && <img src={post.cover} alt={post.cover_alt ?? ""} className="mt-10 w-full rounded-2xl" />}
           <div className="article mt-10">
             <Markdown
               remarkPlugins={[remarkGfm]}

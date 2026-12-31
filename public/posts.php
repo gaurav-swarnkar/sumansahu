@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Blog articles written in the workshop (Website > Blogs). Shared by blog.php and sitemap.php.
+// Blog articles written in the workshop (Blog). Shared by blog.php and sitemap.php.
 
 const SITE = 'https://sumansahu.in';
 const SOURCE = 'https://workshop.sumansahu.in/api/v1/content?type=blog';

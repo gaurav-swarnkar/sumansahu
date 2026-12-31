@@ -23,23 +23,24 @@ $html = (string) file_get_contents(__DIR__ . '/pages/' . (http_response_code() =
 $swap = function (string $part, string $new) use (&$html): void {
     $html = (string) preg_replace_callback("#<!-- $part:start -->.*?<!-- $part:end -->#s", fn() => $new, $html, 1);
 };
-$plain = fn(string $markdown): string => trim((string) preg_replace(['/!\[[^\]]*\]\([^)]*\)/', '/\[([^\]]*)\]\([^)]*\)/', '/^[#>\s*+-]+/m', '/[*_`]+/'], ['', '$1', '', ''], $markdown));
+$plain = fn(string $markdown): string => trim(html_entity_decode((string) preg_replace(['/!\[[^\]]*\]\([^)]*\)/', '/\[([^\]]*)\]\([^)]*\)/', '/^[#>\s*+-]+/m', '/(?<!\\\\)[*_`]+/', '/\\\\([[:punct:]])/'], ['', '$1', '', '', '$1'], $markdown), ENT_QUOTES | ENT_HTML5));
 
 if ($post) {
     $url = SITE . '/blog/' . slug($post);
-    $about = $post['summary'] !== '' ? $post['summary'] : mb_substr((string) preg_replace('/\s+/', ' ', $plain($post['body'])), 0, 155);
-    $image = preg_match('/!\[[^\]]*\]\((https:\/\/[^)\s]+)/', $post['body'], $m) ? $m[1] : SITE . '/share.png';
+    $title = ($post['seo_title'] ?? '') ?: $post['title'];
+    $about = ($post['seo_description'] ?? '') !== '' ? $post['seo_description'] : ($post['summary'] !== '' ? $post['summary'] : mb_substr((string) preg_replace('/\s+/', ' ', $plain($post['body'])), 0, 155));
+    $image = ($post['cover'] ?? '') ?: (preg_match('/!\[[^\]]*\]\((https:\/\/[^)\s]+)/', $post['body'], $m) ? $m[1] : SITE . '/share.png');
     $robots = str_contains($html, 'content="noindex"') ? 'noindex' : 'index, follow, max-image-preview:large';
     $data = ['@context' => 'https://schema.org', '@type' => 'BlogPosting', 'headline' => $post['title'], 'description' => $about, 'image' => $image, 'url' => $url, 'mainEntityOfPage' => $url,
         'datePublished' => born($post), 'dateModified' => $post['updated_at'], 'author' => ['@type' => 'Person', '@id' => SITE . '/#suman', 'name' => 'Suman Sahu', 'url' => SITE . '/']];
     $swap('seo', implode("\n    ", [
-        '<title>' . $e($post['title']) . ' | Suman Sahu</title>',
+        '<title>' . $e($title) . ' | Suman Sahu</title>',
         '<meta name="description" content="' . $e($about) . '" />',
         '<meta name="robots" content="' . $robots . '" />',
         '<link rel="canonical" href="' . $e($url) . '" />',
         '<meta property="og:type" content="article" />',
         '<meta property="og:site_name" content="Suman Sahu" />',
-        '<meta property="og:title" content="' . $e($post['title']) . '" />',
+        '<meta property="og:title" content="' . $e($title) . '" />',
         '<meta property="og:description" content="' . $e($about) . '" />',
         '<meta property="og:url" content="' . $e($url) . '" />',
         '<meta property="og:image" content="' . $e($image) . '" />',

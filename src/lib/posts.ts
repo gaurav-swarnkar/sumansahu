@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { WORKSHOP_URL } from "../data/seo";
 
 /*
- * Blog articles, written in the workshop (Website > Blogs, status Published).
+ * Blog articles, written in the workshop (Blog).
  * On the live site blog.php puts them in the page; otherwise they are fetched once.
  */
 export type Post = {
@@ -13,6 +13,12 @@ export type Post = {
   url: string;
   created_at?: string;
   updated_at: string;
+  category?: string | null;
+  category_slug?: string | null;
+  cover?: string;
+  cover_alt?: string;
+  seo_title?: string;
+  seo_description?: string;
 };
 
 export const postDate = (post: Post) => post.created_at ?? post.updated_at;
@@ -31,8 +37,8 @@ export const readingMinutes = (post: Post) => Math.max(1, Math.round(post.body.s
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-/** First picture of an article, used on the blog page. */
-export const postImage = (post: Post) => post.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+|\/[^)\s]+)/)?.[1];
+/** The cover, or else the first picture of an article. Used on the blog page. */
+export const postImage = (post: Post) => post.cover || post.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+|\/[^)\s]+)/)?.[1];
 
 let loading: Promise<Post[]> | undefined;
 
@@ -44,8 +50,6 @@ async function load(): Promise<Post[]> {
     if (!answer.ok) throw new Error(`Blog articles: ${answer.status}`);
     posts = (await answer.json()).items;
   }
-  // Only in the preview build, to show the layout before the first article exists
-  if (import.meta.env.VITE_SAMPLE_POSTS && posts.length === 0) posts = (await import("../data/samplePosts")).default;
   return posts.sort((a, b) => postDate(b).localeCompare(postDate(a)) || b.id - a.id);
 }
 

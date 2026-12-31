@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import PageFrame from "../components/PageFrame";
-import { PROFILES, pages } from "../data/seo";
+import { pages } from "../data/seo";
 import { formatDate, linksOut, postDate, postImage, postSlug, readingMinutes, usePosts, type Post } from "../lib/posts";
 import { usePageMeta } from "../lib/usePageMeta";
 
-/* /blog: list of the articles published in the workshop (Website > Blogs). */
+/* /blog: list of the articles published in the workshop (Blog). ?category=ux shows one category. */
 
 function PostLink({ post, className, children }: { post: Post; className: string; children: React.ReactNode }) {
   return linksOut(post) ? (
@@ -21,6 +21,7 @@ function PostLink({ post, className, children }: { post: Post; className: string
 function Facts({ post }: { post: Post }) {
   return (
     <p className="text-[15px] font-medium text-muted">
+      {post.category && <span className="text-rose">{post.category}, </span>}
       {formatDate(postDate(post))}
       {", "}
       {linksOut(post) ? `on ${new URL(post.url).hostname.replace(/^www\./, "")}` : `${readingMinutes(post)} min read`}
@@ -62,34 +63,41 @@ function PostList({ posts }: { posts: Post[] }) {
   );
 }
 
-/** Shown until the first article is published, or when the articles can't be loaded. */
-function NoPosts({ failed }: { failed: boolean }) {
+/** The categories that have articles. Not shown for a single one. */
+function Categories({ posts, current }: { posts: Post[]; current: string | null }) {
+  const used = [...new Map(posts.filter((p) => p.category_slug).map((p) => [p.category_slug!, p.category!]))];
+  if (used.length < 2) return null;
   return (
-    <div className="mt-12 rounded-[28px] bg-white p-8 sm:p-12">
-      <h2 className="text-[clamp(24px,3vw,32px)] font-bold leading-tight tracking-[-0.02em]">{failed ? "The articles didn't load." : "The first article is on its way."}</h2>
-      <p className="mt-3 max-w-[46ch] text-lg leading-relaxed text-ink-soft">
-        {failed ? "Please refresh the page in a moment." : "Until then, the case studies show how the work gets done."}
-      </p>
-      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <Link to="/projects" className="rounded-full bg-brand px-6 py-3.5 font-semibold leading-none text-white transition-colors hover:bg-brand-600">
-          See projects
-        </Link>
-        <a href={PROFILES.medium} target="_blank" rel="noopener noreferrer" className="font-semibold text-rose underline-offset-8 hover:underline">
-          Read on Medium
-        </a>
-      </div>
-    </div>
+    <nav aria-label="Categories" className="mt-8">
+      <ul className="flex flex-wrap gap-2">
+        {[[null, "All"] as const, ...used].map(([slug, name]) => (
+          <li key={slug}>
+            <Link
+              to={slug ? `/blog?category=${slug}` : "/blog"}
+              aria-current={slug === current ? "true" : undefined}
+              className={`flex min-h-11 items-center rounded-full px-5 font-medium transition-colors ${slug === current ? "bg-brand text-white" : "bg-white text-ink hover:text-brand"}`}
+            >
+              {name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
 export default function BlogPage() {
   usePageMeta(pages["/blog"], "/blog");
   const { posts, failed } = usePosts();
+  const wanted = useSearchParams()[0].get("category");
+  const current = posts?.some((p) => p.category_slug === wanted) ? wanted : null;
+  const shown = current ? posts!.filter((p) => p.category_slug === current) : posts;
   return (
     <PageFrame>
       <h1 className="text-[clamp(44px,7vw,80px)] font-bold leading-none tracking-[-0.035em]">Blog</h1>
       <p className="mt-4 max-w-[40ch] text-pretty text-xl leading-relaxed text-ink-soft">Notes on UX, product design and designing with AI.</p>
-      {posts && posts.length > 0 ? <PostList posts={posts} /> : (posts || failed) && <NoPosts failed={failed} />}
+      {posts && <Categories posts={posts} current={current} />}
+      {shown && shown.length > 0 ? <PostList posts={shown} /> : (posts || failed) && <p className="mt-12 border-t border-ink/15 pt-8 text-lg text-muted">{failed ? "The posts didn't load. Please refresh the page in a moment." : "No posts yet."}</p>}
     </PageFrame>
   );
 }
