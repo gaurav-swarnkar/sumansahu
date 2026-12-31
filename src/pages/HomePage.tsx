@@ -3,7 +3,7 @@ import { faComment } from "@fortawesome/free-solid-svg-icons";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import ConnectButton from "../components/ConnectButton";
+import ContactPanel from "../components/ContactPanel";
 import HeroScene from "../components/HeroScene";
 import SiteMenu from "../components/SiteMenu";
 import { pages } from "../data/seo";
@@ -117,7 +117,7 @@ export default function HomePage() {
         </motion.div>
       </div>
 
-      <ConnectButton hotspot={false} desktopButton={false} mobileButton={false} open={contactOpen} onOpenChange={setContactOpen} />
+      <ContactPanel open={contactOpen} onClose={() => setContactOpen(false)} />
 
       {/* MOBILE: headline and 3D scene stacked, actions fixed at the bottom */}
       <div className="relative z-10 flex h-full w-full flex-col lg:hidden">

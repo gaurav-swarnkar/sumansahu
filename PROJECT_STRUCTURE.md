@@ -51,7 +51,8 @@ sumansahu/
 │   │   ├── UserFlow.tsx           Study Planner user flow: New vs Old flowchart tabs (screens, decisions, loops, drop-offs)
 │   │   ├── HScroll.tsx            Sideways scroller with a visible bar, ‹ › buttons and drag (journey map, user flow)
 │   │   ├── ProjectMockups.tsx     Illustrated mockups drawn in code (Projects page, banners)
-│   │   ├── ConnectButton.tsx      "Let's connect" button and contact drawer
+│   │   ├── ContactPanel.tsx       "Let's connect" sheet: message button, WhatsApp, email, phone, profiles
+│   │   ├── MessageDialog.tsx      Popup with the message form (sent to workshop.sumansahu.in, Messages)
 │   │   ├── IntroductionModal.tsx  Intro pop-up, not used right now
 │   │   ├── JourneyCarousel.tsx    Video carousel on the About page
 │   │   ├── HeroScene.tsx          Home page 3D scene: still picture first, then the live three.js loop
@@ -61,6 +62,7 @@ sumansahu/
 │   │   ├── projects.ts            Project titles, categories, menu items, order, cover media
 │   │   ├── projectThemes.ts       Background gradient of each project
 │   │   ├── seo.ts                 Title, description and plain text of every page for Google and link previews
+│   │   ├── contact.ts             Email, phone and WhatsApp shown in the contact panel
 │   │   ├── samplePosts.ts         Placeholder articles, preview site only
 │   │   └── about.ts               Journey slides, work experience, education, achievements
 │   │
@@ -71,6 +73,7 @@ sumansahu/
 │   │   ├── pageReady.ts           Project loader timing (how long it shows)
 │   │   ├── sectionPaging.ts       One scroll = one slide (LetsTransport, desktop)
 │   │   ├── transitions.ts         Page and panel animations
+│   │   ├── sendMessage.ts         Sends the message form to workshop.sumansahu.in
 │   │   ├── visits.ts              Reports opened /portfolio?s=…&org=…&v=… links to workshop.sumansahu.in
 │   │   └── mediaSkeleton.ts       Shimmer on every image/video until it loads (add data-no-skeleton to skip one)
 │   │
@@ -168,7 +171,7 @@ Open that project's file in `src/pages/projects/` and search for the sentence.
 In the workshop: Website > New, Section "Blogs", Status "Published". "Full text" takes Markdown (`## Heading`, `**bold**`, `![text](https://picture)`). With a Link and no text, the entry opens that site instead. It shows on the site within a minute.
 
 ### Search engines and link previews
-`src/data/seo.ts` holds the titles and descriptions. `build/sitePages.ts` writes one HTML file per address into `pages/`; `public/blog.php` and `public/sitemap.php` add the articles. The server rules are in `build/htaccess.txt` (uploaded by hand as `.htaccess`). Favicon and share picture: `public/`.
+`src/data/seo.ts` holds the titles and descriptions. `site-build/sitePages.ts` writes one HTML file per address into `pages/`; `public/blog.php` and `public/sitemap.php` add the articles. The server rules are in `site-build/htaccess.txt` (uploaded by hand as `.htaccess`). Favicon and share picture: `public/`.
 The preview is built with `VITE_SAMPLE_POSTS=1` to show sample articles, and is always marked noindex.
 
 ### Add a new page

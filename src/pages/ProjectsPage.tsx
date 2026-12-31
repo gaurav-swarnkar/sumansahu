@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment } from "@fortawesome/free-solid-svg-icons";
-import ConnectButton from "../components/ConnectButton";
+import ContactPanel from "../components/ContactPanel";
 import ProjectMockup, { FitGraphic } from "../components/ProjectMockups";
 import SiteMenu from "../components/SiteMenu";
 import { pages } from "../data/seo";
@@ -421,13 +421,7 @@ export default function ProjectsPage({
           ))}
         </ul>
       </nav>
-      <ConnectButton
-        hotspot={false}
-        desktopButton={false}
-        mobileButton={false}
-        open={isContactOpen}
-        onOpenChange={setIsContactOpen}
-      />
+      <ContactPanel open={isContactOpen} onClose={() => setIsContactOpen(false)} />
     </section>
   );
 }

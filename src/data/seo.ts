@@ -1,6 +1,6 @@
 /*
  * What search engines and link previews show for each page: title, description and a
- * plain-text version of the page. Used while building (build/sitePages.ts writes one HTML
+ * plain-text version of the page. Used while building (site-build/sitePages.ts writes one HTML
  * file per address) and in the browser (lib/usePageMeta.ts). Keep this file free of image
  * imports, because the build reads it too.
  *

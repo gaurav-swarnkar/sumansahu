@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
-import ConnectButton from "./ConnectButton";
+import ContactPanel from "./ContactPanel";
 
 /** The site's main pages, in menu order. */
 const items = [
@@ -27,16 +27,6 @@ export default function SiteMenu({ className = "" }: { className?: string }) {
     setIsOpen(true);
   };
 
-  // The page behind stays still while the menu is open
-  useEffect(() => {
-    if (!isOpen) return;
-    const before = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = before;
-    };
-  }, [isOpen]);
-
   return (
     <>
       <button
@@ -59,9 +49,9 @@ export default function SiteMenu({ className = "" }: { className?: string }) {
             aria-label="Menu"
             onClose={() => setIsOpen(false)}
             onClick={(e) => e.target === e.currentTarget && close()}
-            className="site-menu"
+            className="side-sheet"
           >
-            <div className="flex h-full flex-col px-6 pb-10 pt-5 sm:px-12 sm:pt-8">
+            <div className="flex min-h-full flex-col px-6 pb-[clamp(16px,5vh,40px)] pt-[clamp(12px,3vh,32px)] sm:px-12">
               <div className="flex items-center justify-between">
                 <p className="text-[17px] font-semibold tracking-tight">Suman Sahu</p>
                 <button type="button" onClick={close} aria-label="Close menu" className="-mr-1 flex size-11 items-center justify-center rounded-full bg-cream text-brand transition-colors hover:bg-brand hover:text-white">
@@ -71,8 +61,8 @@ export default function SiteMenu({ className = "" }: { className?: string }) {
                 </button>
               </div>
 
-              <nav aria-label="Main" className="my-auto py-8">
-                <ul className="flex flex-col gap-3">
+              <nav aria-label="Main" className="my-auto py-[clamp(8px,3vh,32px)]">
+                <ul className="flex flex-col gap-[clamp(0px,1.4vh,12px)]">
                   {items.map((item) => {
                     const isCurrent = pathname === item.to || (!!item.also && pathname.startsWith(item.also));
                     return (
@@ -81,7 +71,7 @@ export default function SiteMenu({ className = "" }: { className?: string }) {
                           to={item.to}
                           onClick={close}
                           aria-current={isCurrent ? "page" : undefined}
-                          className={`inline-flex items-center gap-4 py-1.5 text-[clamp(36px,9vw,48px)] font-semibold leading-tight tracking-[-0.025em] transition-colors hover:text-brand ${isCurrent ? "text-brand" : "text-ink"}`}
+                          className={`inline-flex min-h-11 items-center gap-4 py-1.5 text-[clamp(25px,min(10vw,7vh),48px)] font-semibold leading-tight tracking-[-0.025em] transition-colors hover:text-brand ${isCurrent ? "text-brand" : "text-ink"}`}
                         >
                           {item.label}
                           {isCurrent && <span aria-hidden="true" className="size-2.5 rounded-full bg-brand" />}
@@ -104,7 +94,7 @@ export default function SiteMenu({ className = "" }: { className?: string }) {
               </button>
             </div>
           </dialog>
-          <ConnectButton hotspot={false} desktopButton={false} mobileButton={false} open={isContactOpen} onOpenChange={setIsContactOpen} />
+          <ContactPanel open={isContactOpen} onClose={() => setIsContactOpen(false)} />
         </>,
         document.body,
       )}

@@ -374,8 +374,8 @@ body {
   .media-skeleton, .media-ready { animation: none; }
 }
 
-/* Site menu (components/SiteMenu.tsx): slides in from the right */
-.site-menu {
+/* Site menu and contact panel (SiteMenu.tsx, ContactPanel.tsx): slide in from the right */
+.side-sheet {
   position: fixed;
   inset: 0 0 0 auto;
   width: min(100vw, 480px);
@@ -391,28 +391,54 @@ body {
   transform: translateX(100%);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), display 0.4s allow-discrete, overlay 0.4s allow-discrete;
 }
-.site-menu[open] {
+.side-sheet[open] {
   transform: none;
   @starting-style {
     transform: translateX(100%);
   }
 }
-.site-menu::backdrop {
+.side-sheet::backdrop {
   background: rgb(43 43 48 / 0.35);
   opacity: 0;
   transition: opacity 0.4s, display 0.4s allow-discrete, overlay 0.4s allow-discrete;
 }
-.site-menu[open]::backdrop {
+.side-sheet[open]::backdrop {
   opacity: 1;
   @starting-style {
     opacity: 0;
   }
 }
 @media (max-width: 640px) {
-  .site-menu { width: 100vw; }
+  .side-sheet { width: 100vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-menu, .site-menu::backdrop { transition: none; }
+  .side-sheet, .side-sheet::backdrop { transition: none; }
+}
+
+/* The page behind stays still while a menu, panel or popup is open */
+body:has(dialog[open]) { overflow: hidden; }
+
+/* Message popup (MessageDialog.tsx) */
+.popup {
+  position: fixed;
+  inset: 0;
+  width: min(100vw - 24px, 520px);
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  border: 0;
+  border-radius: 20px;
+  padding: 0;
+  overflow-y: auto;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 24px 70px rgb(43 43 48 / 0.28);
+}
+.popup[open], .popup[open]::backdrop { animation: media-fade-in 0.25s ease-out; }
+.popup::backdrop { background: rgb(43 43 48 / 0.45); }
+@media (prefers-reduced-motion: reduce) {
+  .popup[open], .popup[open]::backdrop { animation: none; }
 }
 
 /* Text of a blog article, written as Markdown in the workshop */

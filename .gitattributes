@@ -156,3 +156,4 @@ public/*.ico !filter !diff !merge binary
 src/assets/images/about/*.webp !filter !diff !merge binary
 src/assets/images/home/desk-scene-still*.webp !filter !diff !merge binary
 src/components/desk-scene/*.glb binary
+src/assets/images/common/suman-sahu-small.webp !filter !diff !merge binary
