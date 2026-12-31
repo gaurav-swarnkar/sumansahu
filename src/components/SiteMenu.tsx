@@ -7,7 +7,7 @@ import ContactPanel from "./ContactPanel";
 const items = [
   { to: "/", label: "Home" },
   { to: "/projects", label: "Projects", also: "/project/" },
-  { to: "/blog", label: "Blog", also: "/blog/" },
+  // Blog waits for its first article: { to: "/blog", label: "Blog", also: "/blog/" },
   { to: "/about", label: "My Journey" },
 ];
 
