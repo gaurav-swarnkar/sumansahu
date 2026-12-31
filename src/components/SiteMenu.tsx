@@ -7,29 +7,35 @@ import ContactPanel from "./ContactPanel";
 const items = [
   { to: "/", label: "Home" },
   { to: "/projects", label: "Projects", also: "/project/" },
-  // Blog waits for its first article: { to: "/blog", label: "Blog", also: "/blog/" },
+  { to: "/blog", label: "Blog", also: "/blog/" },
   { to: "/about", label: "My Journey" },
 ];
 
 /**
- * Hamburger button that opens the site menu: a sheet from the right on desktop, the
- * whole screen on phones. The page decides where the button sits (className).
+ * Hamburger button that opens the site menu, a small card in the corner where the button
+ * is. The page decides where the button sits (className).
  */
 export default function SiteMenu({ className = "" }: { className?: string }) {
   const { pathname } = useLocation();
+  const button = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   const close = () => dialog.current?.close();
   const open = () => {
-    dialog.current?.showModal();
+    // The card opens around the button, so its close button lands on the same spot
+    const spot = button.current!.getBoundingClientRect();
+    dialog.current!.style.top = `${Math.max(8, spot.top - 8)}px`;
+    dialog.current!.style.right = `${Math.max(8, document.documentElement.clientWidth - spot.right - 8)}px`;
+    dialog.current!.showModal();
     setIsOpen(true);
   };
 
   return (
     <>
       <button
+        ref={button}
         type="button"
         onClick={open}
         aria-label="Open menu"
@@ -49,50 +55,46 @@ export default function SiteMenu({ className = "" }: { className?: string }) {
             aria-label="Menu"
             onClose={() => setIsOpen(false)}
             onClick={(e) => e.target === e.currentTarget && close()}
-            className="side-sheet"
+            className="menu-card"
           >
-            <div className="flex min-h-full flex-col px-6 pb-[clamp(16px,5vh,40px)] pt-[clamp(12px,3vh,32px)] sm:px-12">
-              <div className="flex items-center justify-between">
-                <p className="text-[17px] font-semibold tracking-tight">Suman Sahu</p>
-                <button type="button" onClick={close} aria-label="Close menu" className="-mr-1 flex size-11 items-center justify-center rounded-full bg-cream text-brand transition-colors hover:bg-brand hover:text-white">
-                  <svg viewBox="0 0 16 16" className="size-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                    <path d="M3 3l10 10M13 3L3 13" />
-                  </svg>
-                </button>
-              </div>
-
-              <nav aria-label="Main" className="my-auto py-[clamp(8px,3vh,32px)]">
-                <ul className="flex flex-col gap-[clamp(0px,1.4vh,12px)]">
-                  {items.map((item) => {
-                    const isCurrent = pathname === item.to || (!!item.also && pathname.startsWith(item.also));
-                    return (
-                      <li key={item.to}>
-                        <Link
-                          to={item.to}
-                          onClick={close}
-                          aria-current={isCurrent ? "page" : undefined}
-                          className={`inline-flex min-h-11 items-center gap-4 py-1.5 text-[clamp(25px,min(10vw,7vh),48px)] font-semibold leading-tight tracking-[-0.025em] transition-colors hover:text-brand ${isCurrent ? "text-brand" : "text-ink"}`}
-                        >
-                          {item.label}
-                          {isCurrent && <span aria-hidden="true" className="size-2.5 rounded-full bg-brand" />}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-
-              <button
-                type="button"
-                onClick={() => {
-                  close();
-                  setIsContactOpen(true);
-                }}
-                className="self-start rounded-full bg-brand px-6 py-3.5 text-base font-semibold leading-none text-white transition-colors hover:bg-brand-600"
-              >
-                Let's connect
+            <div className="flex items-center justify-between pl-3">
+              <p className="text-sm font-medium text-muted">Menu</p>
+              <button type="button" onClick={close} aria-label="Close menu" className="relative flex size-10 items-center justify-center rounded-full text-ink transition-colors after:absolute after:-inset-1 hover:bg-cream hover:text-brand">
+                <svg viewBox="0 0 16 16" className="size-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M3 3l10 10M13 3L3 13" />
+                </svg>
               </button>
             </div>
+            <nav aria-label="Main">
+              <ul>
+                {items.map((item) => {
+                  const isCurrent = pathname === item.to || (!!item.also && pathname.startsWith(item.also));
+                  return (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        onClick={close}
+                        aria-current={isCurrent ? "page" : undefined}
+                        className={`flex min-h-11 items-center rounded-xl px-3 text-base font-medium transition-colors hover:bg-cream/70 hover:text-brand ${isCurrent ? "text-brand" : "text-ink"}`}
+                      >
+                        {item.label}
+                        {isCurrent && <span aria-hidden="true" className="ml-auto size-1.5 rounded-full bg-brand" />}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <button
+              type="button"
+              onClick={() => {
+                close();
+                setIsContactOpen(true);
+              }}
+              className="mt-2 flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-3 text-base font-medium text-white transition-colors hover:bg-brand-600"
+            >
+              Let's connect
+            </button>
           </dialog>
           <ContactPanel open={isContactOpen} onClose={() => setIsContactOpen(false)} />
         </>,

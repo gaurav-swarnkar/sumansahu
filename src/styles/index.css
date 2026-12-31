@@ -374,7 +374,32 @@ body {
   .media-skeleton, .media-ready { animation: none; }
 }
 
-/* Site menu and contact panel (SiteMenu.tsx, ContactPanel.tsx): slide in from the right */
+/* Site menu (SiteMenu.tsx): a small card in the corner. Its place is set when it opens */
+.menu-card {
+  position: fixed;
+  inset: 8px 8px auto auto;
+  width: 232px;
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  border: 0;
+  border-radius: 20px;
+  padding: 8px;
+  overflow-y: auto;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 16px 48px rgb(43 43 48 / 0.2);
+  transform-origin: calc(100% - 28px) 28px;
+}
+.menu-card[open] { animation: menu-card-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.menu-card::backdrop { background: rgb(43 43 48 / 0.12); }
+@keyframes menu-card-in {
+  from { opacity: 0; transform: scale(0.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-card[open] { animation: none; }
+}
+
+/* Contact panel (ContactPanel.tsx): slides in from the right */
 .side-sheet {
   position: fixed;
   inset: 0 0 0 auto;
