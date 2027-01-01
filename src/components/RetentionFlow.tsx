@@ -131,7 +131,7 @@ export default function RetentionFlow() {
           ))}
 
           {/* Target marker on the Day-7 still-learning node */}
-          <line x1={X1 - 30} x2={X1 + 30} y1={TOP + TARGET * S} y2={TOP + TARGET * S} stroke="#2b2b30" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="4 3" />
+          <line x1={X1 - 30} x2={X1 + 30} y1={TOP + TARGET * S} y2={TOP + TARGET * S} stroke="#2e1f1b" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="4 3" />
           <text x={X1 - 36} y={TOP + TARGET * S + 4} textAnchor="end" className="fill-ink/70 text-[13px] font-semibold" style={halo}>Target {TARGET}</text>
 
           {/* Labels (ink text, colour carried by the swatch) */}

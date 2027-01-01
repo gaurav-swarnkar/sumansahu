@@ -99,7 +99,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
     const Presentation = caseStudies[project.id];
     return (
       <>
-        {mobileNav && <div className={`px-4 py-3 lg:hidden ${project.id === "truck-fill" ? "bg-lt-ink" : "bg-brand-700"}`}>{mobileNav}</div>}
+        {mobileNav && <div className={`px-4 py-3 lg:hidden ${project.id === "truck-fill" ? "bg-lt-ink" : "banner-colors bg-brand-700"}`}>{mobileNav}</div>}
         {stickyTabs && <div className="sticky top-0 z-30 lg:hidden">{stickyTabs}</div>}
         <Presentation />
       </>
@@ -111,7 +111,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=pan_tool_alt" />
       {/* ===== TOP BANNER ===== */}
       <div
-        className={`relative w-full overflow-hidden ${project?.panel ?? "bg-brand"}`}
+        className={`banner-colors relative w-full overflow-hidden ${project?.panel ?? "bg-brand"}`}
         style={{ backgroundImage: project ? projectBackgrounds[project.id] : undefined }}
       >
         {/* soft glow behind the graphic */}
@@ -137,7 +137,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 ref={(el) => {
                   if (el?.complete && el.naturalWidth > 0 && !bannerLoaded) setBannerLoaded(true);
                 }}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_20px_40px_rgba(43,43,48,0.35)] ${bannerLoaded ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 drop-shadow-[0_20px_40px_rgba(46,31,27,0.35)] ${bannerLoaded ? "opacity-100" : "opacity-0"}`}
               />
             </div>
           </div>
@@ -413,10 +413,10 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
 
             {/* Right Main Content Area */}
             <div className="flex-1 overflow-auto relative transition-all duration-300" style={{
-              backgroundColor: backgroundTheme === "light" ? '#fdf0ea' : '#2b2b30',
+              backgroundColor: backgroundTheme === "light" ? '#f5eeea' : '#2e1f1b',
               backgroundImage: backgroundTheme === "light" 
                 ? `radial-gradient(circle, #d4d4d8 0.5px, transparent 0.5px)`
-                : `radial-gradient(circle, #66666b 0.5px, transparent 0.5px)`,
+                : `radial-gradient(circle, #77655d 0.5px, transparent 0.5px)`,
               backgroundSize: '20px 20px',
               backgroundPosition: '0 0'
             }}>
@@ -425,7 +425,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 className="w-full h-full flex items-center justify-center transition-colors duration-300"
                 style={{
                   padding: '16px',
-                  backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#2b2b30'
+                  backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#2e1f1b'
                 }}
               >
                 <iframe
@@ -437,7 +437,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                     border: 'none',
                     transition: 'width 0.3s ease',
                     borderRadius: '8px',
-                    backgroundColor: backgroundTheme === "light" ? '#fff6f1' : '#2b2b30'
+                    backgroundColor: backgroundTheme === "light" ? '#faf6f3' : '#2e1f1b'
                   }}
                   className="h-full"
                 />
@@ -470,7 +470,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
             className="flex-1 w-full h-full flex items-center justify-center transition-colors duration-300"
             style={{
               padding: '16px',
-              backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#2b2b30'
+              backgroundColor: backgroundTheme === "light" ? '#d6d6d6' : '#2e1f1b'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -483,7 +483,7 @@ export default function ProjectDetailFullContent({ projectId, project, mobileNav
                 border: 'none',
                 transition: 'width 0.3s ease',
                 borderRadius: '8px',
-                backgroundColor: backgroundTheme === "light" ? '#fff6f1' : '#2b2b30'
+                backgroundColor: backgroundTheme === "light" ? '#faf6f3' : '#2e1f1b'
               }}
             />
           </div>

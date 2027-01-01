@@ -97,7 +97,7 @@ export default function PrototypeShowcase({ tabs, title = "Interactive prototype
             role="dialog"
             aria-modal="true"
             aria-label={`${title} — full screen`}
-            className="fixed inset-0 z-[1000] flex flex-col items-center bg-[#1f1f23]/90 backdrop-blur-sm"
+            className="fixed inset-0 z-[1000] flex flex-col items-center bg-[#241713]/90 backdrop-blur-sm"
             onClick={(e) => e.target === e.currentTarget && setFull(false)}
           >
             <div className="flex w-full items-center justify-between gap-3 px-4 py-4 sm:px-6" style={{ maxWidth: fitWidth ? fitWidth + 32 : undefined }}>

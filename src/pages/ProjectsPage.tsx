@@ -232,7 +232,7 @@ export default function ProjectsPage({
         </motion.div>
 
         {/* ---- content panel: mobile, full-bleed section filling the rest of the screen ---- */}
-        <motion.div variants={split.right} className={`relative isolate flex overflow-hidden lg:hidden ${project.panel}`}
+        <motion.div variants={split.right} className={`banner-colors relative isolate flex overflow-hidden lg:hidden ${project.panel}`}
           style={{ backgroundImage: projectBackgrounds[project.id] }}
         >
           {/* soft glow behind the graphic */}
@@ -314,7 +314,7 @@ export default function ProjectsPage({
         </motion.div>
 
         {/* ---- content panel: desktop ---- */}
-        <motion.div variants={split.right} className="relative isolate hidden overflow-hidden lg:block lg:min-h-screen">
+        <motion.div variants={split.right} className="banner-colors relative isolate hidden overflow-hidden lg:block lg:min-h-screen">
           <AnimatePresence mode="wait">
             <motion.div
               key={active}
@@ -406,7 +406,7 @@ export default function ProjectsPage({
           onClick={() => setIsContactOpen(true)}
           aria-label="Contact"
           title="Contact"
-          className="flex size-10 items-center justify-center rounded-full bg-white text-brand shadow-[0_2px_10px_rgba(43,43,48,0.12)] transition-colors hover:bg-brand hover:text-white"
+          className="flex size-10 items-center justify-center rounded-full bg-white text-brand shadow-[0_2px_10px_rgba(46,31,27,0.12)] transition-colors hover:bg-brand hover:text-white"
         >
           <FontAwesomeIcon icon={faComment} />
         </button>

@@ -41,7 +41,7 @@ export default function SiteMenu({ className = "" }: { className?: string }) {
         aria-label="Open menu"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className={`group pointer-events-auto relative flex size-10 shrink-0 flex-col items-center justify-center gap-[6px] rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(43,43,48,0.12)] transition-colors duration-300 after:absolute after:-inset-1 hover:bg-brand hover:text-white ${className}`}
+        className={`group pointer-events-auto relative flex size-10 shrink-0 flex-col items-center justify-center gap-[6px] rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(46,31,27,0.12)] transition-colors duration-300 after:absolute after:-inset-1 hover:bg-brand hover:text-white ${className}`}
       >
         <span aria-hidden="true" className="h-[2px] w-[18px] rounded-full bg-current" />
         <span aria-hidden="true" className="h-[2px] w-[18px] origin-right rounded-full bg-current transition-transform duration-300 group-hover:scale-x-60" />

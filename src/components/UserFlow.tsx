@@ -123,7 +123,7 @@ const NODE_W = 140, COL = 168, PAD = 10, TOP = 64;
 const ROW_Y = [TOP + 44, TOP + 168, TOP + 292, TOP + 372]; // row centres; row 3 is the loop lane
 const H: Record<Kind, number> = { start: 52, end: 52, screen: 72, action: 72, system: 72, decision: 60, drop: 60 };
 const cx = (c: number) => PAD + c * COL + NODE_W / 2;
-const BRAND = "#b93a36", LINE = "#cfc8c5", MUTED = "#66666b";
+const BRAND = "#5e4b43", LINE = "#cfc8c5", MUTED = "#77655d";
 
 type Pt = [number, number];
 function roundedPath(pts: Pt[], r = 10) {
@@ -232,7 +232,7 @@ export default function UserFlow() {
             {F.phases.map((p, i) => {
               const left = cx(p.from) - NODE_W / 2 - 8, width = (p.to - p.from) * COL + NODE_W + 16;
               return (
-                <div key={p.name} className={`absolute top-0 bottom-0 rounded-2xl ${i % 2 === 0 ? "bg-[#fff6f1]" : ""}`} style={{ left, width }}>
+                <div key={p.name} className={`absolute top-0 bottom-0 rounded-2xl ${i % 2 === 0 ? "bg-[#faf6f3]" : ""}`} style={{ left, width }}>
                   <p className="px-3 pt-3 text-[11px] font-medium uppercase tracking-wide text-muted">
                     <span className="mr-1.5 font-semibold text-brand">{String(i + 1).padStart(2, "0")}</span>{p.name}
                   </p>

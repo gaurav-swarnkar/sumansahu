@@ -40,7 +40,7 @@ function Cover() {
   // hold the opening animation until the loader has gone
   const ready = usePageReady();
   return (
-    <Slide id="overview" label="Overview" className="text-white">
+    <Slide id="overview" label="Overview" className="banner-colors text-white">
       <div aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: projectBackgrounds["study-planner"] }} />
       <div className={`relative flex flex-col pb-10 pt-10 lg:min-h-[calc(810*var(--y))] lg:py-[calc(76*var(--y))] ${gutter}`}>
         <p className="lt-label">Personalized AI Study Planner</p>
@@ -345,7 +345,7 @@ function Solution({ solution, tinted }: { solution: (typeof solutions)[number]; 
           </div>
         </Reveal>
         <Reveal delay={0.1} className="flex items-center">
-          <div className="relative mx-auto aspect-[2160/1536] w-full overflow-hidden rounded-xl shadow-[0_24px_60px_-24px_rgba(43,43,48,0.35)] ring-1 ring-ink/10 lg:w-[min(100%,calc(900*var(--u)))]">
+          <div className="relative mx-auto aspect-[2160/1536] w-full overflow-hidden rounded-xl shadow-[0_24px_60px_-24px_rgba(46,31,27,0.35)] ring-1 ring-ink/10 lg:w-[min(100%,calc(900*var(--u)))]">
             <AnimatePresence initial={false}>
               <motion.img
                 key={screen.src}

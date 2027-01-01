@@ -53,14 +53,14 @@ import imgRestaurantHall from "../../assets/images/projects/recipe-stock/restaur
 /* ================================================================== */
 
 const C = {
-  brand: "#b93a36",
-  brand800: "#3d3d44",
-  brand900: "#2b2b30",
-  taupe: "#6f6f75",
+  brand: "#5e4b43",
+  brand800: "#473831",
+  brand900: "#2e1f1b",
+  taupe: "#77655d",
   taupeLight: "#bcb2ae",
-  cream: "#fbe9e1",
-  ink: "#2b2b30",
-  muted: "#66666b",
+  cream: "#efe6e0",
+  ink: "#2e1f1b",
+  muted: "#77655d",
   paper: "#fffaf7",
   tomato: "#c23f3c",
   saffron: "#e0a04a",
@@ -127,7 +127,7 @@ function Leader({ label, value, strong = false, muted = false }: { label: ReactN
 function Sticky({ children, tone = "yellow", rotate = 0 }: { children: ReactNode; tone?: "yellow" | "lilac" | "mint" | "peach"; rotate?: number }) {
   const tones = { yellow: "bg-[#fdebcf]", lilac: "bg-[#fae1dd]", mint: "bg-[#ece4e0]", peach: "bg-[#f8dcd7]" };
   return (
-    <div className={`${tones[tone]} p-4 text-sm leading-snug text-ink shadow-[0_6px_14px_rgba(43,43,48,0.12)]`} style={{ transform: `rotate(${rotate}deg)` }}>
+    <div className={`${tones[tone]} p-4 text-sm leading-snug text-ink shadow-[0_6px_14px_rgba(46,31,27,0.12)]`} style={{ transform: `rotate(${rotate}deg)` }}>
       {children}
     </div>
   );
@@ -300,7 +300,7 @@ function CoreOutcomes() {
   return (
     <div className="grid gap-6 md:grid-cols-3">
       {coreOutcomes.map((o, i) => (
-        <figure key={o.title} className="bg-white p-3 pb-5 shadow-[0_8px_20px_rgba(43,43,48,0.1)]" style={{ transform: `rotate(${[-1.2, 0.8, -0.6][i]}deg)` }}>
+        <figure key={o.title} className="bg-white p-3 pb-5 shadow-[0_8px_20px_rgba(46,31,27,0.1)]" style={{ transform: `rotate(${[-1.2, 0.8, -0.6][i]}deg)` }}>
           {o.image ? (
             <img src={o.image} alt={o.imageAlt ?? o.title} className="aspect-[4/3] w-full object-cover" />
           ) : (
@@ -354,9 +354,9 @@ function FollowTheMoney() {
 
 const leakCauses = [
   { label: "Over-portioning", pct: 38, color: C.brand800 },
-  { label: "Spoilage & wastage", pct: 27, color: C.brand },
-  { label: "Data & counting errors", pct: 12, color: C.taupe },
-  { label: "Unrecorded staff meals", pct: 15, color: C.taupeLight },
+  { label: "Spoilage & wastage", pct: 27, color: "#8f7466" },
+  { label: "Data & counting errors", pct: 12, color: "#bda192" },
+  { label: "Unrecorded staff meals", pct: 15, color: "#dccdc4" },
   { label: "Missing / theft", pct: 8, color: "#e0a04a" },
 ];
 
@@ -1367,7 +1367,7 @@ function ChatQuotes() {
     { id: "imran", text: "It wrote the recipe for me, I just fixed the grams. Weekend portions I'll fix.", time: "9:10 am" },
   ];
   return (
-    <div className="mx-auto max-w-md rounded-2xl bg-[#fbe9e1] p-4 shadow-inner">
+    <div className="mx-auto max-w-md rounded-2xl bg-[#efe6e0] p-4 shadow-inner">
       <p className="mb-3 text-center text-[10px] text-ink/65">Outlet ops group · pilot week 6</p>
       <div className="space-y-3">
         {msgs.map((m, i) => (
@@ -1623,7 +1623,7 @@ export default function RecipeStockCaseStudy() {
               { t: "Paper isn't an edge case.", d: "For a third of outlets, paper bills were the business. Designing them in widened the market." },
             ].map((l, i) => (
               <li key={l.t} className="grid gap-2 md:grid-cols-[60px_1fr]">
-                <span className="text-4xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_#b93a36]">{i + 1}</span>
+                <span className="text-4xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_#5e4b43]">{i + 1}</span>
                 <div>
                   <p className="text-xl font-bold text-ink">{l.t}</p>
                   <p className="mt-1 text-ink/70">{l.d}</p>

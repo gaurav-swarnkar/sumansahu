@@ -12,7 +12,7 @@ import { useState } from "react";
 
 type Hub = "drop" | "balanced" | "long";
 const C: Record<Hub, string> = { drop: "#c23f3c", balanced: "#b06f1c", long: "#4f7a5a" };
-const SHARED_ALL = "#b93a36";
+const SHARED_ALL = "#5e4b43";
 const W = 1200, H = 800, Y0 = 55; // visible canvas: y from Y0 to Y0 + H
 
 const HUBS: { id: Hub; x: number; y: number; title: string[]; sub: string }[] = [

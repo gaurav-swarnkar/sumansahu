@@ -27,15 +27,6 @@ export default function HeroScene({ className = "" }: { className?: string }) {
   const scene = useRef<DeskScene | null>(null);
   const [ready, setReady] = useState(false);
 
-  // Preview builds only: draw the scene again when another palette is picked
-  const [palette, setPalette] = useState(0);
-  useEffect(() => {
-    if (!import.meta.env.VITE_PALETTE_PICKER) return;
-    const redraw = () => setPalette((n) => n + 1);
-    window.addEventListener("palette-change", redraw);
-    return () => window.removeEventListener("palette-change", redraw);
-  }, []);
-
   useEffect(() => {
     const container = box.current;
     if (!container) return;
@@ -60,7 +51,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       scene.current?.();
       scene.current = null;
     };
-  }, [palette]);
+  }, []);
 
   return (
     <div className={`relative ${className}`}>

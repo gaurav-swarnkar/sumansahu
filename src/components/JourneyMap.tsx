@@ -49,7 +49,7 @@ const MOOD_H = 170; // experience row height (px)
 const yFor = (mood: number) => 34 + (1 - mood / 4) * (MOOD_H - 80); // y of the curve (face centre) for a mood
 const COL_W = 196, GAP = 8, SPAN_W = 6 * COL_W + 5 * GAP; // fixed block widths; the map scrolls sideways
 const cx = (i: number) => i * (COL_W + GAP) + COL_W / 2; // stage centre, px from the left of the experience block
-const TONE = { new: "#b93a36", old: "#66666b" }; // theme: brand, muted
+const TONE = { new: "#5e4b43", old: "#a8978e" }; // theme: brand, and a light walnut
 
 // Smooth path through stage centres (px)
 function curve(moods: number[]) {
@@ -85,7 +85,7 @@ export default function JourneyMap() {
   const other = JOURNEYS[tab === "new" ? "old" : "new"];
   const color = TONE[tab];
 
-  const label = "sticky left-0 z-10 bg-white py-2 pr-3 text-[11px] font-medium uppercase tracking-wide text-muted shadow-[-24px_0_0_0_#fff,0_8px_0_0_#fff,-24px_8px_0_0_#fff,10px_0_12px_-10px_rgba(43,43,48,0.12)]";
+  const label = "sticky left-0 z-10 bg-white py-2 pr-3 text-[11px] font-medium uppercase tracking-wide text-muted shadow-[-24px_0_0_0_#fff,0_8px_0_0_#fff,-24px_8px_0_0_#fff,10px_0_12px_-10px_rgba(46,31,27,0.12)]";
   const block = "h-full rounded-xl bg-canvas px-4 py-3.5 text-[13px] leading-relaxed text-ink-soft";
   const row = (name: string, children: ReactNode) => (
     <>
@@ -106,7 +106,7 @@ export default function JourneyMap() {
           ))}
         </div>
         <label className="inline-flex cursor-pointer select-none items-center gap-2 text-sm text-ink-soft">
-          <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 cursor-pointer accent-[#b93a36]" />
+          <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 cursor-pointer accent-[#5e4b43]" />
           Compare with the {other.label.toLowerCase()}
         </label>
       </div>

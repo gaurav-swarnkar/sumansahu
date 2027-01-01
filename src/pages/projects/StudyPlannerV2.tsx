@@ -101,100 +101,100 @@ function SwotDiagram() {
     <div className="w-full">
       <svg viewBox="0 0 900 500" className="w-full h-auto">
         {/* Background quadrants */}
-        <rect x="10" y="10" width="430" height="230" rx="20" fill="#fff6f1" />
-        <rect x="460" y="10" width="430" height="230" rx="20" fill="#fff6f1" />
-        <rect x="10" y="260" width="430" height="230" rx="20" fill="#fff6f1" />
-        <rect x="460" y="260" width="430" height="230" rx="20" fill="#fff6f1" />
+        <rect x="10" y="10" width="430" height="230" rx="20" fill="#faf6f3" />
+        <rect x="460" y="10" width="430" height="230" rx="20" fill="#faf6f3" />
+        <rect x="10" y="260" width="430" height="230" rx="20" fill="#faf6f3" />
+        <rect x="460" y="260" width="430" height="230" rx="20" fill="#faf6f3" />
         
         {/* Quadrant Headers */}
         <g>
-          <text x="70" y="40" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="General Sans">STRENGTHS</text>
+          <text x="70" y="40" fontSize="18" fontWeight="bold" fill="#2e1f1b" fontFamily="General Sans">STRENGTHS</text>
         </g>
         
         <g>
-          <text x="680" y="40" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="General Sans">WEAKNESSES</text>
+          <text x="680" y="40" fontSize="18" fontWeight="bold" fill="#2e1f1b" fontFamily="General Sans">WEAKNESSES</text>
         </g>
         
         <g>
-          <text x="70" y="470" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="General Sans">OPPORTUNITIES</text>
+          <text x="70" y="470" fontSize="18" fontWeight="bold" fill="#2e1f1b" fontFamily="General Sans">OPPORTUNITIES</text>
         </g>
         
         <g>
-          <text x="680" y="470" fontSize="18" fontWeight="bold" fill="#2b2b30" fontFamily="General Sans">THREATS</text>
+          <text x="680" y="470" fontSize="18" fontWeight="bold" fill="#2e1f1b" fontFamily="General Sans">THREATS</text>
         </g>
         
         {/* Center Circle - Purple with white text */}
-        <circle cx="450" cy="250" r="60" fill="#b93a36" stroke="none" />
+        <circle cx="450" cy="250" r="60" fill="#5e4b43" stroke="none" />
         <text x="450" y="245" fontSize="20" fontWeight="bold" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">SWOT</text>
         <text x="450" y="265" fontSize="13" fontWeight="600" fill="white" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">Analysis</text>
         
         {/* STRENGTHS - Stroke Circles (Top Left) - Should Have 7-10 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(7, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="220" cy="120" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="220" y="120" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">7</text>
+          <circle cx="220" cy="120" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="220" y="120" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">7</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(8, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="340" cy="100" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="340" y="100" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">8</text>
+          <circle cx="340" cy="100" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="340" y="100" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">8</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(9, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="180" cy="200" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="180" y="200" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">9</text>
+          <circle cx="180" cy="200" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="180" y="200" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">9</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(10, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="310" cy="185" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="310" y="185" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">10</text>
+          <circle cx="310" cy="185" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="310" y="185" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">10</text>
         </g>
         
         {/* WEAKNESSES - Stroke Circles (Top Right) - Must Have 1-4 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(1, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="680" cy="120" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="680" y="120" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">1</text>
+          <circle cx="680" cy="120" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="680" y="120" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">1</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(2, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="560" cy="100" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="560" y="100" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">2</text>
+          <circle cx="560" cy="100" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="560" y="100" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">2</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(3, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="720" cy="200" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="720" y="200" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">3</text>
+          <circle cx="720" cy="200" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="720" y="200" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">3</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(4, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="590" cy="185" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="590" y="185" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">4</text>
+          <circle cx="590" cy="185" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="590" y="185" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">4</text>
         </g>
         
         {/* OPPORTUNITIES - Stroke Circles (Bottom Left) - Should Have 11-13 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(11, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="220" cy="380" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="220" y="380" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">11</text>
+          <circle cx="220" cy="380" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="220" y="380" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">11</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(12, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="340" cy="400" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="340" y="400" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">12</text>
+          <circle cx="340" cy="400" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="340" y="400" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">12</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(13, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="180" cy="300" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="180" y="300" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">13</text>
+          <circle cx="180" cy="300" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="180" y="300" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">13</text>
         </g>
         
         {/* THREATS - Stroke Circles (Bottom Right) - Must Have 5-6 */}
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(5, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="680" cy="380" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="680" y="380" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">5</text>
+          <circle cx="680" cy="380" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="680" y="380" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">5</text>
         </g>
         
         <g style={{cursor: 'pointer'}} onMouseEnter={(e) => handleBubbleHover(6, e)} onMouseLeave={() => setHoveredBubble(null)}>
-          <circle cx="560" cy="400" r="20" fill="none" stroke="#b93a36" strokeWidth="2" />
-          <text x="560" y="400" fontSize="14" fontWeight="normal" fill="#b93a36" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">6</text>
+          <circle cx="560" cy="400" r="20" fill="none" stroke="#5e4b43" strokeWidth="2" />
+          <text x="560" y="400" fontSize="14" fontWeight="normal" fill="#5e4b43" textAnchor="middle" dominantBaseline="middle" fontFamily="General Sans">6</text>
         </g>
       </svg>
       
@@ -719,7 +719,7 @@ export default function StudyPlanner() {
                           y1={300 - (val / 100) * 240 - 20}
                           x2="950"
                           y2={300 - (val / 100) * 240 - 20}
-                          stroke="rgba(43,43,48, 0.1)"
+                          stroke="rgba(46,31,27, 0.1)"
                           strokeWidth="1"
                         />
                       ))}
@@ -731,7 +731,7 @@ export default function StudyPlanner() {
                           x="50"
                           y={300 - (val / 100) * 240 - 15}
                           fontSize="11"
-                          fill="rgba(43,43,48, 0.6)"
+                          fill="rgba(46,31,27, 0.6)"
                           textAnchor="end"
                         >
                           {(val / 100) * 2100}
@@ -762,7 +762,7 @@ export default function StudyPlanner() {
                               y={yPos}
                               width="50"
                               height={barHeight}
-                              fill="#b93a36"
+                              fill="#5e4b43"
                               rx="4"
                               opacity="0.9"
                             />
@@ -770,7 +770,7 @@ export default function StudyPlanner() {
                               x={data.x}
                               y="295"
                               fontSize="12"
-                              fill="rgba(43,43,48, 0.6)"
+                              fill="rgba(46,31,27, 0.6)"
                               textAnchor="middle"
                             >
                               {data.month}
@@ -802,7 +802,7 @@ export default function StudyPlanner() {
                           y1={360 - (val / 40) * 280}
                           x2="920"
                           y2={360 - (val / 40) * 280}
-                          stroke="rgba(43,43,48, 0.08)"
+                          stroke="rgba(46,31,27, 0.08)"
                           strokeWidth="1"
                         />
                       ))}
@@ -814,7 +814,7 @@ export default function StudyPlanner() {
                           x="70"
                           y={365 - (val / 40) * 280}
                           fontSize="11"
-                          fill="rgba(43,43,48, 0.5)"
+                          fill="rgba(46,31,27, 0.5)"
                           textAnchor="end"
                           dominantBaseline="middle"
                         >
@@ -828,7 +828,7 @@ export default function StudyPlanner() {
                       <path
                         d="M 90,297 Q 130,290 170,283 Q 210,290 250,290 Q 290,297 330,304 Q 370,290 410,276 Q 450,283 490,290"
                         fill="none"
-                        stroke="rgba(43,43,48, 0.4)"
+                        stroke="rgba(46,31,27, 0.4)"
                         strokeWidth="3"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -838,7 +838,7 @@ export default function StudyPlanner() {
                       <path
                         d="M 490,290 Q 530,269 570,248 Q 610,230 650,213 Q 690,220 730,227 Q 770,199 810,171 Q 850,153 890,136 Q 930,118 970,101"
                         fill="none"
-                        stroke="#b93a36"
+                        stroke="#5e4b43"
                         strokeWidth="3"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -864,7 +864,7 @@ export default function StudyPlanner() {
                           cx={point.x}
                           cy={point.y}
                           r="4"
-                          fill="#b93a36"
+                          fill="#5e4b43"
                           stroke="white"
                           strokeWidth="2"
                         />
@@ -890,7 +890,7 @@ export default function StudyPlanner() {
                           x={point.x}
                           y="385"
                           fontSize="11"
-                          fill="rgba(43,43,48, 0.6)"
+                          fill="rgba(46,31,27, 0.6)"
                           textAnchor="middle"
                         >
                           {point.label}
@@ -898,10 +898,10 @@ export default function StudyPlanner() {
                       ))}
                       
                       {/* ANNOTATION: May - AI Study Planner Launched */}
-                      <line x1="570" y1="248" x2="570" y2="150" stroke="rgba(185,58,54, 0.3)" strokeWidth="1" strokeDasharray="3,3" />
-                      <rect x="495" y="115" width="150" height="33" fill="#b93a36" rx="4" opacity="0.15" />
-                      <text x="570" y="130" fontSize="12" fontWeight="600" fill="#b93a36" textAnchor="middle">AI Study Planner</text>
-                      <text x="570" y="143" fontSize="11" fontWeight="500" fill="#b93a36" textAnchor="middle">launched</text>
+                      <line x1="570" y1="248" x2="570" y2="150" stroke="rgba(94,75,67, 0.3)" strokeWidth="1" strokeDasharray="3,3" />
+                      <rect x="495" y="115" width="150" height="33" fill="#5e4b43" rx="4" opacity="0.15" />
+                      <text x="570" y="130" fontSize="12" fontWeight="600" fill="#5e4b43" textAnchor="middle">AI Study Planner</text>
+                      <text x="570" y="143" fontSize="11" fontWeight="500" fill="#5e4b43" textAnchor="middle">launched</text>
                     </svg>
                     </div>
                     
