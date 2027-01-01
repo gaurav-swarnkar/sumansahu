@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import type { DeskScene } from "./desk-scene/desk-scene";
+import type { DeskScene, SceneTones } from "./desk-scene/desk-scene";
 import stillImage from "../assets/images/home/desk-scene-still-light.webp";
 
 const ALT = "3D scene of Suman working at a desk beside a planning board, with a potted plant and a dog wagging its tail";
 
 const ACTION =
   "sr-only focus-visible:not-sr-only focus-visible:pointer-events-auto focus-visible:rounded-full focus-visible:bg-brand focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:text-white";
+
+/** Scene colours from the page palette: --scene-accent, --scene-note, --scene-blouse, --scene-dark. */
+function sceneTones(element: HTMLElement): SceneTones | undefined {
+  const styles = getComputedStyle(element);
+  const read = (name: string) => styles.getPropertyValue(`--scene-${name}`).trim();
+  const tones = { accent: read("accent"), note: read("note"), blouse: read("blouse"), dark: read("dark") };
+  return Object.values(tones).every(Boolean) ? tones : undefined;
+}
 
 /**
  * Home page picture: a looping 3D scene drawn live in the browser with three.js.
@@ -19,6 +27,15 @@ export default function HeroScene({ className = "" }: { className?: string }) {
   const scene = useRef<DeskScene | null>(null);
   const [ready, setReady] = useState(false);
 
+  // Preview builds only: draw the scene again when another palette is picked
+  const [palette, setPalette] = useState(0);
+  useEffect(() => {
+    if (!import.meta.env.VITE_PALETTE_PICKER) return;
+    const redraw = () => setPalette((n) => n + 1);
+    window.addEventListener("palette-change", redraw);
+    return () => window.removeEventListener("palette-change", redraw);
+  }, []);
+
   useEffect(() => {
     const container = box.current;
     if (!container) return;
@@ -31,7 +48,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       started = true;
       import("./desk-scene/desk-scene")
         .then(({ mountDeskScene }) => {
-          if (!gone) scene.current = mountDeskScene(container, { theme: "light", onReady: () => setReady(true), onError: () => setReady(false) });
+          if (!gone) scene.current = mountDeskScene(container, { theme: "light", tones: sceneTones(container), onReady: () => setReady(true), onError: () => setReady(false) });
         })
         .catch(() => setReady(false));
     });
@@ -43,7 +60,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       scene.current?.();
       scene.current = null;
     };
-  }, []);
+  }, [palette]);
 
   return (
     <div className={`relative ${className}`}>

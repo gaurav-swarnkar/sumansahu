@@ -50,8 +50,8 @@ function ConnectPill({ onClick }: { onClick: () => void }) {
 
 function Headline({ className = "" }: { className?: string }) {
   return (
-    <h1 className={`font-normal text-ink ${className}`}>
-      Designing Intelligent <span className="block font-bold">Product Experiences</span>
+    <h1 className={`font-normal text-title ${className}`}>
+      Designing Intelligent <span className="block font-bold text-title-strong">Product Experiences</span>
     </h1>
   );
 }

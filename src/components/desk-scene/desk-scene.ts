@@ -8,9 +8,22 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import modelUrl from './desk-scene.glb?url';
 import { createReactions, type Reactions } from './desk-scene-reactions';
 
+/** CSS colours for the parts of the scene that match the page. */
+export interface SceneTones {
+  /** Pins, pen, and the picture and bar on the laptop screen. */
+  accent: string;
+  /** The pink sticky note. */
+  note: string;
+  blouse: string;
+  /** Chair, table legs and lamp. */
+  dark: string;
+}
+
 export interface DeskSceneOptions {
   /** The page background the scene sits on. Default: dark. */
   theme?: 'dark' | 'light';
+  /** Bright theme only: colours that follow the page palette. Left out, the scene keeps its own. */
+  tones?: SceneTones;
   /** Called after the first frame is drawn. Hide the fallback image here. */
   onReady?: () => void;
   /** Called if WebGL or the model is unavailable. Keep the fallback image. */
@@ -164,10 +177,10 @@ export function mountDeskScene(container: HTMLElement, options: DeskSceneOptions
         return;
       }
       model = gltf.scene;
-      if (light) toneDownBlues(model);
+      if (light) toneDownBlues(model, options.tones);
       prepareMaterials(model);
       scene.add(model);
-      reactions = createReactions({
+      reactions = createReactions({ scribble: options.tones?.accent ?? "#c23f3c",
         model,
         clip: gltf.animations[0],
         camera,
@@ -255,11 +268,27 @@ const BRIGHT = ([
   [0x8d74d6, 0xef8478], // screen: top bar and picture
 ] as const).map(([from, to]) => [new Color(from), new Color(to)] as const);
 
+/** The model's own colours that the page palette replaces. */
+const toneSwaps = ({ accent, note, blouse, dark }: SceneTones) =>
+  ([
+    [0x8d75d6, accent], // screen: top bar and picture
+    [0xf0586e, accent], // pins
+    [0xe24f4b, accent], // pen
+    [0x8e2a2a, accent],
+    [0xff7fa6, note],
+    [0xdbb9bc, blouse],
+    [0x7549be, dark], // chair
+    [0x6a40b0, dark],
+    [0x5c4086, dark], // table legs, lamp
+    [0x6a49a0, dark],
+  ] as const).map(([from, to]) => [new Color(from), new Color(to)] as const);
+
 /**
  * Bright theme: purples become neutral greys and the jeans become a muted denim.
  * Colours are stored per vertex, so they are changed once, when the model loads.
  */
-function toneDownBlues(root: Group) {
+function toneDownBlues(root: Group, tones?: SceneTones) {
+  const swaps = [...(tones ? toneSwaps(tones) : []), ...BRIGHT];
   const color = new Color();
   const hsl = { h: 0, s: 0, l: 0 };
   const done = new Set<unknown>();
@@ -270,7 +299,7 @@ function toneDownBlues(root: Group) {
     done.add(colors);
     for (let i = 0; i < colors.count; i += 1) {
       color.setRGB(colors.getX(i), colors.getY(i), colors.getZ(i), LinearSRGBColorSpace);
-      const swap = BRIGHT.find(([from]) => Math.abs(from.r - color.r) + Math.abs(from.g - color.g) + Math.abs(from.b - color.b) < 0.012);
+      const swap = swaps.find(([from]) => Math.abs(from.r - color.r) + Math.abs(from.g - color.g) + Math.abs(from.b - color.b) < 0.012);
       if (swap) {
         colors.setXYZ(i, swap[1].r, swap[1].g, swap[1].b);
         continue;

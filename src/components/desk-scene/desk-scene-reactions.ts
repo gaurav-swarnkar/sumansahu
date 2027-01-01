@@ -36,9 +36,9 @@ export interface Reactions {
 }
 
 export function createReactions(options: {
-  model: Group; clip: AnimationClip; camera: Camera; container: HTMLElement; screenRight: Vector3; light: boolean; canAnimate: () => boolean;
+  model: Group; clip: AnimationClip; camera: Camera; container: HTMLElement; screenRight: Vector3; light: boolean; scribble: string; canAnimate: () => boolean;
 }): Reactions {
-  const { model, clip, camera, container, screenRight, light, canAnimate } = options;
+  const { model, clip, camera, container, screenRight, light, scribble, canAnimate } = options;
   model.updateMatrixWorld(true);
 
   // ---- find the parts
@@ -168,7 +168,7 @@ export function createReactions(options: {
     inkPoints.push(new Vector3(1.0838, 1.36 + v, -(0.09 - u)));
   }
   const inkGeometry = new TubeGeometry(new CatmullRomCurve3(inkPoints), 440, 0.0021, 4);
-  const inkMaterial = new MeshBasicMaterial({ color: 0xc23f3c, transparent: true });
+  const inkMaterial = new MeshBasicMaterial({ color: scribble, transparent: true });
   const ink = new Mesh(inkGeometry, inkMaterial);
   ink.visible = false;
   model.add(ink);
