@@ -61,10 +61,10 @@ function PrimaryCta({ label, to, className = "" }: { label: string; to: string; 
   return (
     <Link
       to={to}
-      className={`group flex items-center justify-center gap-4 rounded-full bg-brand font-medium leading-none tracking-tight text-white transition-colors duration-300 hover:bg-brand-600 ${className}`}
+      className={`group flex items-center justify-center gap-2.5 rounded-full bg-brand font-medium leading-none tracking-tight text-white transition-colors duration-300 hover:bg-brand-600 ${className}`}
     >
       {label}
-      <ArrowForward className="size-5 shrink-0 transition-transform duration-300 group-hover:-rotate-45" />
+      <ArrowForward className="size-4 shrink-0 transition-transform duration-300 group-hover:-rotate-45" />
     </Link>
   );
 }
@@ -77,7 +77,7 @@ function TertiaryCta({ label, to, className = "" }: { label: string; to: string;
       className={`group flex items-center justify-center gap-2 font-medium leading-none tracking-tight text-rose underline-offset-8 hover:underline ${className}`}
     >
       {label}
-      <ArrowForward className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+      <ArrowForward className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
     </Link>
   );
 }
@@ -104,10 +104,10 @@ export default function HomePage() {
       {/* DESKTOP: copy on the left, 3D scene on the right */}
       <div className="relative z-10 hidden h-full w-full grid-cols-[1.08fr_1fr] lg:grid">
         <motion.div variants={split.left} className="relative flex flex-col justify-center pl-[74px]">
-          <Headline className="max-w-[900px] text-[clamp(24px,4.5vw,78px)] leading-[1.15] tracking-tight" />
-          <div className="mt-10 flex items-center gap-10">
-            <PrimaryCta label="Project Stories" to="/projects" className="h-16 w-[224px] text-[20px]" />
-            <TertiaryCta label="My Journey" to="/about" className="h-16 text-[20px]" />
+          <Headline className="max-w-[640px] text-[clamp(24px,3.15vw,55px)] leading-[1.15] tracking-tight" />
+          <div className="mt-7 flex items-center gap-7">
+            <PrimaryCta label="Project Stories" to="/projects" className="h-[46px] w-[164px] text-[15px]" />
+            <TertiaryCta label="My Journey" to="/about" className="h-[46px] text-[15px]" />
           </div>
         </motion.div>
 
@@ -122,15 +122,15 @@ export default function HomePage() {
       {/* MOBILE: headline and 3D scene stacked, actions fixed at the bottom */}
       <div className="relative z-10 flex h-full w-full flex-col lg:hidden">
         <motion.div variants={split.left} className="shrink-0 px-4 pb-4 pt-[52px]">
-          <Headline className="mt-[5vh] text-center text-[clamp(28px,9.6vw,48px)] leading-[1.15] tracking-tight" />
+          <Headline className="mt-[5vh] text-center text-[clamp(22px,6.8vw,34px)] leading-[1.15] tracking-tight" />
         </motion.div>
         <motion.div variants={split.right} className="relative flex min-h-0 w-full flex-1 items-center justify-center pb-24">
           <HeroScene className="h-full w-full" />
         </motion.div>
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-ink/10 bg-surface p-4 lg:hidden">
-        <PrimaryCta label="Project Stories" to="/projects" className="h-[52px] flex-1 text-sm" />
-        <TertiaryCta label="My Journey" to="/about" className="h-[52px] flex-1 text-sm" />
+      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-ink/10 bg-surface px-4 py-3 lg:hidden">
+        <PrimaryCta label="Project Stories" to="/projects" className="h-11 flex-1 text-[13px]" />
+        <TertiaryCta label="My Journey" to="/about" className="h-11 flex-1 text-[13px]" />
       </div>
     </section>
   );
