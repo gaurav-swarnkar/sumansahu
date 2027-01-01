@@ -33,7 +33,7 @@ function ConnectPill({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="group pointer-events-auto relative flex h-8 items-center gap-2 rounded-full border border-rose/35 px-3 text-[13px] font-medium leading-none text-ink transition-colors duration-300 after:absolute after:-inset-1.5 hover:border-brand hover:bg-brand hover:text-white"
+      className="group pointer-events-auto relative flex h-8 items-center gap-2 rounded-full border border-rose/35 px-3 text-[13px] font-medium leading-none text-ink lg:h-10 lg:px-4 lg:text-[15px] transition-colors duration-300 after:absolute after:-inset-1.5 hover:border-brand hover:bg-brand hover:text-white"
     >
       <motion.span
         aria-hidden="true"
@@ -41,7 +41,7 @@ function ConnectPill({ onClick }: { onClick: () => void }) {
         animate={still ? undefined : { rotate: [0, -14, 11, -7, 0], scale: [1, 1.18, 1.12, 1.05, 1] }}
         transition={{ duration: 0.9, delay: 2, repeat: Infinity, repeatDelay: 4.5, ease: "easeInOut" }}
       >
-        <FontAwesomeIcon icon={faComment} className="text-[13px]" />
+        <FontAwesomeIcon icon={faComment} className="text-[13px] lg:text-[15px]" />
       </motion.span>
       Let's connect
     </button>
@@ -94,7 +94,7 @@ export default function HomePage() {
         variants={fade}
         className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 pt-5 lg:pl-[74px] lg:pr-16 lg:pt-10"
       >
-        <p className="text-[17px] font-semibold leading-7 tracking-tight text-ink lg:text-[20px]">Suman Sahu</p>
+        <p className="text-[17px] font-semibold leading-7 tracking-tight text-ink lg:text-[22px]">Suman Sahu</p>
         <div className="flex items-center gap-3">
           <ConnectPill onClick={() => setContactOpen(true)} />
           <SiteMenu />
@@ -104,10 +104,10 @@ export default function HomePage() {
       {/* DESKTOP: copy on the left, 3D scene on the right */}
       <div className="relative z-10 hidden h-full w-full grid-cols-[1.08fr_1fr] lg:grid">
         <motion.div variants={split.left} className="relative flex flex-col justify-center pl-[74px]">
-          <Headline className="max-w-[640px] text-[clamp(24px,3.15vw,55px)] leading-[1.15] tracking-tight" />
-          <div className="mt-7 flex items-center gap-7">
-            <PrimaryCta label="Project Stories" to="/projects" className="h-[46px] w-[164px] text-[15px]" />
-            <TertiaryCta label="My Journey" to="/about" className="h-[46px] text-[15px]" />
+          <Headline className="max-w-[820px] text-[clamp(36px,3.55vw,72px)] leading-[1.15] tracking-tight" />
+          <div className="mt-[clamp(28px,2vw,40px)] flex items-center gap-8">
+            <PrimaryCta label="Project Stories" to="/projects" className="h-[clamp(48px,2.9vw,56px)] px-[clamp(22px,1.5vw,28px)] text-[clamp(16px,0.94vw,18px)]" />
+            <TertiaryCta label="My Journey" to="/about" className="h-[clamp(48px,2.9vw,56px)] text-[clamp(16px,0.94vw,18px)]" />
           </div>
         </motion.div>
 
