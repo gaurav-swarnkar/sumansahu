@@ -76,5 +76,5 @@ export default function App() {
     if (isWorkshop) openWorkshop();
   }, [isWorkshop]);
 
-  return <div className="min-h-screen w-full bg-page">{!isWorkshop && <SiteRoutes />}</div>;
+  return <div className="min-h-dvh w-full bg-page">{!isWorkshop && <SiteRoutes />}</div>;
 }

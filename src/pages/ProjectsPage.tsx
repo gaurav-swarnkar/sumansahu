@@ -97,7 +97,7 @@ export default function ProjectsPage({
   };
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-page">
+    <section className="relative min-h-dvh w-full overflow-hidden bg-page">
 
       <div className="relative z-10 mx-auto grid min-h-[100dvh] w-full max-w-[1920px] grid-cols-1 grid-rows-[auto_1fr] lg:min-h-screen lg:grid-rows-1 lg:grid-cols-[minmax(360px,32%)_1fr]">
         {/* ---- sidebar nav ---- */}

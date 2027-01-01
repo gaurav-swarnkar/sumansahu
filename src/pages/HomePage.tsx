@@ -88,7 +88,7 @@ export default function HomePage() {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <section className="relative flex h-screen w-full flex-col overflow-hidden bg-page">
+    <section data-fit-screen className="relative flex h-dvh w-full flex-col overflow-hidden bg-page">
       {/* Top row: the name as a plain wordmark, and the contact button on the same line */}
       <motion.header
         variants={fade}

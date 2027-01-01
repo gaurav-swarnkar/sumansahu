@@ -1,14 +1,9 @@
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@1&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600&family=Geist:wght@400;500&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@1&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  /* Cabinet Grotesk (Fontshare): one variable file with every weight from thin to black */
-  --font-sans: 'Cabinet Grotesk', ui-sans-serif, system-ui, sans-serif;
-  /* It draws lighter than most fonts, so small text needs a little more weight */
-  --font-weight-medium: 570;
-  --font-weight-semibold: 690;
-  --font-weight-bold: 770;
+  /* General Sans (Fontshare): one variable file, weights 200 to 700 */
+  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
 
   /* ---- Portfolio palette: bright ----
    * Warm cream pages (page) with white cards (surface). Dark grey is the text
@@ -94,8 +89,8 @@
   --breakpoint-xs: 375px;
 
   /* LetsTransport case study (tokens from the Figma presentation) */
-  --font-lt-display: 'Funnel Display', var(--font-sans);
-  --font-lt-text: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-lt-display: var(--font-sans);
+  --font-lt-text: var(--font-sans);
   --color-lt-ink: #101820;
   --color-lt-ink-2: #333333;
   --color-lt-muted: #5b6164;
@@ -136,9 +131,9 @@
 .deck-site {
   --font-lt-display: var(--font-sans);
   --font-lt-text: var(--font-sans);
-  --deck-title: 730;
-  --deck-text: 480;
-  --deck-label: 620;
+  --deck-title: 600;
+  --deck-text: 400;
+  --deck-label: 500;
 
   & :is(h1, h2) {
     text-wrap: balance;
@@ -167,6 +162,12 @@ body {
   font-family: var(--font-sans);
   font-weight: 480;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Pages that fit the screen exactly (home): nothing to scroll, also with the phone's address bar showing */
+html:has([data-fit-screen]) {
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 /* Hide scrollbars until scrolling */
@@ -461,14 +462,14 @@ body:has(dialog[open]) { overflow: hidden; }
   & > * + * { margin-top: 1.25em; }
   & h2, & h3 {
     color: var(--color-ink);
-    font-weight: 730;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
   & h2 { margin-top: 2em; font-size: 30px; }
   & h3 { margin-top: 1.8em; font-size: 23px; }
-  & strong { color: var(--color-ink); font-weight: 690; }
+  & strong { color: var(--color-ink); font-weight: 600; }
   & a { color: var(--color-rose); text-decoration: underline; text-underline-offset: 3px; }
   & a:hover { color: var(--color-brand-700); }
   & ul, & ol { padding-left: 1.3em; }

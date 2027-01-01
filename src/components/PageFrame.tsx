@@ -8,7 +8,7 @@ export default function PageFrame({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
   }, []);
   return (
-    <div className="min-h-screen bg-page text-ink">
+    <div className="min-h-dvh bg-page text-ink">
       <header className="flex items-center justify-between px-4 pt-5 lg:pl-[74px] lg:pr-16 lg:pt-10">
         <Link to="/" className="text-[17px] font-semibold leading-7 tracking-tight lg:text-[20px]">
           Suman Sahu
