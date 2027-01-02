@@ -16,11 +16,33 @@
     <!-- Page colour from the very first paint. Same as --color-page in src/styles/index.css -->
     <style>
       html { background: #faf6f3; }
+      /* Opening screen: shows from the first paint, src/lib/intro.ts takes it away */
+      #intro { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(24px, 3vw, 36px);
+        background: #faf6f3; color: #2e1f1b; font: 400 clamp(20px, 5.6vw, 40px)/1.2 "General Sans", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.025em;
+        transition: opacity 0.5s ease, visibility 0.5s; animation: intro-off 0.5s 9s forwards; }
+      #intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      #intro p { display: flex; align-items: center; gap: 0.42em; margin: 0; white-space: nowrap; }
+      #intro span { color: #86695d; animation: intro-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      #intro b { font-weight: 700; animation: intro-in 0.6s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      #intro svg { width: 0.95em; height: 0.72em; flex: none; margin-top: 0.1em; fill: none; stroke: #86695d; stroke-width: 7; stroke-linecap: round;
+        stroke-dasharray: 1; animation: intro-draw 0.7s 0.2s ease-in-out both; }
+      #intro i { position: relative; width: clamp(140px, 42vw, 220px); height: 3px; border-radius: 3px; overflow: hidden; background: #e6dcd6; }
+      #intro i::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: #5e4b43; transform-origin: 0 50%; animation: intro-fill 1.9s cubic-bezier(0.45, 0, 0.3, 1) both; }
+      @keyframes intro-in { from { opacity: 0; transform: translateY(0.35em); } }
+      @keyframes intro-draw { from { stroke-dashoffset: 1; opacity: 0; } 15% { opacity: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes intro-fill { from { transform: scaleX(0); } }
+      @keyframes intro-off { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { #intro span, #intro b, #intro svg { animation: none; } }
+      @media (scripting: none) { #intro { display: none; } }
     </style>
     <!-- figma:head-end -->
   </head>
   <body>
     <!-- figma:body-start -->
+    <div id="intro" role="status" aria-label="Possibilities are proportional to imagination. Loading.">
+      <p aria-hidden="true"><span>Possibilities</span><svg viewBox="0 0 64 46"><path pathLength="1" d="M60 6C45 6 38 40 20 40 10 40 4 32 4 23S10 6 20 6C38 6 45 40 60 40" /></svg><b>Imagination</b></p>
+      <i aria-hidden="true"></i>
+    </div>
     <div id="root"></div>
     <!-- plain text -->
     <script type="module" src="/src/main.tsx"></script>

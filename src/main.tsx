@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import './styles/index.css'
 import startMediaSkeleton from './lib/mediaSkeleton'
+import endIntro from './lib/intro'
 
 startMediaSkeleton()
 
@@ -14,3 +15,5 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </React.StrictMode>,
 )
+
+endIntro()

@@ -69,6 +69,7 @@ sumansahu/
 │   │
 │   ├── lib/                   HELPER CODE (no visible UI)
 │   │   ├── pageReady.ts           Project loader timing (how long it shows)
+│   │   ├── intro.ts               Takes away the opening screen "Possibilities ∝ Imagination" (its text and style are in index.html)
 │   │   ├── sectionPaging.ts       One scroll = one slide (LetsTransport, desktop)
 │   │   ├── transitions.ts         Page and panel animations
 │   │   ├── visits.ts              Reports opened /portfolio?s=…&org=…&v=… links to workshop.sumansahu.in
